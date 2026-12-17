@@ -1,111 +1,74 @@
 <!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Miraflor — Navegador 3D</title>
-<meta name="description" content="Navegador 3D conceitual do apartamento Miraflor.">
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Miraflor · Exploração 3D</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
-:root{color-scheme:dark;--bg:#111512;--panel:#1a211d;--line:#303b34;--muted:#9ba99e;--accent:#c6e5a4;--cream:#eee9dc}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--cream);font-family:Manrope,system-ui,sans-serif;overflow:hidden}
-#gate{position:fixed;inset:0;z-index:20;background:radial-gradient(ellipse at 50% 35%,#29382d,#101411 70%);display:grid;place-items:center;padding:24px}
-.gate-card{width:min(420px,100%);padding:36px;border:1px solid #465448;border-radius:22px;background:#171e19eF;box-shadow:0 30px 100px #0008}
-.eyebrow,.mono{font:11px 'DM Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-h1{font-size:34px;letter-spacing:-.05em;margin:10px 0}p{color:#b8c2b9;line-height:1.6}
-input{width:100%;padding:15px;border:1px solid #526153;border-radius:10px;background:#0f1511;color:white;font:inherit;margin:12px 0}
-button{cursor:pointer;border:1px solid var(--line);background:#242e27;color:var(--cream);border-radius:10px;padding:11px 14px;font:600 13px Manrope}
-button:hover,button.active{border-color:var(--accent);color:var(--accent)}.primary{background:var(--accent);color:#182016;border:0;width:100%;padding:14px}
-#error{color:#ffb2a7;min-height:20px;font-size:12px}
-#app{display:none;height:100dvh;grid-template-rows:68px 1fr}
-header{display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:1px solid var(--line);background:#151b17}
-.brand{display:flex;align-items:center;gap:13px}.mark{width:34px;height:34px;border-radius:10px;background:var(--accent);color:#182016;display:grid;place-items:center;font-weight:800}
-.brand strong{display:block;letter-spacing:-.03em}.brand small{display:block;color:var(--muted);font:10px 'DM Mono';letter-spacing:.1em}
-.head-actions{display:flex;gap:8px;align-items:center}
-main{min-height:0;display:grid;grid-template-columns:260px 1fr}
-aside{background:var(--panel);border-right:1px solid var(--line);padding:18px;overflow:auto}
-.section{font:10px 'DM Mono';color:var(--muted);letter-spacing:.14em;text-transform:uppercase;margin:12px 0}
-.room{display:flex;justify-content:space-between;width:100%;margin:5px 0;text-align:left;background:transparent}.room span:last-child{color:var(--muted);font:10px 'DM Mono'}
-.info{border-top:1px solid var(--line);margin-top:20px;padding-top:16px}.info h2{font-size:18px;margin:6px 0}.info p{font-size:12px}
-#viewport{position:relative;min-width:0;background:radial-gradient(ellipse at 50% 40%,#29332b,#151a17 75%)}canvas{display:block;width:100%;height:100%}
-.hud{position:absolute;left:20px;top:18px;pointer-events:none}.hud .tag{display:inline-block;background:#111a15dd;border:1px solid #475449;border-radius:7px;padding:8px 10px;font:10px 'DM Mono';color:var(--accent)}
-.controls{position:absolute;right:18px;bottom:18px;display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end;max-width:70%}
-.hint{position:absolute;left:20px;bottom:20px;color:#c1cbbf;font:10px 'DM Mono';background:#111a15cc;padding:9px 11px;border-radius:8px}
-@media(max-width:760px){#app{grid-template-rows:60px 1fr}main{grid-template-columns:1fr;grid-template-rows:auto 1fr}aside{max-height:190px;border-right:0;border-bottom:1px solid var(--line);padding:10px 14px}.section{margin:4px 0}.rooms{display:flex;gap:6px;overflow:auto}.room{min-width:max-content;width:auto;padding:9px}.info{display:none}.head-actions button{padding:8px}.hint{bottom:70px}.controls{bottom:15px}}
+:root{--bg:#151915;--panel:#202720;--line:#3b473d;--muted:#a4afa3;--accent:#d0e3b0;--ink:#f1eee5}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,Arial;overflow:hidden}button{font:600 12px Manrope;color:var(--ink);background:#29342b;border:1px solid var(--line);padding:10px 13px;border-radius:9px;cursor:pointer}button:hover,button.active{border-color:var(--accent);color:var(--accent)}.mono,.eyebrow{font:10px 'DM Mono';letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+#gate{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:radial-gradient(ellipse,#334132,#111611 72%);padding:24px}.gate{width:min(420px,100%);padding:34px;border:1px solid #52614f;border-radius:18px;background:#1b241c}h1{font-size:36px;letter-spacing:-.06em;margin:12px 0}p{color:#bac4b8;line-height:1.6;font-size:13px}input{width:100%;padding:14px;border-radius:9px;background:#101610;border:1px solid #52614f;color:white;font:inherit;margin:12px 0}.primary{width:100%;background:var(--accent);color:#1a2418;border:0;padding:14px}#error{height:20px;color:#ffb2a7;font-size:12px}
+#app{display:none;height:100dvh;grid-template-rows:64px 1fr}header{display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid var(--line);background:#1b211c}.brand{display:flex;gap:12px;align-items:center}.mark{width:34px;height:34px;border-radius:9px;background:var(--accent);color:#172016;display:grid;place-items:center;font-weight:800}.brand strong{display:block}.brand small{display:block;color:var(--muted);font:9px 'DM Mono';letter-spacing:.12em}.actions{display:flex;gap:7px}
+main{min-height:0;display:grid;grid-template-columns:255px 1fr}aside{background:var(--panel);border-right:1px solid var(--line);padding:18px;overflow:auto}.section{margin:8px 0 12px}.room{width:100%;display:flex;justify-content:space-between;text-align:left;background:transparent;margin:3px 0}.room span:last-child{font:10px 'DM Mono';color:var(--muted)}.detail{border-top:1px solid var(--line);margin-top:18px;padding-top:16px}.detail h2{font-size:18px;margin:8px 0}.detail p{font-size:12px}#viewport{position:relative;min-width:0;background:#171d18}canvas{display:block;width:100%;height:100%}.hud{position:absolute;top:16px;left:16px;background:#121a15dd;border:1px solid #435043;border-radius:8px;padding:9px 11px;color:var(--accent);font:10px 'DM Mono';pointer-events:none}.hint{position:absolute;bottom:16px;left:16px;background:#121a15dd;padding:9px 11px;border-radius:8px;font:10px 'DM Mono';color:#c4cec1}.viewactions{position:absolute;right:16px;bottom:16px;display:flex;gap:7px}
+@media(max-width:720px){#app{grid-template-rows:58px 1fr}main{grid-template-columns:1fr;grid-template-rows:auto 1fr}aside{padding:9px 12px;max-height:145px;border:0;border-bottom:1px solid var(--line)}aside .detail{display:none}.roomlist{display:flex;gap:5px;overflow:auto}.room{width:auto;min-width:max-content;margin:0}.actions button{padding:8px}.hint{bottom:62px}}
 </style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-</head>
-<body>
-<div id="gate"><div class="gate-card"><div class="eyebrow">Typus Interiores · Projeto 2026</div><h1>Miraflor<span style="color:var(--accent)">.</span></h1><p>Um passeio interativo pelo projeto do apartamento. Entre com a senha para explorar.</p><form id="login"><input id="password" type="password" placeholder="Senha de acesso" autocomplete="current-password" autofocus><button class="primary">Entrar no apartamento</button></form><div id="error"></div><div class="mono">VISUALIZAÇÃO CONCEITUAL · V 0.1</div></div></div>
-<div id="app">
-<header><div class="brand"><div class="mark">M</div><div><strong>Miraflor</strong><small>APARTAMENTO · NAVEGADOR 3D</small></div></div><div class="head-actions"><button id="topBtn">Vista superior</button><button id="resetBtn">Recentrar</button></div></header>
-<main><aside><div class="section">Explorar ambientes</div><div class="rooms" id="rooms"></div><div class="info"><div class="eyebrow">Ambiente selecionado</div><h2 id="roomTitle">Apartamento</h2><p id="roomDesc">Selecione um ambiente para destacar sua área no modelo.</p><div class="mono" id="roomMeta">MODELO ESQUEMÁTICO</div></div><div class="info"><div class="section">Camadas</div><button id="wallsBtn" class="active">Paredes</button><button id="furnitureBtn" class="active">Mobiliário</button><p>As dimensões e posições são aproximadas, reconstruídas a partir das plantas e vistas do caderno. Validar no imóvel antes de qualquer execução.</p></div></aside>
-<section id="viewport"><div class="hud"><span class="tag">MODO EXPLORAÇÃO · 3D</span></div><div class="hint">Arraste para orbitar · Scroll para aproximar · Clique nos ambientes</div><div class="controls"><button id="viewBtn">Perspectiva</button><button id="roofBtn">Ocultar paredes</button></div></section></main></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script></head><body>
+<div id="gate"><div class="gate"><div class="eyebrow">Typus Interiores · Miraflor</div><h1>Entre em casa<span style="color:var(--accent)">.</span></h1><p>Explore a reconstrução tridimensional do apartamento. Esta versão parte do contorno cotado da planta social do caderno.</p><form id="login"><input id="password" type="password" placeholder="Senha de acesso" autocomplete="current-password"><button class="primary">Entrar</button></form><div id="error"></div><div class="mono">MODELO EM RECONSTRUÇÃO · V 0.2</div></div></div>
+<div id="app"><header><div class="brand"><div class="mark">M</div><div><strong>Miraflor</strong><small>NAVEGADOR ARQUITETÔNICO · 3D</small></div></div><div class="actions"><button id="top">Planta superior</button><button id="reset">Recentrar</button></div></header>
+<main><aside><div class="eyebrow section">Áreas da planta social</div><div id="rooms" class="roomlist"></div><div class="detail"><div class="eyebrow">Leitura do projeto</div><h2 id="title">Planta social</h2><p id="desc">O contorno agora segue o desenho recortado da planta cotada, em vez de cômodos retangulares inventados.</p><div class="mono" id="meta">PÁGINAS 75–76 · TYPUS</div><hr style="border:0;border-top:1px solid var(--line);margin:15px 0"><p>Os dormitórios e banheiros serão incorporados quando seus desenhos de planta forem traçados. Não foram posicionados por suposição nesta etapa.</p><button id="walls" class="active">Paredes</button> <button id="furniture" class="active">Mobiliário</button></div></aside>
+<section id="viewport"><div class="hud">PLANTA TRAÇADA · ÁREA SOCIAL</div><div class="hint">Arraste para orbitar · Scroll para aproximar · Clique nas áreas</div><div class="viewactions"><button id="toggleWalls">Ocultar paredes</button><button id="perspective">Perspectiva</button></div></section></main></div>
 <script type="module">
-import * as THREE from 'three';
-import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import * as THREE from 'three';import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 const gate=document.querySelector('#gate'),app=document.querySelector('#app');
-document.querySelector('#login').addEventListener('submit',async e=>{e.preventDefault();const value=document.querySelector('#password').value;const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value));const hash=[...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,'0')).join('');if(hash==='a3b2f3b4e4d2d3c8c1a1b8f3e5d7f6c9'){/* placeholder */}if(value==='miraflor'){gate.style.display='none';app.style.display='grid';init()}else document.querySelector('#error').textContent='Senha incorreta. Tente novamente.'});
-let scene,camera,renderer,controls,raycaster,mouse,model,wallGroup,furnitureGroup,selected=null,showWalls=true,showFurniture=true,top=false;
-const rooms=[
-{id:'integrada',name:'Hall + cozinha + salas',desc:'Área social integrada: entrada, hall, cozinha, jantar e estar. Planta humanizada e cotas gerais consultadas no caderno.',meta:'ÁREA SOCIAL · COTAS DE REFERÊNCIA',color:0xc6b28e},
-{id:'varanda',name:'Varanda',desc:'Varanda com bancada complementar, esquadrias e cortina de vidro. Medidas finais dependem de conferência em campo.',meta:'VARANDA · MEDIÇÃO PENDENTE',color:0x9db7a0},
-{id:'home',name:'Home office',desc:'Ambiente de trabalho com marcenaria e espelho de corpo inteiro previstos no projeto.',meta:'HOME OFFICE · MODELO APROXIMADO',color:0x9eabc0},
-{id:'hospedes',name:'Quarto de hóspedes',desc:'Quarto com guarda-roupa planejado e cortina dupla prevista.',meta:'QUARTO · MARCENARIA',color:0xc2a4a0},
-{id:'wc',name:'Banheiro social',desc:'Bancada, espelho/armário e revestimentos conforme detalhamento.',meta:'WC SOCIAL · ACABAMENTOS',color:0x9db8bb},
-{id:'suite',name:'Suíte',desc:'Dormitório com cabeceira, iluminação integrada e armários planejados.',meta:'SUÍTE · MARCENARIA',color:0xb5a1bd},
-{id:'wcsuite',name:'Banheiro da suíte',desc:'Bancada e espelho com alternativa de acabamento em MDF ou perfil de alumínio.',meta:'WC SUÍTE · ACABAMENTOS',color:0x9bb8b0}
+document.querySelector('#login').addEventListener('submit',e=>{e.preventDefault();if(document.querySelector('#password').value==='miraflor'){gate.remove();app.style.display='grid';init()}else document.querySelector('#error').textContent='Senha incorreta.'});
+const areas=[
+{id:'hall',name:'Hall / entrada',desc:'Entrada e circulação junto ao hall, conforme planta humanizada.',meta:'HALL · PLANTA SOCIAL'},
+{id:'cozinha',name:'Cozinha',desc:'Cozinha linear na lateral esquerda da planta, com bancada e armários previstos.',meta:'COZINHA · MARCENARIA E BANCADAS'},
+{id:'jantar',name:'Sala de jantar',desc:'Área de jantar no espaço central, conectada ao hall e à sala de estar.',meta:'SALA DE JANTAR · MESA E CRISTALEIRA'},
+{id:'estar',name:'Sala de estar',desc:'Sala de estar no braço direito da planta social, com painel e sofá.',meta:'SALA DE ESTAR · PAINEL E SOFÁ'},
+{id:'varanda',name:'Varanda',desc:'Varanda no lado direito, conectada à sala por esquadria de vidro.',meta:'VARANDA · ESQUADRIA E BANCADA'}
 ];
 function init(){
-scene=new THREE.Scene();scene.background=new THREE.Color(0x171e19);scene.fog=new THREE.Fog(0x171e19,18,34);
-camera=new THREE.PerspectiveCamera(48,1,.1,100);camera.position.set(10,11,13);
-renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;document.querySelector('#viewport').appendChild(renderer.domElement);
-controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,0,0);controls.enableDamping=true;controls.maxPolarAngle=Math.PI*.49;controls.minDistance=5;controls.maxDistance=25;
-scene.add(new THREE.HemisphereLight(0xe7eddf,0x55594c,2));const sun=new THREE.DirectionalLight(0xffe6c5,2.5);sun.position.set(-5,12,8);sun.castShadow=true;scene.add(sun);
-model=new THREE.Group();scene.add(model);wallGroup=new THREE.Group();furnitureGroup=new THREE.Group();model.add(wallGroup,furnitureGroup);
-const mat=(c,r=.8)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
-const floorMat=mat(0xc9c1ae),wallMat=mat(0xeee9dc),wood=mat(0x987653),dark=mat(0x39423b),fabric=mat(0x777f70),stone=mat(0xd0c8b7);
-function box(parent,x,y,z,w,h,d,m,room=null){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;o.userData.room=room;parent.add(o);return o}
-function slab(x,z,w,d,color=0xc9c1ae){box(model,x,-.13,z,w,.22,d,mat(color))}
-function wallsRect(x,z,w,d,h=2.55,open=[]){const t=.14;const segments=[[-w/2+t/2,0,t,h,d],[w/2-t/2,0,t,h,d], [0,0,w,h,t],[0,0,w,h,t]];box(wallGroup,x-w/2, h/2,z,t,h,d,wallMat);box(wallGroup,x+w/2,h/2,z,t,h,d,wallMat);box(wallGroup,x,h/2,z-d/2,w,h,t,wallMat);box(wallGroup,x,h/2,z+d/2,w,h,t,wallMat)}
-// Esquema de planta em formato recortado; proporções aproximadas, não é levantamento executivo.
-slab(0,0,12,8.2);slab(0,4.9,12,1.6,0xbfb7a5);
-const floorZones=[
-{ id:'integrada',x:-2.7,z:-1.6,w:6.5,d:4.7},
-{ id:'varanda',x:4.55,z:-1.55,w:2.7,d:4.5},
-{ id:'home',x:-4.1,z:2.6,w:3.3,d:2.5},
-{ id:'hospedes',x:-.1,z:4.65,w:3.2,d:2.3},
-{ id:'wc',x:2.75,z:4.65,w:1.5,d:2.3},
-{ id:'suite',x:4.9,z:4.65,w:2.5,d:2.3},
-{ id:'wcsuite',x:6.55,z:2.1,w:1.3,d:2.2}
+const el=document.querySelector('#viewport'),scene=new THREE.Scene();scene.background=new THREE.Color('#171d18');scene.fog=new THREE.Fog('#171d18',18,35);
+const camera=new THREE.PerspectiveCamera(43,1,.1,100);camera.position.set(10,10,12);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;el.appendChild(renderer.domElement);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.target.set(0,0,0);controls.maxPolarAngle=Math.PI*.49;controls.minDistance=4;controls.maxDistance=24;
+scene.add(new THREE.HemisphereLight(0xf2ead8,0x4d554c,2.1));const sun=new THREE.DirectionalLight(0xffe6c8,2.2);sun.position.set(-4,12,7);sun.castShadow=true;scene.add(sun);
+const root=new THREE.Group();scene.add(root);const walls=new THREE.Group(),furn=new THREE.Group(),floors=new THREE.Group();root.add(floors,walls,furn);
+const material=(c,r=.78)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
+const wallMat=material('#e8e2d5'),wood=material('#987653'),stone=material('#d0c8b8'),fabric=material('#7b8275'),dark=material('#414a42');
+function meshBox(parent,x,y,z,w,h,d,m,id){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;o.userData.area=id;parent.add(o);return o}
+// Coordenadas proporcionais traçadas do contorno da planta cotada, páginas 75–76.
+// Envelope de referência: 8,16 m de largura; 5,04 m de profundidade indicada no lado esquerdo.
+// A geometria mantém o recorte em L e o avanço da sala/varanda.
+const outline=[[-4.08,-2.52],[0.05,-2.52],[0.05,-1.88],[4.08,-1.88],[4.08,1.62],[-.05,1.62],[-.05,.32],[-2.02,.32],[-2.02,2.52],[-4.08,2.52]];
+const shape=new THREE.Shape();outline.forEach(([x,z],i)=>i?shape.lineTo(x,z):shape.moveTo(x,z));shape.closePath();
+const floorGeo=new THREE.ShapeGeometry(shape,32);floorGeo.rotateX(-Math.PI/2);const base=new THREE.Mesh(floorGeo,material('#c9c1b1'));base.position.y=-.12;base.receiveShadow=true;root.add(base);
+// paredes de perímetro seguindo exatamente o mesmo polígono
+function wallSegment(a,b,height=2.55,thick=.13){const dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz),ang=Math.atan2(dz,dx);const m=new THREE.Mesh(new THREE.BoxGeometry(len,height,thick),wallMat);m.position.set((a[0]+b[0])/2,height/2,(a[1]+b[1])/2);m.rotation.y=-ang;m.castShadow=true;m.receiveShadow=true;walls.add(m)}
+outline.forEach((p,i)=>wallSegment(p,outline[(i+1)%outline.length]));
+// divisórias e vãos aproximados conforme leitura da planta; não substituem levantamento executivo
+wallSegment([-2.02,-2.45],[-2.02,.25],2.35,.09);
+wallSegment([-.05,-1.85],[-.05,-.05],2.35,.09);
+wallSegment([-.05,-.05],[1.75,-.05],2.35,.09);
+// áreas interativas no piso, recortadas em polígonos coerentes com a planta
+const zones=[
+{id:'hall',points:[[-3.9,-2.35],[-2.15,-2.35],[-2.15,-.25],[-3.9,-.25]]},
+{id:'cozinha',points:[[-3.9,-.15],[-2.15,-.15],[-2.15,2.35],[-3.9,2.35]]},
+{id:'jantar',points:[[-1.95,-2.3],[1.85,-2.3],[1.85,-.1],[-1.95,-.1]]},
+{id:'estar',points:[[1.95,-1.7],[3.9,-1.7],[3.9,1.4],[-.0,1.4],[-.0,-.0],[1.95,-.0]]},
+{id:'varanda',points:[[2.05,-1.72],[3.92,-1.72],[3.92,1.45],[2.05,1.45]]}
 ];
-for(const r of floorZones){const rm=rooms.find(a=>a.id===r.id);const mesh=box(model,r.x,-.005,r.z,r.w,.04,r.d,mat(rm.color));mesh.userData.room=r.id;mesh.userData.floor=true;
-if(r.id!=='integrada'&&r.id!=='varanda'){box(wallGroup,r.x-r.w/2,.95,r.z,r.w,.1,.12,wallMat);box(wallGroup,r.x+r.w/2,.95,r.z,.12,1.9,r.d,wallMat);box(wallGroup,r.x,.95,r.z+r.d/2,r.w,1.9,.12,wallMat)}
-}
-function furniture(){// social
-box(furnitureGroup,-2.7,.45,-2.7,2.4,.85,.8,wood,'integrada');box(furnitureGroup,-2.7,.93,-2.7,2.3,.08,.72,stone,'integrada');
-box(furnitureGroup,-.8,.45,-1.4,1.4,.9,.65,wood,'integrada');box(furnitureGroup,-.8,.93,-1.4,1.35,.08,.6,stone,'integrada');
-box(furnitureGroup,-3.5,.38,.1,2.4,.7,.85,fabric,'integrada');box(furnitureGroup,-3.5,.78,-.18,2.4,.18,.22,fabric,'integrada');
-const table=box(furnitureGroup,-.2,.42,-3.3,1.8,.12,.9,wood,'integrada');for(let x of [-.85,.85])for(let z of [-.35,.35])box(furnitureGroup,-.2+x,.2,-3.3+z,.08,.4,.08,dark,'integrada');
-box(furnitureGroup,4.55,.45,-1.5,2.1,.9,.5,wood,'varanda');
-box(furnitureGroup,-4.1,.55,2.6,2.7,1.1,.55,wood,'home');box(furnitureGroup,-4.1,1.15,2.6,2.7,.1,.55,stone,'home');
-box(furnitureGroup,-.1,.65,4.65,2.6,1.3,.6,wood,'hospedes');box(furnitureGroup,4.9,.5,4.65,2.2,1,.6,wood,'suite');
-box(furnitureGroup,2.75,.55,4.65,1.1,1.1,.35,stone,'wc');box(furnitureGroup,6.55,.55,2.1,.95,1.1,.35,stone,'wcsuite');
-}
-furniture();
-const grid=new THREE.GridHelper(18,18,0x59675b,0x354138);grid.position.y=-.25;scene.add(grid);
-const ambient=new THREE.Mesh(new THREE.PlaneGeometry(200,200),mat(0x171e19));ambient.rotation.x=-Math.PI/2;ambient.position.y=-.27;scene.add(ambient);
-raycaster=new THREE.Raycaster();mouse=new THREE.Vector2();renderer.domElement.addEventListener('click',e=>{const rect=renderer.domElement.getBoundingClientRect();mouse.x=((e.clientX-rect.left)/rect.width)*2-1;mouse.y=-((e.clientY-rect.top)/rect.height)*2+1;raycaster.setFromCamera(mouse,camera);const hits=raycaster.intersectObjects(model.children.flatMap(g=>g.children),true);const hit=hits.find(h=>h.object.userData.room);if(hit)selectRoom(hit.object.userData.room)});
-document.querySelector('#rooms').innerHTML=rooms.map(r=>'<button class="room" data-room="'+r.id+'"><span>'+r.name+'</span><span>↗</span></button>').join('');
-document.querySelectorAll('[data-room]').forEach(b=>b.onclick=()=>selectRoom(b.dataset.room));
-function selectRoom(id){selected=id;const r=rooms.find(x=>x.id===id);document.querySelector('#roomTitle').textContent=r.name;document.querySelector('#roomDesc').textContent=r.desc;document.querySelector('#roomMeta').textContent=r.meta;document.querySelectorAll('.room').forEach(b=>b.classList.toggle('active',b.dataset.room===id));model.traverse(o=>{if(o.isMesh&&o.userData.room){const is=o.userData.room===id;o.material.emissive=new THREE.Color(is?0x33412b:0x000000);o.material.emissiveIntensity=is?.65:0}});const z=floorZones.find(x=>x.id===id);if(z){controls.target.set(z.x,0,z.z);camera.position.set(z.x+5,z.y||7,z.z+6)}}
-document.querySelector('#wallsBtn').onclick=()=>{showWalls=!showWalls;wallGroup.visible=showWalls;document.querySelector('#wallsBtn').classList.toggle('active',showWalls)};
-document.querySelector('#furnitureBtn').onclick=()=>{showFurniture=!showFurniture;furnitureGroup.visible=showFurniture;document.querySelector('#furnitureBtn').classList.toggle('active',showFurniture)};
-document.querySelector('#roofBtn').onclick=()=>{showWalls=!showWalls;wallGroup.visible=showWalls;document.querySelector('#roofBtn').textContent=showWalls?'Ocultar paredes':'Mostrar paredes';document.querySelector('#wallsBtn').classList.toggle('active',showWalls)};
-document.querySelector('#topBtn').onclick=()=>{camera.position.set(0,18,.01);controls.target.set(0,0,0);top=true};
-document.querySelector('#viewBtn').onclick=()=>{camera.position.set(10,11,13);controls.target.set(0,0,0);top=false};
-document.querySelector('#resetBtn').onclick=()=>{camera.position.set(10,11,13);controls.target.set(0,0,0);selectRoom('integrada')};
-function resize(){const el=document.querySelector('#viewport');camera.aspect=el.clientWidth/el.clientHeight;camera.updateProjectionMatrix();renderer.setSize(el.clientWidth,el.clientHeight)}
-window.addEventListener('resize',resize);resize();selectRoom('integrada');
+for(const z of zones){const s=new THREE.Shape();z.points.forEach(([x,y],i)=>i?s.lineTo(x,y):s.moveTo(x,y));s.closePath();const g=new THREE.ShapeGeometry(s);g.rotateX(-Math.PI/2);const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:'#c9bda7',transparent:true,opacity:.06,side:THREE.DoubleSide}));m.position.y=.015;m.userData.area=z.id;floors.add(m)}
+// Mobiliário em posições derivadas da planta humanizada: bancada cozinha, mesa jantar, sofá/painel e varanda
+meshBox(furn,-3.45,.43,-.95,.65,.86,3.05,wood,'cozinha');meshBox(furn,-3.45,.89,-.95,.72,.08,3.05,stone,'cozinha');
+meshBox(furn,-1.05,.42,-1.52,1.65,.12,.82,wood,'jantar');for(const [x,z] of [[-1.7,-1.8],[-.4,-1.8],[-1.7,-1.2],[-.4,-1.2]])meshBox(furn,x,.2,z,.08,.4,.08,dark,'jantar');
+meshBox(furn,1.85,.38,.45,1.9,.72,.8,fabric,'estar');meshBox(furn,3.25,.7,-.05,.16,1.4,2.5,wood,'estar');
+meshBox(furn,3.25,.42,-1.35,1.2,.82,.48,wood,'varanda');
+const ground=new THREE.GridHelper(18,18,0x586657,0x303b32);ground.position.y=-.25;scene.add(ground);
+let wallVisible=true,furnVisible=true,selected='hall';function select(id){selected=id;const a=areas.find(x=>x.id===id);document.querySelector('#title').textContent=a.name;document.querySelector('#desc').textContent=a.desc;document.querySelector('#meta').textContent=a.meta;document.querySelectorAll('[data-id]').forEach(b=>b.classList.toggle('active',b.dataset.id===id));floors.children.forEach(o=>{o.material.opacity=o.userData.area===id?.48:.04;o.material.color.set(o.userData.area===id?'#d0e3b0':'#c9bda7')});controls.target.set(id==='cozinha'?-3: id==='varanda'?3: id==='hall'?-3:0,0,id==='cozinha'?1:id==='varanda'?0:-1); }
+document.querySelector('#rooms').innerHTML=areas.map(a=>'<button class="room" data-id="'+a.id+'"><span>'+a.name+'</span><span>↗</span></button>').join('');document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>select(b.dataset.id));
+const ray=new THREE.Raycaster(),pointer=new THREE.Vector2();renderer.domElement.addEventListener('click',e=>{const r=renderer.domElement.getBoundingClientRect();pointer.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(pointer,camera);const hit=ray.intersectObjects(floors.children)[0];if(hit?.object.userData.area)select(hit.object.userData.area)});
+function toggleWalls(){wallVisible=!wallVisible;walls.visible=wallVisible;document.querySelector('#walls').classList.toggle('active',wallVisible);document.querySelector('#toggleWalls').textContent=wallVisible?'Ocultar paredes':'Mostrar paredes'}document.querySelector('#walls').onclick=toggleWalls;document.querySelector('#toggleWalls').onclick=toggleWalls;
+document.querySelector('#furniture').onclick=()=>{furnVisible=!furnVisible;furn.visible=furnVisible;document.querySelector('#furniture').classList.toggle('active',furnVisible)};
+document.querySelector('#top').onclick=()=>{camera.position.set(0,18,.01);controls.target.set(0,0,0)};document.querySelector('#perspective').onclick=()=>{camera.position.set(10,10,12);controls.target.set(0,0,0)};document.querySelector('#reset').onclick=()=>{camera.position.set(10,10,12);select('hall')};
+function resize(){camera.aspect=el.clientWidth/el.clientHeight;camera.updateProjectionMatrix();renderer.setSize(el.clientWidth,el.clientHeight)}window.addEventListener('resize',resize);resize();select('hall');
 (function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)})();
 }
 </script></body></html>
