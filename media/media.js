@@ -52,6 +52,31 @@
     renderEntries();
   }
 
+  async function loadLastFm() {
+    const indexResponse = await fetch("./lastfm/index.json", { cache: "no-cache" });
+    if (!indexResponse.ok) return;
+    const index = await indexResponse.json();
+    for (const month of index.months || []) {
+      const response = await fetch("./lastfm/" + month.file, { cache: "no-cache" });
+      if (!response.ok) continue;
+      const snapshot = await response.json();
+      for (const album of snapshot.albums || []) {
+        entries.push({
+          id: "lastfm-" + month.month + "-" + album.rank + "-" + album.artist + "-" + album.name,
+          title: album.name, artist: album.artist, category: "Music", year: snapshot.year,
+          date: snapshot.year + "." + String(snapshot.month).padStart(2, "0") + ".01",
+          playCount: album.play_count, isNewDiscovery: album.is_new_discovery,
+          source: "LAST.FM · ARQUIVO MENSAL", coverImage: album.image || "",
+          url: album.url || "https://www.last.fm/user/danielnbl"
+        });
+      }
+    }
+    entries.sort((left, right) => right.date.localeCompare(left.date));
+    years = [...new Set(entries.map(entry => entry.year))].sort((left, right) => right-left);
+    activeYear = years.includes(2026) ? 2026 : years[0];
+    renderYears(); renderFilters(); renderEntries();
+  }
+
   let activeCategory = "All";
   let lastFocused = null;
 
@@ -132,8 +157,9 @@
                 <article class="media-row${entry.coverImage ? "" : " no-cover"}" style="animation-delay:${index * 25}ms">
                   ${entry.coverImage ? `<div class="cover has-image" aria-hidden="true"><img src="${escapeHtml(entry.coverImage)}" alt="" loading="lazy"></div>` : ""}
                   <div class="media-copy">
-                    <h2 class="media-title">${!entry.coverImage && entry.url ? `<a href="${escapeHtml(entry.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(entry.title)}</a>` : escapeHtml(entry.title)}</h2>
-                    <div class="media-rating" aria-label="${entry.rating ? entry.rating + ' de 5 estrelas' : 'Sem avaliação'}">${stars(entry.rating)}</div>
+                    <h2 class="media-title">${entry.url ? `<a href="${escapeHtml(entry.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(entry.title)}</a>` : escapeHtml(entry.title)}</h2>
+                    ${entry.artist ? `<p class="media-artist">${escapeHtml(entry.artist)}</p>` : ""}
+                    ${entry.playCount ? `<p class="media-play-count">${entry.playCount} reproduções no mês${entry.isNewDiscovery ? " · primeira descoberta registrada" : ""}</p>` : `<div class="media-rating" aria-label="${entry.rating ? entry.rating + ' de 5 estrelas' : 'Sem avaliação'}">${stars(entry.rating)}</div>`}
                     <p class="media-date">${displayDate}</p>
                   </div>
                   <div class="media-actions">
@@ -233,7 +259,7 @@
     }
   });
 
-  loadLetterboxd2026().catch(error => {
+  loadLetterboxd2026().then(() => loadLastFm()).catch(error => {
     console.error(error);
     count.textContent = "ARCHIVE UNAVAILABLE";
     empty.hidden = false;
