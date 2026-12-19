@@ -88,7 +88,7 @@ def parse_item(item):
             image = html.unescape(match.group(1))
     if not date or not artist or not album:
         return None
-    key = guid or f"{date.isoformat()}|{artist}|{track}"
+    key = f"{date.isoformat()}|{guid or (artist + chr(124) + track)}"
     return {
         "id": key,
         "played_at": date.isoformat(),
@@ -113,6 +113,12 @@ def main():
     root = ET.fromstring(xml_data)
     items = [parsed for node in root.iter() if node.tag.rsplit("}", 1)[-1].lower() == "item"
              if (parsed := parse_item(node))]
+    # The upstream service uses Last.fm's default page size (50 recent tracks).
+    # Warn when a weekly window may have more tracks than one response can show.
+    if len(items) >= 50:
+        oldest = min(dt.datetime.fromisoformat(item["played_at"]) for item in items)
+        if oldest >= local_now() - dt.timedelta(days=7):
+            print("WARNING: 50+ plays returned and the oldest is within 7 days; weekly counts may be truncated.")
 
     state = load_json(STATE, {"username": USERNAME, "timezone": "America/Fortaleza", "plays": []})
     known = {play["id"] for play in state["plays"]}
