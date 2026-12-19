@@ -96,10 +96,10 @@
       (activeCategory === "All" || entry.category === activeCategory));
     count.textContent = `${String(visible.length).padStart(2,"0")} ENTRIES`;
     list.innerHTML = visible.map((entry, index) => `
-      <article class="media-row" style="animation-delay:${index * 35}ms">
-        <div class="cover${entry.coverImage ? " has-image" : ""}" style="--cover:${entry.cover || "linear-gradient(145deg,#343c34,#111)"}" aria-hidden="true">${entry.coverImage ? `<img src="${escapeHtml(entry.coverImage)}" alt="" loading="lazy">` : `<span>${escapeHtml(entry.mark)}</span>`}</div>
+      <article class="media-row${entry.coverImage ? "" : " no-cover"}" style="animation-delay:${index * 35}ms">
+        ${entry.coverImage ? `<div class="cover has-image" aria-hidden="true"><img src="${escapeHtml(entry.coverImage)}" alt="" loading="lazy"></div>` : ""}
         <div class="media-copy">
-          <h2 class="media-title">${escapeHtml(entry.title)}</h2>
+          <h2 class="media-title">${!entry.coverImage && entry.url ? `<a href="${escapeHtml(entry.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(entry.title)}</a>` : escapeHtml(entry.title)}</h2>
           <div class="media-rating" aria-label="${entry.rating ? entry.rating + ' out of 5 stars' : 'Not rated'}">${stars(entry.rating)}</div>
           <p class="media-date">${escapeHtml(entry.date)}</p>
         </div>
@@ -120,10 +120,12 @@
   function openComment(entry) {
     if (!entry || !entry.comment) return;
     lastFocused = document.activeElement;
-    $("drawer-art").style.setProperty("--cover", entry.cover || "linear-gradient(145deg,#343c34,#111)");
-    $("drawer-art").innerHTML = entry.coverImage ? `<img src="${escapeHtml(entry.coverImage)}" alt="">` : escapeHtml(entry.mark);
+    $("drawer-art").hidden = !entry.coverImage;
+    if (entry.coverImage) $("drawer-art").innerHTML = `<img src="${escapeHtml(entry.coverImage)}" alt="">`;
     $("drawer-source").textContent = entry.source;
-    $("drawer-title").textContent = entry.title;
+    $("drawer-title").innerHTML = entry.url
+      ? `<a href="${escapeHtml(entry.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(entry.title)}</a>`
+      : escapeHtml(entry.title);
     $("drawer-meta").textContent = [entry.category.toUpperCase(), entry.platform || "", entry.date, entry.rating ? starsText(entry.rating) : ""].filter(Boolean).join("  ·  ");
     $("drawer-comment").textContent = entry.comment;
     backdrop.hidden = false;
