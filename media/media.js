@@ -90,8 +90,12 @@
 
   function stars(rating) {
     if (!rating) return "";
-    return "★".repeat(Math.max(0, Math.min(5, rating))) +
-      `<span style="color:#55594f">${"★".repeat(5 - Math.max(0, Math.min(5, rating)))}</span>`;
+    const value = Math.max(0, Math.min(5, Number(rating)));
+    const full = Math.floor(value);
+    const half = value - full >= 0.5;
+    const emptyStars = 5 - full - (half ? 1 : 0);
+    return "★".repeat(full) + (half ? "½" : "") +
+      `<span class="empty-stars">${"★".repeat(emptyStars)}</span>`;
   }
 
   function renderEntries() {
@@ -174,7 +178,7 @@
     $("drawer-close").focus();
   }
 
-  function starsText(rating) { return "★".repeat(rating); }
+  function starsText(rating) { return String(rating) + " de 5 estrelas"; }
 
   function closeDrawer() {
     backdrop.hidden = true;
