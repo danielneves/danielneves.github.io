@@ -15,8 +15,40 @@
     }
   ];
   const categories = ["All", "Games", "Movies", "Series", "Books", "Music", "Other"];
-  const years = [...new Set(entries.map(entry => entry.year))].sort((a,b) => b-a);
-  let activeYear = years[0] || new Date().getFullYear();
+  let years = [...new Set(entries.map(entry => entry.year))].sort((a,b) => b-a);
+  let activeYear = years.includes(2026) ? 2026 : (years[0] || new Date().getFullYear());
+
+  async function loadLetterboxd2026() {
+    const response = await fetch("./letterboxd-2026.json.gz.b64", { cache: "no-cache" });
+    if (!response.ok) throw new Error("Could not load the Letterboxd archive.");
+    const encoded = (await response.text()).trim();
+    const binary = Uint8Array.from(atob(encoded), char => char.charCodeAt(0));
+    if (!("DecompressionStream" in window)) throw new Error("This browser does not support compressed archive loading.");
+    const stream = new Blob([binary]).stream().pipeThrough(new DecompressionStream("gzip"));
+    const rows = await new Response(stream).json();
+    for (const [slug, title, releaseYear, date, rating, comment, rewatch] of rows) {
+      entries.push({
+        id: `lb-${slug}-${date.replaceAll(".", "")}`,
+        title,
+        category: "Movies",
+        year: Number(date.slice(0, 4)),
+        releaseYear,
+        date,
+        rating,
+        comment: comment || "",
+        source: comment ? "PERSONAL REVIEW · LETTERBOXD" : "LETTERBOXD · DIARY",
+        rewatch: Boolean(rewatch),
+        url: `https://boxd.it/${slug}`
+      });
+    }
+    entries.sort((left, right) => right.date.localeCompare(left.date));
+    years = [...new Set(entries.map(entry => entry.year))].sort((left, right) => right-left);
+    activeYear = years.includes(2026) ? 2026 : years[0];
+    renderYears();
+    renderFilters();
+    renderEntries();
+  }
+
   let activeCategory = "All";
   let lastFocused = null;
 
@@ -154,7 +186,11 @@
     }
   });
 
-  renderYears();
-  renderFilters();
-  renderEntries();
+  loadLetterboxd2026().catch(error => {
+    console.error(error);
+    count.textContent = "ARCHIVE UNAVAILABLE";
+    empty.hidden = false;
+    empty.querySelector("p").textContent = "Could not load the archive.";
+    empty.querySelector("span:last-child").textContent = "Please refresh the page and try again.";
+  });
 })();
