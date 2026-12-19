@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="A living archive of things that shape who I am.">
-  <title>Media — Daniel Neves</title>
+  <meta name="description" content="Um arquivo vivo de filmes, jogos, livros, músicas e outras coisas que fazem parte de quem eu sou.">
+  <title>Arquivo pessoal — Daniel Neves</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -14,27 +14,27 @@
 <body>
   <div class="site-shell">
     <header class="topbar">
-      <a class="wordmark" href="../" aria-label="Daniel Neves home">DN<span>.</span></a>
-      <a class="back-link" href="../"><span aria-hidden="true">←</span> Back to home</a>
+      <a class="wordmark" href="../" aria-label="Página inicial de Daniel Neves">DN<span>.</span></a>
+      <a class="back-link" href="../"><span aria-hidden="true">←</span> Voltar ao início</a>
     </header>
 
     <main>
       <section class="intro" aria-labelledby="page-title">
-        <p class="eyebrow">PERSONAL ARCHIVE <span> / </span> 001</p>
-        <h1 id="page-title">Things that<br><em>stay with me.</em></h1>
-        <p class="intro-copy">A living archive of films, games, books, music and other things that shape who I am.</p>
+        <p class="eyebrow">ARQUIVO PESSOAL <span> / </span> 001</p>
+        <h1 id="page-title">Coisas que<br><em>ficam comigo.</em></h1>
+        <p class="intro-copy">Um arquivo vivo de filmes, jogos, livros, músicas e outras coisas que fazem parte de quem eu sou.</p>
       </section>
 
-      <section class="archive" aria-label="Media archive">
+      <section class="archive" aria-label="Arquivo pessoal">
         <div class="archive-toolbar">
           <div class="year-control">
-            <button class="year-arrow" id="previous-year" type="button" aria-label="Previous year">←</button>
-            <label class="year-label" for="year-select">YEAR</label>
-            <select id="year-select" aria-label="Select year"></select>
-            <button class="year-arrow" id="next-year" type="button" aria-label="Next year">→</button>
+            <button class="year-arrow" id="previous-year" type="button" aria-label="Ano anterior">←</button>
+            <label class="year-label" for="year-select">ANO</label>
+            <select id="year-select" aria-label="Selecionar ano"></select>
+            <button class="year-arrow" id="next-year" type="button" aria-label="Próximo ano">→</button>
           </div>
           <div class="toolbar-actions">
-            <span class="entry-count" id="entry-count">— ENTRIES</span>
+            <span class="entry-count" id="entry-count">— REGISTROS</span>
             <div class="filter-wrap">
               <button class="filter-trigger" id="filter-trigger" type="button" aria-expanded="false" aria-controls="filter-menu">
                 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M5.5 10h9M8 15h4"/></svg>
@@ -48,27 +48,27 @@
           </div>
         </div>
 
-        <div class="year-track" id="year-track" aria-label="Browse years"></div>
+        <div class="year-track" id="year-track" aria-label="Navegar pelos anos"></div>
         <div class="archive-list" id="archive-list" aria-live="polite"></div>
         <div class="empty-state" id="empty-state" hidden>
           <span class="empty-mark">—</span>
-          <p>Nothing here yet.</p>
-          <span>This part of the archive is still waiting to be written.</span>
+          <p>Nada por aqui ainda.</p>
+          <span>Este pedaço do arquivo ainda está esperando para ser preenchido.</span>
         </div>
       </section>
     </main>
 
     <footer class="page-footer">
-      <span>LESS TRACKING, MORE REMEMBERING.</span>
+      <span>MENOS RASTREAR, MAIS LEMBRAR.</span>
       <a href="../">DANIEL NEVES ↗</a>
     </footer>
   </div>
 
   <div class="drawer-backdrop" id="drawer-backdrop" hidden>
     <aside class="comment-drawer" id="comment-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
-      <button class="drawer-close" id="drawer-close" type="button" aria-label="Close comment">×</button>
+      <button class="drawer-close" id="drawer-close" type="button" aria-label="Fechar comentário">×</button>
       <div class="drawer-art" id="drawer-art" aria-hidden="true"></div>
-      <p class="drawer-kicker" id="drawer-source">PERSONAL NOTE</p>
+      <p class="drawer-kicker" id="drawer-source">NOTA PESSOAL</p>
       <h2 id="drawer-title"></h2>
       <div class="drawer-meta" id="drawer-meta"></div>
       <div class="drawer-rule"></div>
