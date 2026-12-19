@@ -5,6 +5,7 @@
       id: "manual-ocarina-of-time-2026",
       title: "The Legend of Zelda: Ocarina of Time",
       category: "Games",
+      platform: "Nintendo Switch 2",
       year: 2026,
       date: "2026.12.12",
       rating: 5,
@@ -92,7 +93,7 @@
     $("drawer-art").innerHTML = entry.coverImage ? `<img src="${escapeHtml(entry.coverImage)}" alt="">` : escapeHtml(entry.mark);
     $("drawer-source").textContent = entry.source;
     $("drawer-title").textContent = entry.title;
-    $("drawer-meta").textContent = [entry.category.toUpperCase(), entry.date, entry.rating ? starsText(entry.rating) : ""].filter(Boolean).join("  ·  ");
+    $("drawer-meta").textContent = [entry.category.toUpperCase(), entry.platform || "", entry.date, entry.rating ? starsText(entry.rating) : ""].filter(Boolean).join("  ·  ");
     $("drawer-comment").textContent = entry.comment;
     backdrop.hidden = false;
     document.body.style.overflow = "hidden";
