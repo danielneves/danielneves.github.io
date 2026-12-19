@@ -11,7 +11,7 @@
       comment: "",
       source: "ARQUIVO PESSOAL · REGISTRO MANUAL",
       mark: "Z",
-      coverImage: "https://assets.teenvogue.com/photos/6aa14acc207f0581b830ba9c/1%3A1/w_2560%2Cc_limit/intro-keyart-med.jpeg"
+      coverImage: ""
     }
   ];
   const categories = ["All", "Games", "Movies", "Series", "Books", "Music", "Other"];
@@ -247,7 +247,9 @@
                   : `<div class="cover album-cover album-cover-placeholder" aria-hidden="true"><span>${rank}</span></div>`)
                 : (entry.coverImage
                   ? `<div class="cover has-image" aria-hidden="true"><img src="${escapeHtml(entry.coverImage)}" alt="" loading="lazy"></div>`
-                  : "");
+                  : (entry.mark
+                    ? `<div class="cover mark-cover" aria-hidden="true"><span>${escapeHtml(entry.mark)}</span></div>`
+                    : ""));
               return `
                 <article class="media-row${coverMarkup ? "" : " no-cover"}${isAlbum ? " music-row" : ""}" style="--row-index:${index}">
                   ${coverMarkup}
