@@ -200,3 +200,18 @@ h1 em { color: var(--accent); font-weight: 400; }
 @media (max-width: 600px) {
   .media-row.no-cover { grid-template-columns: minmax(0,1fr) 30px; }
 }
+
+/* Hierarquia do arquivo: mês primeiro, categoria dentro de cada mês. */
+.intro { padding-top: 82px; padding-bottom: 68px; }
+.intro-copy { max-width: 460px; }
+.month-section { padding: 30px 0 10px; border-bottom: 1px solid var(--line-strong); }
+.month-heading { display:flex; align-items:baseline; justify-content:space-between; gap:16px; padding:0 0 18px; border-bottom:1px solid var(--line); }
+.month-heading h2 { margin:0; color:var(--text); font:34px/1 var(--serif); text-transform:capitalize; letter-spacing:-.02em; }
+.month-heading > span { color:var(--quiet); font:10px var(--mono); letter-spacing:.08em; white-space:nowrap; }
+.month-category { padding-top:16px; }
+.category-heading { display:flex; align-items:center; gap:10px; margin:0; color:var(--accent); font:10px var(--mono); letter-spacing:.12em; text-transform:uppercase; }
+.category-heading span { color:var(--quiet); }
+.month-category .media-row { min-height:112px; }
+.empty-stars { color:#55594f; }
+.media-rating { letter-spacing:.08em; }
+@media (max-width:600px) { .intro { padding:64px 0 48px; } .month-section { padding-top:24px; } .month-heading h2 { font-size:30px; } .month-category { padding-top:14px; } .category-heading { font-size:9px; } .month-category .media-row { min-height:100px; } }
