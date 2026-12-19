@@ -191,3 +191,12 @@ h1 em { color: var(--accent); font-weight: 400; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
 .preview-notice{margin:0 0 22px;padding:11px 14px;border:1px solid rgba(210,169,109,.28);color:var(--accent);font:9px var(--mono);letter-spacing:.1em;background:rgba(210,169,109,.045)}
+
+/* Entries without artwork use the available width instead of an empty cover slot. */
+.media-row.no-cover { grid-template-columns: minmax(0,1fr) auto; }
+.media-title a, .comment-drawer h2 a { color: inherit; text-decoration: none; }
+.media-title a:hover, .comment-drawer h2 a:hover { color: var(--accent); }
+.drawer-art[hidden] { display: none; }
+@media (max-width: 600px) {
+  .media-row.no-cover { grid-template-columns: minmax(0,1fr) 30px; }
+}
