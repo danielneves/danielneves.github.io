@@ -8,10 +8,9 @@ import html
 import json
 import os
 import re
-import sys
 import urllib.request
 import xml.etree.ElementTree as ET
-from collections import Counter, defaultdict
+from collections import defaultdict
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -29,7 +28,7 @@ def local_now():
 
 
 def clean(value):
-    return re.sub(r"\\s+", " ", html.unescape(value or "")).strip()
+    return re.sub(r"\s+", " ", html.unescape(value or "")).strip()
 
 
 def child_text(node, names):
@@ -67,7 +66,7 @@ def parse_item(item):
     if not artist:
         artist = child_text(item, ["author"])
     if not album:
-        match = re.search(r"(?:album|from)\\s*[:：]\\s*[“\"']?([^<|\\n]+)", description, re.I)
+        match = re.search(r"(?:album|from)\s*[:：]\s*[“\"']?([^<|\\n]+)", description, re.I)
         if match:
             album = clean(re.sub(r"<[^>]+>", "", match.group(1))).strip("”\"' ")
     if not artist and " – " in title:
