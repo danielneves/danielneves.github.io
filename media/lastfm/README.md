@@ -18,7 +18,7 @@ Perfil monitorado: [danielnbl](https://www.last.fm/user/danielnbl)
 
 ## Limitações e integridade dos dados
 
-A fonte é o serviço comunitário [lfm.xiffy.nl](https://lfm.xiffy.nl/), não uma API oficial do Last.fm. O feed recente tem janela limitada; por isso a coleta roda a cada 30 minutos. Audições perdidas enquanto o workflow ou a fonte estiver indisponível não podem ser recuperadas com garantia.
+A fonte é o serviço comunitário [lfm.xiffy.nl](https://lfm.xiffy.nl/), não uma API oficial do Last.fm. A implementação consultada chama `user.getrecenttracks` sem solicitar um limite maior, portanto usa o limite padrão de 50 faixas por consulta. A rotina semanal respeita a preferência por baixa frequência, mas pode subcontar reproduções quando houver 50 ou mais faixas na janela de sete dias. O coletor emite um alerta se detectar esse risco. Audições perdidas enquanto o workflow ou a fonte estiver indisponível não podem ser recuperadas com garantia.
 
 A descoberta é considerada nova quando a primeira audição daquele álbum aparece no histórico coletado. Isso significa **primeira descoberta registrada pelo nosso monitoramento**, não necessariamente a primeira audição de toda a vida do perfil.
 
