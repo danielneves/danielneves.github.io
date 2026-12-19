@@ -9,12 +9,15 @@
       date: "2026.12.12",
       rating: 5,
       comment: "",
-      source: "PERSONAL ARCHIVE · MANUAL ENTRY",
+      source: "ARQUIVO PESSOAL · REGISTRO MANUAL",
       mark: "Z",
       coverImage: "https://assets.teenvogue.com/photos/6aa14acc207f0581b830ba9c/1%3A1/w_2560%2Cc_limit/intro-keyart-med.jpeg"
     }
   ];
   const categories = ["All", "Games", "Movies", "Series", "Books", "Music", "Other"];
+  const categoryLabels = { All: "Tudo", Games: "Jogos", Movies: "Filmes", Series: "Séries", Books: "Livros", Music: "Música", Other: "Outros" };
+  const monthFormatter = new Intl.DateTimeFormat("pt-BR", { month: "long", year: "numeric" });
+  const dateFormatter = new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "short" });
   let years = [...new Set(entries.map(entry => entry.year))].sort((a,b) => b-a);
   let activeYear = years.includes(2026) ? 2026 : (years[0] || new Date().getFullYear());
 
@@ -36,7 +39,7 @@
         date,
         rating,
         comment: comment || "",
-        source: comment ? "PERSONAL REVIEW · LETTERBOXD" : "LETTERBOXD · DIARY",
+        source: comment ? "RESENHA PESSOAL · LETTERBOXD" : "DIÁRIO · LETTERBOXD",
         rewatch: Boolean(rewatch),
         url: `https://boxd.it/${slug}`
       });
@@ -80,34 +83,76 @@
 
   function renderFilters() {
     filterOptions.innerHTML = categories.map(category =>
-      `<button class="filter-option" type="button" data-category="${category}" aria-pressed="${category === activeCategory}">${category}</button>`
+      `<button class="filter-option" type="button" data-category="${category}" aria-pressed="${category === activeCategory}">${categoryLabels[category]}</button>`
     ).join("");
     $("filter-dot").hidden = activeCategory === "All";
   }
 
   function stars(rating) {
     if (!rating) return "";
-    return "★".repeat(Math.max(0, Math.min(5, rating))) +
-      `<span style="color:#55594f">${"★".repeat(5 - Math.max(0, Math.min(5, rating)))}</span>`;
+    const value = Math.max(0, Math.min(5, Number(rating)));
+    const full = Math.floor(value);
+    const half = value - full >= 0.5;
+    const emptyStars = 5 - full - (half ? 1 : 0);
+    return "★".repeat(full) + (half ? "½" : "") +
+      `<span class="empty-stars">${"★".repeat(emptyStars)}</span>`;
   }
 
   function renderEntries() {
     const visible = entries.filter(entry => entry.year === activeYear &&
       (activeCategory === "All" || entry.category === activeCategory));
-    count.textContent = `${String(visible.length).padStart(2,"0")} ENTRIES`;
-    list.innerHTML = visible.map((entry, index) => `
-      <article class="media-row${entry.coverImage ? "" : " no-cover"}" style="animation-delay:${index * 35}ms">
-        ${entry.coverImage ? `<div class="cover has-image" aria-hidden="true"><img src="${escapeHtml(entry.coverImage)}" alt="" loading="lazy"></div>` : ""}
-        <div class="media-copy">
-          <h2 class="media-title">${!entry.coverImage && entry.url ? `<a href="${escapeHtml(entry.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(entry.title)}</a>` : escapeHtml(entry.title)}</h2>
-          <div class="media-rating" aria-label="${entry.rating ? entry.rating + ' out of 5 stars' : 'Not rated'}">${stars(entry.rating)}</div>
-          <p class="media-date">${escapeHtml(entry.date)}</p>
-        </div>
-        <div class="media-actions">
-          <span class="media-category">${escapeHtml(entry.category)}</span>
-          ${entry.comment ? `<button class="comment-button" type="button" data-comment="${escapeHtml(entry.id)}" aria-label="Read comment for ${escapeHtml(entry.title)}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5A1.5 1.5 0 0 1 4.5 3h11A1.5 1.5 0 0 1 17 4.5v8a1.5 1.5 0 0 1-1.5 1.5H8l-4.5 3v-3.2A1.5 1.5 0 0 1 3 12.5z"/></svg></button>` : ""}
-        </div>
-      </article>`).join("");
+    count.textContent = `${visible.length} ${visible.length === 1 ? "REGISTRO" : "REGISTROS"}`;
+
+    const months = new Map();
+    for (const entry of visible) {
+      const [year, month, day] = entry.date.split(".").map(Number);
+      const date = new Date(year, month - 1, day);
+      const key = `${year}-${String(month).padStart(2, "0")}`;
+      if (!months.has(key)) months.set(key, { date, entries: [] });
+      months.get(key).entries.push(entry);
+    }
+
+    const monthSections = [...months.entries()].sort((a, b) => b[0].localeCompare(a[0]));
+    list.innerHTML = monthSections.map(([key, month]) => {
+      const monthTitle = monthFormatter.format(month.date);
+      const monthEntries = month.entries.sort((a, b) => b.date.localeCompare(a.date));
+      const groupedCategories = categories.filter(category => category !== "All" &&
+        monthEntries.some(entry => entry.category === category) &&
+        (activeCategory === "All" || activeCategory === category));
+
+      const categorySections = groupedCategories.map(category => {
+        const categoryEntries = monthEntries.filter(entry => entry.category === category);
+        return `
+          <section class="month-category" aria-label="${categoryLabels[category]}">
+            <h3 class="category-heading">${categoryLabels[category]} <span>${categoryEntries.length}</span></h3>
+            ${categoryEntries.map((entry, index) => {
+              const [year, monthNumber, day] = entry.date.split(".").map(Number);
+              const displayDate = dateFormatter.format(new Date(year, monthNumber - 1, day)).replace(".", "").toUpperCase();
+              return `
+                <article class="media-row${entry.coverImage ? "" : " no-cover"}" style="animation-delay:${index * 25}ms">
+                  ${entry.coverImage ? `<div class="cover has-image" aria-hidden="true"><img src="${escapeHtml(entry.coverImage)}" alt="" loading="lazy"></div>` : ""}
+                  <div class="media-copy">
+                    <h2 class="media-title">${!entry.coverImage && entry.url ? `<a href="${escapeHtml(entry.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(entry.title)}</a>` : escapeHtml(entry.title)}</h2>
+                    <div class="media-rating" aria-label="${entry.rating ? entry.rating + ' de 5 estrelas' : 'Sem avaliação'}">${stars(entry.rating)}</div>
+                    <p class="media-date">${displayDate}</p>
+                  </div>
+                  <div class="media-actions">
+                    ${entry.comment ? `<button class="comment-button" type="button" data-comment="${escapeHtml(entry.id)}" aria-label="Ler comentário sobre ${escapeHtml(entry.title)}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5A1.5 1.5 0 0 1 4.5 3h11A1.5 1.5 0 0 1 17 4.5v8a1.5 1.5 0 0 1-1.5 1.5H8l-4.5 3v-3.2A1.5 1.5 0 0 1 3 12.5z"/></svg></button>` : ""}
+                  </div>
+                </article>`;
+            }).join("")}
+          </section>`;
+      }).join("");
+
+      return `
+        <section class="month-section" aria-labelledby="month-${key}">
+          <header class="month-heading">
+            <h2 id="month-${key}">${monthTitle}</h2>
+            <span>${monthEntries.length} ${monthEntries.length === 1 ? "item" : "itens"}</span>
+          </header>
+          ${categorySections}
+        </section>`;
+    }).join("");
     empty.hidden = visible.length > 0;
   }
 
@@ -126,14 +171,14 @@
     $("drawer-title").innerHTML = entry.url
       ? `<a href="${escapeHtml(entry.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(entry.title)}</a>`
       : escapeHtml(entry.title);
-    $("drawer-meta").textContent = [entry.category.toUpperCase(), entry.platform || "", entry.date, entry.rating ? starsText(entry.rating) : ""].filter(Boolean).join("  ·  ");
+    $("drawer-meta").textContent = [categoryLabels[entry.category] || entry.category, entry.platform || "", entry.date, entry.rating ? starsText(entry.rating) : ""].filter(Boolean).join("  ·  ");
     $("drawer-comment").textContent = entry.comment;
     backdrop.hidden = false;
     document.body.style.overflow = "hidden";
     $("drawer-close").focus();
   }
 
-  function starsText(rating) { return "★".repeat(rating); }
+  function starsText(rating) { return String(rating) + " de 5 estrelas"; }
 
   function closeDrawer() {
     backdrop.hidden = true;
@@ -192,7 +237,7 @@
     console.error(error);
     count.textContent = "ARCHIVE UNAVAILABLE";
     empty.hidden = false;
-    empty.querySelector("p").textContent = "Could not load the archive.";
-    empty.querySelector("span:last-child").textContent = "Please refresh the page and try again.";
+    empty.querySelector("p").textContent = "Não foi possível carregar o arquivo.";
+    empty.querySelector("span:last-child").textContent = "Atualize a página e tente novamente.";
   });
 })();
