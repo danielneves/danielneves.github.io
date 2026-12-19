@@ -1,0 +1,27 @@
+# Arquivo Last.fm
+
+Perfil monitorado: [danielnbl](https://www.last.fm/user/danielnbl)
+
+## Como funciona
+
+- O GitHub Actions consulta o feed público de faixas recentes a cada 30 minutos.
+- Cada audição é guardada em `plays.json`, com identificador para deduplicação.
+- Os registros são agrupados por mês no fuso `America/Fortaleza`.
+- Cada arquivo mensal contém o top 5 de álbuns, agrupados por artista + álbum e ordenados pela quantidade de audições.
+- `index.json` lista os meses disponíveis para o site.
+
+## Arquivos
+
+- `plays.json`: histórico incremental de audições capturadas.
+- `YYYY-MM.json`: snapshot mensal e ranking dos cinco álbuns mais ouvidos.
+- `index.json`: índice dos snapshots.
+
+## Limitações e integridade dos dados
+
+A fonte é o serviço comunitário [lfm.xiffy.nl](https://lfm.xiffy.nl/), não uma API oficial do Last.fm. O feed recente tem janela limitada; por isso a coleta roda a cada 30 minutos. Audições perdidas enquanto o workflow ou a fonte estiver indisponível não podem ser recuperadas com garantia.
+
+A descoberta é considerada nova quando a primeira audição daquele álbum aparece no histórico coletado. Isso significa **primeira descoberta registrada pelo nosso monitoramento**, não necessariamente a primeira audição de toda a vida do perfil.
+
+O parser só contabiliza itens que tragam data, artista e álbum. Se o formato do feed mudar ou deixar de fornecer o álbum, esses itens serão ignorados em vez de gerar dados incorretos.
+
+Não há chave de API no repositório. O serviço RSS é uma dependência externa e pode mudar ou ficar indisponível; os JSONs já salvos permanecem no histórico.
