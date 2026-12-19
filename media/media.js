@@ -12,7 +12,7 @@
       comment: "",
       source: "PERSONAL ARCHIVE · MANUAL ENTRY",
       mark: "Z",
-      coverImage: "https://cdn.wikimg.net/en/zeldawiki/images/thumb/d/d1/OoT_Link_Ocarina_Artwork_2.png/1200px-OoT_Link_Ocarina_Artwork_2.png"
+      coverImage: "https://assets.teenvogue.com/photos/6aa14acc207f0581b830ba9c/1%3A1/w_2560%2Cc_limit/intro-keyart-med.jpeg"
     }
   ];
   const categories = ["All", "Games", "Movies", "Series", "Books", "Music", "Other"];
