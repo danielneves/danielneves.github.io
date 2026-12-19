@@ -4,7 +4,7 @@ Perfil monitorado: [danielnbl](https://www.last.fm/user/danielnbl)
 
 ## Como funciona
 
-- O GitHub Actions consulta o feed público de faixas recentes a cada 30 minutos.
+- O GitHub Actions consulta o feed público de faixas recentes uma vez por semana, às segundas-feiras às 09:00 (horário de Fortaleza).
 - Cada audição é guardada em `plays.json`, com identificador para deduplicação.
 - Os registros são agrupados por mês no fuso `America/Fortaleza`.
 - Cada arquivo mensal contém o top 5 de álbuns, agrupados por artista + álbum e ordenados pela quantidade de audições.
