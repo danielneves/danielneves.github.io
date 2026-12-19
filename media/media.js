@@ -9,7 +9,7 @@
       date: "2026.12.12",
       rating: 5,
       comment: "",
-      source: "PERSONAL ARCHIVE · MANUAL ENTRY",
+      source: "ARQUIVO PESSOAL · REGISTRO MANUAL",
       mark: "Z",
       coverImage: "https://assets.teenvogue.com/photos/6aa14acc207f0581b830ba9c/1%3A1/w_2560%2Cc_limit/intro-keyart-med.jpeg"
     }
