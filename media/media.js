@@ -65,7 +65,7 @@
           id: "lastfm-" + month.month + "-" + album.rank + "-" + album.artist + "-" + album.name,
           title: album.name, artist: album.artist, category: "Music", year: snapshot.year,
           date: snapshot.year + "." + String(snapshot.month).padStart(2, "0") + ".01",
-          playCount: album.play_count, isNewDiscovery: album.is_new_discovery,
+          playCount: album.play_count, rank: album.rank, isNewDiscovery: album.is_new_discovery,
           source: "LAST.FM · ARQUIVO MENSAL", coverImage: album.image || "",
           url: album.url || "https://www.last.fm/user/danielnbl"
         });
@@ -79,6 +79,10 @@
 
   let activeCategory = "All";
   let lastFocused = null;
+  let revealObserver = null;
+  let renderTimer = null;
+  let filterCloseTimer = null;
+  let drawerCloseTimer = null;
 
   const $ = id => document.getElementById(id);
   const yearSelect = $("year-select");
@@ -123,6 +127,58 @@
       `<span class="empty-stars">${"★".repeat(emptyStars)}</span>`;
   }
 
+  function musicPlaceholderMarkup() {
+    const rows = Array.from({ length: 5 }, (_, index) => {
+      const rank = String(index + 1).padStart(2, "0");
+      return `
+        <article class="media-row music-row album-placeholder" aria-hidden="true" style="--row-index:${index}">
+          <div class="cover album-cover album-cover-placeholder"><span>${rank}</span></div>
+          <div class="media-copy">
+            <h4 class="media-title">Álbum aguardando dados</h4>
+            <p class="media-artist">As primeiras audições vão preencher este espaço</p>
+            <p class="media-play-count">— reproduções no mês</p>
+          </div>
+          <span class="album-rank">${rank}</span>
+        </article>`;
+    }).join("");
+
+    return `
+      <section class="month-category music-category music-placeholder" aria-label="Música">
+        <h3 class="category-heading">
+          <span>Música</span>
+          <span>05</span>
+          <a class="music-source" href="https://www.last.fm/user/danielnbl" target="_blank" rel="noopener noreferrer">LAST.FM ↗</a>
+        </h3>
+        <p class="music-caption">TOP 5 · ÁLBUNS MAIS OUVIDOS NO MÊS</p>
+        <p class="music-discovery-hint">A indicação de nova descoberta aparece quando o álbum surge pela primeira vez no histórico monitorado.</p>
+        ${rows}
+      </section>`;
+  }
+
+  function observeRevealTargets() {
+    const targets = list.querySelectorAll(".month-section, .month-category");
+    if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      targets.forEach(target => target.classList.add("is-visible"));
+      return;
+    }
+
+    if (revealObserver) revealObserver.disconnect();
+    revealObserver = new IntersectionObserver(items => {
+      items.forEach(item => {
+        if (item.isIntersecting) {
+          item.target.classList.add("is-visible");
+          revealObserver.unobserve(item.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
+
+    targets.forEach(target => {
+      target.classList.remove("is-visible");
+      target.classList.add("scroll-reveal");
+      revealObserver.observe(target);
+    });
+  }
+
   function renderEntries() {
     const visible = entries.filter(entry => entry.year === activeYear &&
       (activeCategory === "All" || entry.category === activeCategory));
@@ -138,37 +194,82 @@
     }
 
     const monthSections = [...months.entries()].sort((a, b) => b[0].localeCompare(a[0]));
+    const latestMonthKey = monthSections[0]?.[0];
+    const renderMusicPlaceholderOnly = activeYear === new Date().getFullYear() &&
+      activeCategory === "Music" && monthSections.length === 0;
+
+    if (renderMusicPlaceholderOnly) {
+      const now = new Date();
+      const key = `${activeYear}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+      const date = new Date(activeYear, now.getMonth(), 1);
+      list.innerHTML = `
+        <section class="month-section" aria-labelledby="month-${key}">
+          <header class="month-heading">
+            <h2 id="month-${key}">${monthFormatter.format(date)}</h2>
+            <span>0 itens</span>
+          </header>
+          ${musicPlaceholderMarkup()}
+        </section>`;
+      empty.hidden = true;
+      observeRevealTargets();
+      return;
+    }
+
     list.innerHTML = monthSections.map(([key, month]) => {
       const monthTitle = monthFormatter.format(month.date);
-      const monthEntries = month.entries.sort((a, b) => b.date.localeCompare(a.date));
+      const monthEntries = month.entries.sort((a, b) => {
+        if (a.category === "Music" && b.category === "Music") return (a.rank || 99) - (b.rank || 99);
+        return b.date.localeCompare(a.date);
+      });
       const groupedCategories = categories.filter(category => category !== "All" &&
         monthEntries.some(entry => entry.category === category) &&
         (activeCategory === "All" || activeCategory === category));
 
       const categorySections = groupedCategories.map(category => {
         const categoryEntries = monthEntries.filter(entry => entry.category === category);
+        const musicCategory = category === "Music";
         return `
-          <section class="month-category" aria-label="${categoryLabels[category]}">
-            <h3 class="category-heading">${categoryLabels[category]} <span>${categoryEntries.length}</span></h3>
+          <section class="month-category${musicCategory ? " music-category" : ""}" aria-label="${categoryLabels[category]}">
+            <h3 class="category-heading">
+              <span>${categoryLabels[category]}</span>
+              <span>${String(categoryEntries.length).padStart(2, "0")}</span>
+              ${musicCategory ? '<a class="music-source" href="https://www.last.fm/user/danielnbl" target="_blank" rel="noopener noreferrer">LAST.FM ↗</a>' : ""}
+            </h3>
+            ${musicCategory ? '<p class="music-caption">TOP 5 · ÁLBUNS MAIS OUVIDOS NO MÊS</p><p class="music-discovery-hint">A indicação de nova descoberta aparece quando o álbum surge pela primeira vez no histórico monitorado.</p>' : ""}
             ${categoryEntries.map((entry, index) => {
               const [year, monthNumber, day] = entry.date.split(".").map(Number);
               const displayDate = dateFormatter.format(new Date(year, monthNumber - 1, day)).replace(".", "").toUpperCase();
+              const isAlbum = entry.category === "Music" && Number(entry.playCount) > 0;
+              const rank = String(entry.rank || index + 1).padStart(2, "0");
+              const coverMarkup = isAlbum
+                ? (entry.coverImage
+                  ? `<div class="cover album-cover has-image" aria-hidden="true"><img src="${escapeHtml(entry.coverImage)}" alt="" loading="lazy"></div>`
+                  : `<div class="cover album-cover album-cover-placeholder" aria-hidden="true"><span>${rank}</span></div>`)
+                : (entry.coverImage
+                  ? `<div class="cover has-image" aria-hidden="true"><img src="${escapeHtml(entry.coverImage)}" alt="" loading="lazy"></div>`
+                  : "");
               return `
-                <article class="media-row${entry.coverImage ? "" : " no-cover"}" style="animation-delay:${index * 25}ms">
-                  ${entry.coverImage ? `<div class="cover has-image" aria-hidden="true"><img src="${escapeHtml(entry.coverImage)}" alt="" loading="lazy"></div>` : ""}
+                <article class="media-row${coverMarkup ? "" : " no-cover"}${isAlbum ? " music-row" : ""}" style="--row-index:${index}">
+                  ${coverMarkup}
                   <div class="media-copy">
                     <h2 class="media-title">${entry.url ? `<a href="${escapeHtml(entry.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(entry.title)}</a>` : escapeHtml(entry.title)}</h2>
                     ${entry.artist ? `<p class="media-artist">${escapeHtml(entry.artist)}</p>` : ""}
-                    ${entry.playCount ? `<p class="media-play-count">${entry.playCount} reproduções no mês${entry.isNewDiscovery ? " · primeira descoberta registrada" : ""}</p>` : `<div class="media-rating" aria-label="${entry.rating ? entry.rating + ' de 5 estrelas' : 'Sem avaliação'}">${stars(entry.rating)}</div>`}
+                    ${entry.playCount ? `<p class="media-play-count">${entry.playCount} reproduções no mês${entry.isNewDiscovery ? ' <span class="discovery-note">· nova descoberta registrada</span>' : ""}</p>` : `<div class="media-rating" aria-label="${entry.rating ? entry.rating + ' de 5 estrelas' : 'Sem avaliação'}">${stars(entry.rating)}</div>`}
                     <p class="media-date">${displayDate}</p>
                   </div>
                   <div class="media-actions">
-                    ${entry.comment ? `<button class="comment-button" type="button" data-comment="${escapeHtml(entry.id)}" aria-label="Ler comentário sobre ${escapeHtml(entry.title)}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5A1.5 1.5 0 0 1 4.5 3h11A1.5 1.5 0 0 1 17 4.5v8a1.5 1.5 0 0 1-1.5 1.5H8l-4.5 3v-3.2A1.5 1.5 0 0 1 3 12.5z"/></svg></button>` : ""}
+                    ${isAlbum
+                      ? `<span class="album-rank" aria-label="Posição ${rank}">${rank}</span>`
+                      : (entry.comment ? `<button class="comment-button" type="button" data-comment="${escapeHtml(entry.id)}" aria-label="Ler comentário sobre ${escapeHtml(entry.title)}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5A1.5 1.5 0 0 1 4.5 3h11A1.5 1.5 0 0 1 17 4.5v8a1.5 1.5 0 0 1-1.5 1.5H8l-4.5 3v-3.2A1.5 1.5 0 0 1 3 12.5z"/></svg></button>` : "")}
                   </div>
                 </article>`;
             }).join("")}
           </section>`;
       }).join("");
+
+      const showMusicPlaceholder = activeYear === new Date().getFullYear() &&
+        activeCategory === "All" && key === latestMonthKey &&
+        !monthEntries.some(entry => entry.category === "Music");
 
       return `
         <section class="month-section" aria-labelledby="month-${key}">
@@ -177,15 +278,35 @@
             <span>${monthEntries.length} ${monthEntries.length === 1 ? "item" : "itens"}</span>
           </header>
           ${categorySections}
+          ${showMusicPlaceholder ? musicPlaceholderMarkup() : ""}
         </section>`;
     }).join("");
-    empty.hidden = visible.length > 0;
+
+    empty.hidden = visible.length > 0 || renderMusicPlaceholderOnly;
+    observeRevealTargets();
+  }
+
+  function transitionEntries() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      renderEntries();
+      return;
+    }
+    list.classList.add("is-changing");
+    window.clearTimeout(renderTimer);
+    renderTimer = window.setTimeout(() => {
+      renderEntries();
+      list.classList.remove("is-changing");
+      list.classList.add("is-entering");
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => list.classList.remove("is-entering"));
+      });
+    }, 150);
   }
 
   function setYear(year) {
     activeYear = Number(year);
     renderYears();
-    renderEntries();
+    transitionEntries();
   }
 
   function openComment(entry) {
@@ -199,17 +320,29 @@
       : escapeHtml(entry.title);
     $("drawer-meta").textContent = [categoryLabels[entry.category] || entry.category, entry.platform || "", entry.date, entry.rating ? starsText(entry.rating) : ""].filter(Boolean).join("  ·  ");
     $("drawer-comment").textContent = entry.comment;
+    window.clearTimeout(drawerCloseTimer);
     backdrop.hidden = false;
     document.body.style.overflow = "hidden";
+    window.requestAnimationFrame(() => backdrop.classList.add("is-open"));
     $("drawer-close").focus();
   }
 
   function starsText(rating) { return String(rating) + " de 5 estrelas"; }
 
   function closeDrawer() {
-    backdrop.hidden = true;
-    document.body.style.overflow = "";
-    if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
+    if (backdrop.hidden) return;
+    backdrop.classList.remove("is-open");
+    const finishClose = () => {
+      backdrop.hidden = true;
+      document.body.style.overflow = "";
+      if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
+    };
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      finishClose();
+    } else {
+      window.clearTimeout(drawerCloseTimer);
+      drawerCloseTimer = window.setTimeout(finishClose, 260);
+    }
   }
 
   $("previous-year").addEventListener("click", () => {
@@ -225,23 +358,36 @@
     const button = event.target.closest("[data-year]");
     if (button) setYear(button.dataset.year);
   });
+  function setFilterOpen(open) {
+    window.clearTimeout(filterCloseTimer);
+    filterTrigger.setAttribute("aria-expanded", String(open));
+    if (open) {
+      filterMenu.hidden = false;
+      window.requestAnimationFrame(() => filterMenu.classList.add("is-open"));
+    } else {
+      filterMenu.classList.remove("is-open");
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        filterMenu.hidden = true;
+      } else {
+        filterCloseTimer = window.setTimeout(() => { filterMenu.hidden = true; }, 190);
+      }
+    }
+  }
+
   filterTrigger.addEventListener("click", () => {
     const expanded = filterTrigger.getAttribute("aria-expanded") === "true";
-    filterTrigger.setAttribute("aria-expanded", String(!expanded));
-    filterMenu.hidden = expanded;
+    setFilterOpen(!expanded);
   });
   filterOptions.addEventListener("click", event => {
     const button = event.target.closest("[data-category]");
     if (!button) return;
     activeCategory = button.dataset.category;
     renderFilters();
-    renderEntries();
+    transitionEntries();
+    setFilterOpen(false);
   });
   document.addEventListener("click", event => {
-    if (!event.target.closest(".filter-wrap")) {
-      filterMenu.hidden = true;
-      filterTrigger.setAttribute("aria-expanded", "false");
-    }
+    if (!event.target.closest(".filter-wrap")) setFilterOpen(false);
     const commentButton = event.target.closest("[data-comment]");
     if (commentButton) openComment(entries.find(entry => entry.id === commentButton.dataset.comment));
     if (event.target === backdrop) closeDrawer();
@@ -249,11 +395,11 @@
   $("drawer-close").addEventListener("click", closeDrawer);
   document.addEventListener("keydown", event => {
     if (event.key === "Escape" && !backdrop.hidden) closeDrawer();
-    if (event.key === "ArrowLeft" && !backdrop.hidden === false && !["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName)) {
+    if (event.key === "ArrowLeft" && backdrop.hidden && !["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName)) {
       const index = years.indexOf(activeYear);
       if (index < years.length - 1) setYear(years[index + 1]);
     }
-    if (event.key === "ArrowRight" && !backdrop.hidden === false && !["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName)) {
+    if (event.key === "ArrowRight" && backdrop.hidden && !["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName)) {
       const index = years.indexOf(activeYear);
       if (index > 0) setYear(years[index - 1]);
     }
