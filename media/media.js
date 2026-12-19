@@ -1,5 +1,4 @@
 (() => {
-  // Manually added completed game. Letterboxd diary import remains a separate step.
   const entries = [
     {
       id: "manual-ocarina-of-time-2026",
