@@ -1,0 +1,155 @@
+(() => {
+  // Temporary visual fixtures for the first UI milestone.
+  // Replace with imported Letterboxd Diary + persisted manual entries in the data milestone.
+  const entries = [
+    { id: "demo-1", title: "Perfect Days", category: "Movies", year: 2026, date: "2026.12.14", rating: 5, comment: "Example comment shown to demonstrate the drawer interaction.", source: "SAMPLE COMMENT · DEMO", mark: "P", cover: "linear-gradient(145deg,#8b9b7c,#263b31)" },
+    { id: "demo-2", title: "The Boy and the Heron", category: "Movies", year: 2026, date: "2026.11.28", rating: 4, comment: "", source: "SAMPLE COMMENT · DEMO", mark: "H", cover: "linear-gradient(145deg,#708a9a,#26394b)" },
+    { id: "demo-3", title: "The Legend of Zelda", category: "Games", year: 2026, date: "2026.10.03", rating: null, comment: "Example manual note shown in this preview.", source: "SAMPLE COMMENT · DEMO", mark: "Z", cover: "linear-gradient(145deg,#a18d5c,#39452f)" },
+    { id: "demo-4", title: "A Psalm for the Wild-Built", category: "Books", year: 2025, date: "2025.08.19", rating: 5, comment: "Example note shown in this preview.", source: "SAMPLE COMMENT · DEMO", mark: "A", cover: "linear-gradient(145deg,#b78d69,#4d4938)" },
+    { id: "demo-5", title: "Past Lives", category: "Movies", year: 2025, date: "2025.04.12", rating: 4, comment: "", source: "SAMPLE COMMENT · DEMO", mark: "P", cover: "linear-gradient(145deg,#8c7779,#3f343c)" },
+    { id: "demo-6", title: "Hades", category: "Games", year: 2024, date: "2024.09.05", rating: 5, comment: "Example comment shown to demonstrate the drawer interaction.", source: "SAMPLE COMMENT · DEMO", mark: "H", cover: "linear-gradient(145deg,#b56c4b,#482b2d)" }
+  ];
+  const categories = ["All", "Games", "Movies", "Series", "Books", "Music", "Other"];
+  const years = [...new Set(entries.map(entry => entry.year))].sort((a,b) => b-a);
+  let activeYear = years[0] || new Date().getFullYear();
+  let activeCategory = "All";
+  let lastFocused = null;
+
+  const $ = id => document.getElementById(id);
+  const yearSelect = $("year-select");
+  const yearTrack = $("year-track");
+  const list = $("archive-list");
+  const empty = $("empty-state");
+  const count = $("entry-count");
+  const filterTrigger = $("filter-trigger");
+  const filterMenu = $("filter-menu");
+  const filterOptions = $("filter-options");
+  const backdrop = $("drawer-backdrop");
+  const drawer = $("comment-drawer");
+
+  const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  }[char]));
+
+  function renderYears() {
+    yearSelect.innerHTML = years.map(year => `<option value="${year}">${year}</option>`).join("");
+    yearSelect.value = String(activeYear);
+    yearTrack.innerHTML = years.map(year =>
+      `<button type="button" data-year="${year}" aria-current="${year === activeYear ? "true" : "false"}">${year}</button>`
+    ).join("");
+    $("previous-year").disabled = years.indexOf(activeYear) === years.length - 1;
+    $("next-year").disabled = years.indexOf(activeYear) <= 0;
+  }
+
+  function renderFilters() {
+    filterOptions.innerHTML = categories.map(category =>
+      `<button class="filter-option" type="button" data-category="${category}" aria-pressed="${category === activeCategory}">${category}</button>`
+    ).join("");
+    $("filter-dot").hidden = activeCategory === "All";
+  }
+
+  function stars(rating) {
+    if (!rating) return "";
+    return "★".repeat(Math.max(0, Math.min(5, rating))) +
+      `<span style="color:#55594f">${"★".repeat(5 - Math.max(0, Math.min(5, rating)))}</span>`;
+  }
+
+  function renderEntries() {
+    const visible = entries.filter(entry => entry.year === activeYear &&
+      (activeCategory === "All" || entry.category === activeCategory));
+    count.textContent = `${String(visible.length).padStart(2,"0")} ENTRIES`;
+    list.innerHTML = visible.map((entry, index) => `
+      <article class="media-row" style="animation-delay:${index * 35}ms">
+        <div class="cover" style="--cover:${entry.cover}" aria-hidden="true"><span>${escapeHtml(entry.mark)}</span></div>
+        <div class="media-copy">
+          <h2 class="media-title">${escapeHtml(entry.title)}</h2>
+          <div class="media-rating" aria-label="${entry.rating ? entry.rating + ' out of 5 stars' : 'Not rated'}">${stars(entry.rating)}</div>
+          <p class="media-date">${escapeHtml(entry.date)}</p>
+        </div>
+        <div class="media-actions">
+          <span class="media-category">${escapeHtml(entry.category)}</span>
+          ${entry.comment ? `<button class="comment-button" type="button" data-comment="${escapeHtml(entry.id)}" aria-label="Read comment for ${escapeHtml(entry.title)}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5A1.5 1.5 0 0 1 4.5 3h11A1.5 1.5 0 0 1 17 4.5v8a1.5 1.5 0 0 1-1.5 1.5H8l-4.5 3v-3.2A1.5 1.5 0 0 1 3 12.5z"/></svg></button>` : ""}
+        </div>
+      </article>`).join("");
+    empty.hidden = visible.length > 0;
+  }
+
+  function setYear(year) {
+    activeYear = Number(year);
+    renderYears();
+    renderEntries();
+  }
+
+  function openComment(entry) {
+    if (!entry || !entry.comment) return;
+    lastFocused = document.activeElement;
+    $("drawer-art").style.setProperty("--cover", entry.cover);
+    $("drawer-art").textContent = entry.mark;
+    $("drawer-source").textContent = entry.source;
+    $("drawer-title").textContent = entry.title;
+    $("drawer-meta").textContent = [entry.category.toUpperCase(), entry.date, entry.rating ? starsText(entry.rating) : ""].filter(Boolean).join("  ·  ");
+    $("drawer-comment").textContent = entry.comment;
+    backdrop.hidden = false;
+    document.body.style.overflow = "hidden";
+    $("drawer-close").focus();
+  }
+
+  function starsText(rating) { return "★".repeat(rating); }
+
+  function closeDrawer() {
+    backdrop.hidden = true;
+    document.body.style.overflow = "";
+    if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
+  }
+
+  $("previous-year").addEventListener("click", () => {
+    const index = years.indexOf(activeYear);
+    if (index < years.length - 1) setYear(years[index + 1]);
+  });
+  $("next-year").addEventListener("click", () => {
+    const index = years.indexOf(activeYear);
+    if (index > 0) setYear(years[index - 1]);
+  });
+  yearSelect.addEventListener("change", event => setYear(event.target.value));
+  yearTrack.addEventListener("click", event => {
+    const button = event.target.closest("[data-year]");
+    if (button) setYear(button.dataset.year);
+  });
+  filterTrigger.addEventListener("click", () => {
+    const expanded = filterTrigger.getAttribute("aria-expanded") === "true";
+    filterTrigger.setAttribute("aria-expanded", String(!expanded));
+    filterMenu.hidden = expanded;
+  });
+  filterOptions.addEventListener("click", event => {
+    const button = event.target.closest("[data-category]");
+    if (!button) return;
+    activeCategory = button.dataset.category;
+    renderFilters();
+    renderEntries();
+  });
+  document.addEventListener("click", event => {
+    if (!event.target.closest(".filter-wrap")) {
+      filterMenu.hidden = true;
+      filterTrigger.setAttribute("aria-expanded", "false");
+    }
+    const commentButton = event.target.closest("[data-comment]");
+    if (commentButton) openComment(entries.find(entry => entry.id === commentButton.dataset.comment));
+    if (event.target === backdrop) closeDrawer();
+  });
+  $("drawer-close").addEventListener("click", closeDrawer);
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !backdrop.hidden) closeDrawer();
+    if (event.key === "ArrowLeft" && !backdrop.hidden === false && !["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName)) {
+      const index = years.indexOf(activeYear);
+      if (index < years.length - 1) setYear(years[index + 1]);
+    }
+    if (event.key === "ArrowRight" && !backdrop.hidden === false && !["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName)) {
+      const index = years.indexOf(activeYear);
+      if (index > 0) setYear(years[index - 1]);
+    }
+  });
+
+  renderYears();
+  renderFilters();
+  renderEntries();
+})();
