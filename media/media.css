@@ -215,3 +215,6 @@ h1 em { color: var(--accent); font-weight: 400; }
 .empty-stars { color:#55594f; }
 .media-rating { letter-spacing:.08em; }
 @media (max-width:600px) { .intro { padding:64px 0 48px; } .month-section { padding-top:24px; } .month-heading h2 { font-size:30px; } .month-category { padding-top:14px; } .category-heading { font-size:9px; } .month-category .media-row { min-height:100px; } }
+
+.media-artist { margin: -2px 0 5px; color: var(--muted); font: 12px var(--sans); }
+.media-play-count { margin: 0 0 4px; color: var(--accent); font: 9px var(--mono); letter-spacing: .04em; }
