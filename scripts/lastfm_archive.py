@@ -128,7 +128,10 @@ def main():
     STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     by_month = defaultdict(list)
+    first_seen = {}
     for play in state["plays"]:
+        album_key = (play["artist"].casefold(), play["album"].casefold())
+        first_seen.setdefault(album_key, play["played_at"])
         moment = dt.datetime.fromisoformat(play["played_at"]).astimezone(TZ)
         by_month[moment.strftime("%Y-%m")].append(play)
 
@@ -141,7 +144,7 @@ def main():
                 albums[key] = {
                     "artist": play["artist"], "name": play["album"], "play_count": 0,
                     "image": play.get("image", ""), "url": play.get("url", ""),
-                    "first_played_at": play["played_at"],
+                    "first_played_at": first_seen[key],
                 }
             album = albums[key]
             album["play_count"] += 1
@@ -152,7 +155,7 @@ def main():
         ranking = sorted(albums.values(), key=lambda album: (-album["play_count"], album["artist"].casefold(), album["name"].casefold()))[:5]
         for rank, album in enumerate(ranking, 1):
             album["rank"] = rank
-            album["is_new_discovery"] = album["first_played_at"][:7] == month_key
+            album["is_new_discovery"] = first_seen[(album["artist"].casefold(), album["name"].casefold())][:7] == month_key
         year, month = map(int, month_key.split("-"))
         snapshot = {
             "username": USERNAME,
