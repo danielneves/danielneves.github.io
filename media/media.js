@@ -2,12 +2,12 @@
   // Temporary visual fixtures for the first UI milestone.
   // Replace with imported Letterboxd Diary + persisted manual entries in the data milestone.
   const entries = [
-    { id: "demo-1", title: "Perfect Days", category: "Movies", year: 2026, date: "2026.12.14", rating: 5, comment: "A quiet reminder that attention can be a way of loving the world. I kept thinking about the small rituals long after it ended.", source: "PERSONAL REVIEW · LETTERBOXD", mark: "P", cover: "linear-gradient(145deg,#8b9b7c,#263b31)" },
-    { id: "demo-2", title: "The Boy and the Heron", category: "Movies", year: 2026, date: "2026.11.28", rating: 4, comment: "", source: "PERSONAL REVIEW · LETTERBOXD", mark: "H", cover: "linear-gradient(145deg,#708a9a,#26394b)" },
-    { id: "demo-3", title: "The Legend of Zelda", category: "Games", year: 2026, date: "2026.10.03", rating: null, comment: "A placeholder note for the manual-entry flow.", source: "PERSONAL NOTE · MANUAL ENTRY", mark: "Z", cover: "linear-gradient(145deg,#a18d5c,#39452f)" },
-    { id: "demo-4", title: "A Psalm for the Wild-Built", category: "Books", year: 2025, date: "2025.08.19", rating: 5, comment: "A gentle book about purpose, rest, and learning to listen.", source: "PERSONAL NOTE · MANUAL ENTRY", mark: "A", cover: "linear-gradient(145deg,#b78d69,#4d4938)" },
-    { id: "demo-5", title: "Past Lives", category: "Movies", year: 2025, date: "2025.04.12", rating: 4, comment: "", source: "PERSONAL REVIEW · LETTERBOXD", mark: "P", cover: "linear-gradient(145deg,#8c7779,#3f343c)" },
-    { id: "demo-6", title: "Hades", category: "Games", year: 2024, date: "2024.09.05", rating: 5, comment: "Fast, generous with its storytelling, and impossible to put down.", source: "PERSONAL NOTE · MANUAL ENTRY", mark: "H", cover: "linear-gradient(145deg,#b56c4b,#482b2d)" }
+    { id: "demo-1", title: "Perfect Days", category: "Movies", year: 2026, date: "2026.12.14", rating: 5, comment: "Example comment shown to demonstrate the drawer interaction.", source: "SAMPLE COMMENT · DEMO", mark: "P", cover: "linear-gradient(145deg,#8b9b7c,#263b31)" },
+    { id: "demo-2", title: "The Boy and the Heron", category: "Movies", year: 2026, date: "2026.11.28", rating: 4, comment: "", source: "SAMPLE COMMENT · DEMO", mark: "H", cover: "linear-gradient(145deg,#708a9a,#26394b)" },
+    { id: "demo-3", title: "The Legend of Zelda", category: "Games", year: 2026, date: "2026.10.03", rating: null, comment: "Example manual note shown in this preview.", source: "SAMPLE COMMENT · DEMO", mark: "Z", cover: "linear-gradient(145deg,#a18d5c,#39452f)" },
+    { id: "demo-4", title: "A Psalm for the Wild-Built", category: "Books", year: 2025, date: "2025.08.19", rating: 5, comment: "Example note shown in this preview.", source: "SAMPLE COMMENT · DEMO", mark: "A", cover: "linear-gradient(145deg,#b78d69,#4d4938)" },
+    { id: "demo-5", title: "Past Lives", category: "Movies", year: 2025, date: "2025.04.12", rating: 4, comment: "", source: "SAMPLE COMMENT · DEMO", mark: "P", cover: "linear-gradient(145deg,#8c7779,#3f343c)" },
+    { id: "demo-6", title: "Hades", category: "Games", year: 2024, date: "2024.09.05", rating: 5, comment: "Example comment shown to demonstrate the drawer interaction.", source: "SAMPLE COMMENT · DEMO", mark: "H", cover: "linear-gradient(145deg,#b56c4b,#482b2d)" }
   ];
   const categories = ["All", "Games", "Movies", "Series", "Books", "Music", "Other"];
   const years = [...new Set(entries.map(entry => entry.year))].sort((a,b) => b-a);
