@@ -520,3 +520,15 @@ h1 em { display: inline-block; animation: hero-reveal .85s .2s cubic-bezier(.2,.
   }
   .archive-list { opacity: 1 !important; transform: none !important; }
 }
+
+.filter-menu[hidden] { display: none; }
+.cover.mark-cover {
+  width: 58px;
+  height: 86px;
+  border: 0;
+  background: #262e26;
+}
+.cover.mark-cover span {
+  color: var(--text);
+  font: 28px/1 var(--serif);
+}
