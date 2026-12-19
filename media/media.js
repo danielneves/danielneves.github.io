@@ -1,13 +1,19 @@
 (() => {
-  // Temporary visual fixtures for the first UI milestone.
-  // Replace with imported Letterboxd Diary + persisted manual entries in the data milestone.
+  // Manually added completed game. Letterboxd diary import remains a separate step.
   const entries = [
-    { id: "demo-1", title: "Perfect Days", category: "Movies", year: 2026, date: "2026.12.14", rating: 5, comment: "Example comment shown to demonstrate the drawer interaction.", source: "SAMPLE COMMENT · DEMO", mark: "P", cover: "linear-gradient(145deg,#8b9b7c,#263b31)" },
-    { id: "demo-2", title: "The Boy and the Heron", category: "Movies", year: 2026, date: "2026.11.28", rating: 4, comment: "", source: "SAMPLE COMMENT · DEMO", mark: "H", cover: "linear-gradient(145deg,#708a9a,#26394b)" },
-    { id: "demo-3", title: "The Legend of Zelda", category: "Games", year: 2026, date: "2026.10.03", rating: null, comment: "Example manual note shown in this preview.", source: "SAMPLE COMMENT · DEMO", mark: "Z", cover: "linear-gradient(145deg,#a18d5c,#39452f)" },
-    { id: "demo-4", title: "A Psalm for the Wild-Built", category: "Books", year: 2025, date: "2025.08.19", rating: 5, comment: "Example note shown in this preview.", source: "SAMPLE COMMENT · DEMO", mark: "A", cover: "linear-gradient(145deg,#b78d69,#4d4938)" },
-    { id: "demo-5", title: "Past Lives", category: "Movies", year: 2025, date: "2025.04.12", rating: 4, comment: "", source: "SAMPLE COMMENT · DEMO", mark: "P", cover: "linear-gradient(145deg,#8c7779,#3f343c)" },
-    { id: "demo-6", title: "Hades", category: "Games", year: 2024, date: "2024.09.05", rating: 5, comment: "Example comment shown to demonstrate the drawer interaction.", source: "SAMPLE COMMENT · DEMO", mark: "H", cover: "linear-gradient(145deg,#b56c4b,#482b2d)" }
+    {
+      id: "manual-ocarina-of-time-2026",
+      title: "The Legend of Zelda: Ocarina of Time",
+      category: "Games",
+      platform: "Nintendo Switch 2",
+      year: 2026,
+      date: "2026.12.12",
+      rating: 5,
+      comment: "",
+      source: "PERSONAL ARCHIVE · MANUAL ENTRY",
+      mark: "Z",
+      coverImage: "https://cdn.wikimg.net/en/zeldawiki/images/thumb/d/d1/OoT_Link_Ocarina_Artwork_2.png/1200px-OoT_Link_Ocarina_Artwork_2.png"
+    }
   ];
   const categories = ["All", "Games", "Movies", "Series", "Books", "Music", "Other"];
   const years = [...new Set(entries.map(entry => entry.year))].sort((a,b) => b-a);
@@ -60,7 +66,7 @@
     count.textContent = `${String(visible.length).padStart(2,"0")} ENTRIES`;
     list.innerHTML = visible.map((entry, index) => `
       <article class="media-row" style="animation-delay:${index * 35}ms">
-        <div class="cover" style="--cover:${entry.cover}" aria-hidden="true"><span>${escapeHtml(entry.mark)}</span></div>
+        <div class="cover${entry.coverImage ? " has-image" : ""}" style="--cover:${entry.cover || "linear-gradient(145deg,#343c34,#111)"}" aria-hidden="true">${entry.coverImage ? `<img src="${escapeHtml(entry.coverImage)}" alt="" loading="lazy">` : `<span>${escapeHtml(entry.mark)}</span>`}</div>
         <div class="media-copy">
           <h2 class="media-title">${escapeHtml(entry.title)}</h2>
           <div class="media-rating" aria-label="${entry.rating ? entry.rating + ' out of 5 stars' : 'Not rated'}">${stars(entry.rating)}</div>
@@ -83,11 +89,11 @@
   function openComment(entry) {
     if (!entry || !entry.comment) return;
     lastFocused = document.activeElement;
-    $("drawer-art").style.setProperty("--cover", entry.cover);
-    $("drawer-art").textContent = entry.mark;
+    $("drawer-art").style.setProperty("--cover", entry.cover || "linear-gradient(145deg,#343c34,#111)");
+    $("drawer-art").innerHTML = entry.coverImage ? `<img src="${escapeHtml(entry.coverImage)}" alt="">` : escapeHtml(entry.mark);
     $("drawer-source").textContent = entry.source;
     $("drawer-title").textContent = entry.title;
-    $("drawer-meta").textContent = [entry.category.toUpperCase(), entry.date, entry.rating ? starsText(entry.rating) : ""].filter(Boolean).join("  ·  ");
+    $("drawer-meta").textContent = [entry.category.toUpperCase(), entry.platform || "", entry.date, entry.rating ? starsText(entry.rating) : ""].filter(Boolean).join("  ·  ");
     $("drawer-comment").textContent = entry.comment;
     backdrop.hidden = false;
     document.body.style.overflow = "hidden";
