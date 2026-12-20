@@ -1,6 +1,6 @@
 {
   "username": "danielnbl",
-  "updated_at": "2026-12-19T21:50:06.013269-03:00",
+  "updated_at": "2026-12-20T00:49:00-03:00",
   "current_15d_artist": {
     "name": "Ariana Grande",
     "play_count": 25,
@@ -11,9 +11,75 @@
   },
   "months": [
     {
+      "month": "2026-01",
+      "file": "2026-01.json",
+      "tracked_plays": 740,
+      "album_count": 3
+    },
+    {
+      "month": "2026-02",
+      "file": "2026-02.json",
+      "tracked_plays": 756,
+      "album_count": 3
+    },
+    {
+      "month": "2026-03",
+      "file": "2026-03.json",
+      "tracked_plays": 760,
+      "album_count": 3
+    },
+    {
+      "month": "2026-04",
+      "file": "2026-04.json",
+      "tracked_plays": 842,
+      "album_count": 3
+    },
+    {
+      "month": "2026-05",
+      "file": "2026-05.json",
+      "tracked_plays": 762,
+      "album_count": 3
+    },
+    {
+      "month": "2026-06",
+      "file": "2026-06.json",
+      "tracked_plays": 880,
+      "album_count": 3
+    },
+    {
+      "month": "2026-07",
+      "file": "2026-07.json",
+      "tracked_plays": 786,
+      "album_count": 3
+    },
+    {
+      "month": "2026-08",
+      "file": "2026-08.json",
+      "tracked_plays": 928,
+      "album_count": 3
+    },
+    {
+      "month": "2026-09",
+      "file": "2026-09.json",
+      "tracked_plays": 1093,
+      "album_count": 3
+    },
+    {
+      "month": "2026-10",
+      "file": "2026-10.json",
+      "tracked_plays": 658,
+      "album_count": 3
+    },
+    {
+      "month": "2026-11",
+      "file": "2026-11.json",
+      "tracked_plays": 756,
+      "album_count": 3
+    },
+    {
       "month": "2026-12",
       "file": "2026-12.json",
-      "tracked_plays": 49,
+      "tracked_plays": 528,
       "album_count": 3
     }
   ]
