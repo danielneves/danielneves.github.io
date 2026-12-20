@@ -26,6 +26,7 @@ jobs:
         run: python scripts/lastfm_archive.py
         env:
           LASTFM_USERNAME: danielnbl
+          LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
       - name: Commit archive when changed
         run: |
           if [[ -n "$(git status --porcelain)" ]]; then
