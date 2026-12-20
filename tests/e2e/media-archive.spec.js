@@ -70,3 +70,42 @@ test("mobile layout does not overflow horizontally", async ({ page }) => {
   }));
   expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport + 1);
 });
+
+test("desktop layout follows the Figma 1440px composition", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/media/");
+  const layout = await page.evaluate(() => {
+    const rect = (selector) => {
+      const element = document.querySelector(selector);
+      const box = element.getBoundingClientRect();
+      const style = getComputedStyle(element);
+      return {
+        x: Math.round(box.x),
+        y: Math.round(box.y),
+        width: Math.round(box.width),
+        height: Math.round(box.height),
+        paddingLeft: style.paddingLeft,
+        display: style.display
+      };
+    };
+    return {
+      header: rect(".topbar"),
+      intro: rect(".intro"),
+      title: rect(".intro h1"),
+      hero: rect(".hero-now"),
+      yearTrack: rect(".year-track"),
+      archive: rect(".archive-list"),
+      row: rect("#archive-list .month-category .media-row")
+    };
+  });
+  expect(layout.header.x).toBe(0);
+  expect(layout.header.paddingLeft).toBe("32px");
+  expect(layout.intro.display).toBe("grid");
+  expect(layout.intro.x).toBe(0);
+  expect(layout.title.x).toBe(32);
+  expect(layout.hero.x).toBeGreaterThan(layout.title.x + 700);
+  expect(layout.yearTrack.paddingLeft).toBe("41px");
+  expect(layout.archive.x).toBe(28);
+  expect(layout.archive.width).toBe(1384);
+  expect(layout.row.width).toBe(1040);
+});
