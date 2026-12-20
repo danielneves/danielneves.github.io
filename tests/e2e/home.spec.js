@@ -75,4 +75,24 @@ test.describe("homepage", () => {
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://danielneves.com/media/");
   });
 
+  test("blog route shows the coming-soon message and has SEO metadata", async ({ page }) => {
+    await page.goto("/blog/");
+    await expect(page).toHaveTitle("Blog — Daniel Neves");
+    await expect(page.getByRole("heading", { name: /Ops, ainda não escrevi nada/ })).toBeVisible();
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://danielneves.com/blog/");
+    await expect(page.locator('script[src*="googletagmanager.com/gtag/js?id=G-VJ8EPY4MF8"]')).toHaveCount(1);
+  });
+
+  test("floating social bar stays attached to the bottom and uses labelled Lucide-style icons", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto("/");
+    const bar = page.locator(".floating-social");
+    await expect(bar).toBeVisible();
+    const box = await bar.boundingBox();
+    expect(box.y + box.height).toBeGreaterThanOrEqual(799);
+    await expect(bar.locator("a[aria-label='LinkedIn'] svg")).toHaveCount(1);
+    await expect(bar.locator("a[aria-label='Enviar e-mail'] svg")).toHaveCount(1);
+    await expect(bar.locator("a[aria-label='Instagram'] svg")).toHaveCount(1);
+  });
+
 });
