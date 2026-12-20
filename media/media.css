@@ -597,34 +597,140 @@ h1 em { display: inline-block; animation: hero-reveal .85s .2s cubic-bezier(.2,.
 }
 
 
-/* Ano sempre visível; títulos mensais mostram apenas o mês. */
-.archive-toolbar {
+
+/* Navegação fixa: marca no topo e timeline de anos logo abaixo. */
+.topbar {
   position: sticky;
   top: 0;
-  z-index: 30;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  min-height: 72px;
-  margin: 0 auto;
-  padding: 12px 0;
-  background: rgba(16, 17, 16, .96);
+  z-index: 80;
+  background: rgba(16, 17, 16, .97);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.year-track {
+  position: sticky;
+  top: 82px;
+  z-index: 70;
+  min-height: 50px;
+  padding: 13px 0 14px;
+  margin-inline: auto;
+  background: rgba(16, 17, 16, .97);
   border-bottom: 1px solid var(--line);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
 }
-.archive-toolbar .year-control { flex-shrink: 0; }
-.archive-toolbar .toolbar-actions { gap: 20px; }
+.media-row {
+  filter: grayscale(1);
+  opacity: .82;
+  animation: media-fade-in .48s ease both;
+  transition: filter .48s ease, opacity .48s ease;
+}
+.media-row:hover,
+.media-row:focus-within {
+  filter: grayscale(0);
+  opacity: 1;
+}
+.media-row .cover { border: 0; border-radius: 0; }
+.media-row .cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.archive-list.is-changing {
+  opacity: 0;
+  transform: none;
+  transition: opacity .18s ease;
+}
+.archive-list.is-entering .media-row {
+  animation: media-fade-in .5s ease both;
+}
+@keyframes media-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.month-section.scroll-reveal,
+.month-category.scroll-reveal {
+  opacity: 0;
+  transform: none;
+  transition: opacity .6s ease;
+}
+.month-section.scroll-reveal.is-visible,
+.month-category.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
 @media (max-width: 600px) {
-  .archive-toolbar {
-    min-height: 76px;
-    gap: 10px;
-    padding: 10px 0;
+  .topbar { height: 68px; }
+  .year-track { top: 68px; gap: 18px; min-height: 48px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .media-row,
+  .media-row:hover,
+  .media-row:focus-within,
+  .archive-list.is-changing,
+  .month-section.scroll-reveal,
+  .month-category.scroll-reveal {
+    animation: none !important;
+    transition: none !important;
   }
-  .archive-toolbar .year-control { gap: 7px; }
-  .archive-toolbar .year-label { margin-left: 0; }
-  .archive-toolbar #year-select { min-width: 60px; }
-  .archive-toolbar .toolbar-actions { gap: 12px; }
+  .media-row { filter: none; opacity: 1; }
+}
+
+/* Informações de plataforma: o nome do console aparece apenas ao hover/foco. */
+.hero-game { display: inline-block; position: relative; white-space: nowrap; }
+.platform-info {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  margin-left: 5px;
+  vertical-align: 2px;
+  border: 1px solid rgba(153, 155, 145, .48);
+  border-radius: 50%;
+  color: var(--quiet);
+  font: 8px/1 var(--mono);
+  font-weight: 500;
+  cursor: help;
+  outline: none;
+  transition: color .2s ease, border-color .2s ease, opacity .2s ease;
+}
+.platform-info > span:first-child { transform: translateY(-.25px); }
+.platform-info:hover, .platform-info:focus-visible {
+  color: var(--text);
+  border-color: rgba(238, 237, 231, .72);
+}
+.platform-tooltip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 9px);
+  z-index: 100;
+  width: max-content;
+  max-width: 220px;
+  padding: 7px 9px;
+  border: 1px solid var(--line-strong);
+  background: #1b1e1a;
+  color: var(--text);
+  box-shadow: 0 8px 24px rgba(0,0,0,.24);
+  font: 10px/1.3 var(--sans);
+  letter-spacing: .01em;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, 3px);
+  transition: opacity .18s ease, transform .18s ease, visibility .18s ease;
+}
+.platform-info:hover .platform-tooltip,
+.platform-info:focus-visible .platform-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+.media-title .platform-info { margin-left: 2px; vertical-align: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .platform-info, .platform-tooltip { transition: none !important; }
 }

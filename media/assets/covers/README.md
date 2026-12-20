@@ -11,3 +11,7 @@ As imagens são copiadas para este repositório por `scripts/sync_media_covers.p
 | `crime-no-copan.jpg` | Crime no Copan — Victor Bonini | [Livraria Loyola](https://www.livrarialoyola.com.br/produto/crime-no-copan-448397) |
 
 Novas capas devem ser adicionadas aqui e versionadas no Git. Não aponte a interface diretamente para CDNs externos: o fluxo de sincronização salva os arquivos no repositório.
+
+## Diretriz permanente para capas de jogos
+
+Todas as capas de jogos devem usar **arte de pôster / key art independente em formato vertical**, preferencialmente proporção 2:3 ou 3:4. Nunca usar embalagem de varejo, caixa, lombada, moldura da plataforma, banner de loja ou mockup do produto. Recortar somente a área artística quando necessário, preservando personagem e título. Guardar cada arte localmente neste repositório e registrar sua origem no manifesto. Esta regra vale para todos os jogos atuais e futuros.

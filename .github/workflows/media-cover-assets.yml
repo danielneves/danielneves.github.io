@@ -8,6 +8,8 @@ on:
     paths:
       - "media/assets/covers/manifest.json"
       - "scripts/sync_media_covers.py"
+      - "scripts/generate_media_social_assets.py"
+      - "media/favicon.svg"
       - ".github/workflows/media-cover-assets.yml"
   workflow_dispatch:
 
@@ -34,15 +36,18 @@ jobs:
       - name: Validate frontend and collector scripts
         run: |
           node --check media/media.js
-          python -m py_compile scripts/lastfm_archive.py scripts/sync_media_covers.py
+          python -m py_compile scripts/lastfm_archive.py scripts/sync_media_covers.py scripts/generate_media_social_assets.py
+          pip install Pillow
       - name: Download covers into the repository
         run: python scripts/sync_media_covers.py
+      - name: Generate social preview and favicon artwork
+        run: python scripts/generate_media_social_assets.py
       - name: Commit local media and Last.fm files
         run: |
-          if [[ -n "$(git status --porcelain media/assets/covers media/lastfm)" ]]; then
+          if [[ -n "$(git status --porcelain media/assets/covers media/lastfm media/og-media.png media/favicon-32.png media/apple-touch-icon.png)" ]]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add media/assets/covers media/lastfm
+            git add media/assets/covers media/lastfm media/og-media.png media/favicon-32.png media/apple-touch-icon.png
             git commit -m "Store local media cover artwork"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           else

@@ -9,7 +9,7 @@
     "to": "2026-12-31"
   },
   "source": "https://lfm.xiffy.nl/danielnbl",
-  "source_note": "Coleta incremental do RSS; somente audições capturadas pelo monitoramento entram na contagem.",
+  "source_note": "Coleta incremental do RSS iniciada em 18/12/2026; somente audições capturadas pelo monitoramento entram nesta contagem. Para reconstruir janeiro–novembro, configure LASTFM_API_KEY e execute o backfill oficial.",
   "tracked_plays": 49,
   "albums": [
     {
@@ -40,26 +40,6 @@
       "url": "https://www.last.fm/music/Pabllo+Vittar/_/BETTER+THAN+A+FEELING",
       "first_played_at": "2026-12-19T15:57:00-03:00",
       "rank": 3,
-      "is_new_discovery": true
-    },
-    {
-      "artist": "ADÉLA",
-      "name": "PRIMA",
-      "play_count": 1,
-      "image": "./assets/covers/lastfm/71a15e0bf592b8d7de13.jpg",
-      "url": "https://www.last.fm/music/AD%C3%89LA/_/Nicole+Kidman",
-      "first_played_at": "2026-12-18T23:04:00-03:00",
-      "rank": 4,
-      "is_new_discovery": true
-    },
-    {
-      "artist": "Anitta",
-      "name": "EQUILIBRIVM",
-      "play_count": 1,
-      "image": "./assets/covers/lastfm/205badda4d69ff60a51a.jpg",
-      "url": "https://www.last.fm/music/Anitta/_/Choka+Choka",
-      "first_played_at": "2026-12-19T16:11:00-03:00",
-      "rank": 5,
       "is_new_discovery": true
     }
   ]

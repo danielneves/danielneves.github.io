@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#101110"/>
+  <path d="M10 11h44v42H10z" fill="none" stroke="#6dd2c5" stroke-opacity=".22"/>
+  <text x="31" y="43" fill="#eeede7" font-family="Georgia,serif" font-size="33" text-anchor="middle" letter-spacing="-3">DN</text>
+  <circle cx="51" cy="45" r="3.2" fill="#6dd2c5"/>
+</svg>
