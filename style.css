@@ -541,12 +541,15 @@ body.has-scrolled .site-mark { opacity: 1; visibility: visible; transform: trans
 .site-footer a:hover { color: var(--teal); }
 
 .floating-social {
-  position: fixed;
-  z-index: 30;
+  position: fixed !important;
+  z-index: 1000;
   left: 50%;
   right: auto;
-  bottom: 0;
-  top: auto;
+  bottom: 0 !important;
+  top: auto !important;
+  margin: 0;
+  width: max-content;
+  max-width: calc(100vw - 24px);
   display: flex;
   gap: 8px;
   padding: 9px 14px max(9px, env(safe-area-inset-bottom));
@@ -557,7 +560,7 @@ body.has-scrolled .site-mark { opacity: 1; visibility: visible; transform: trans
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   opacity: .96;
-  transform: translateX(-50%);
+  transform: translate3d(-50%, 0, 0);
   box-shadow: 0 -8px 32px rgba(0, 0, 0, .28);
   transition: opacity .25s ease, background .25s ease;
 }
