@@ -137,32 +137,16 @@ button:focus-visible, a:focus-visible {
 }
 .hero-aside {
   display: flex;
-  flex-direction: column;
+  justify-content: flex-start;
   align-items: flex-start;
-  gap: 16px;
-  padding-top: 8px;
-}
-.hero-image {
-  display: block;
-  width: 110px;
-  height: 110px;
-  object-fit: cover;
-  border-radius: 50%;
-  border: 1px solid rgba(142, 201, 200, .35);
-  filter: saturate(.86);
-  transition: transform .55s var(--ease-out), border-color .3s ease, filter .3s ease;
-}
-.hero-image:hover {
-  transform: translateY(-4px) rotate(-2deg);
-  border-color: var(--teal);
-  filter: saturate(1);
+  padding-top: 220px;
 }
 .hero-aside p {
-  max-width: 240px;
+  max-width: 330px;
   margin: 0;
   color: var(--text-muted);
-  font-size: 12px;
-  line-height: 1.6;
+  font-size: 13px;
+  line-height: 1.55;
 }
 .collaboration-cta {
   display: flex;
