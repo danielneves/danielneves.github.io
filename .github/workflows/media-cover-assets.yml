@@ -11,6 +11,7 @@ on:
       - "scripts/sync_movie_posters.py"
       - "scripts/prepare_letterboxd_archives.py"
       - "media/letterboxd-*.json.gz.b64"
+      - "media/letterboxd-201*.json"
       - "scripts/generate_media_social_assets.py"
       - "media/favicon.svg"
       - ".github/workflows/media-cover-assets.yml"
