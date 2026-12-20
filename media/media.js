@@ -51,6 +51,19 @@
       gameStatus: "Jogando",
       coverImage: "./assets/covers/hades-ii-switch2.jpg",
       url: "https://www.supergiantgames.com/games/hades-ii/"
+    },
+    {
+      id: "manual-crime-no-copan-2026",
+      title: "Crime no Copan",
+      category: "Books",
+      author: "Victor Bonini",
+      year: 2026,
+      date: "2026.12.19",
+      comment: "",
+      source: "ARQUIVO PESSOAL · LEITURA ATUAL",
+      readingStatus: "Lendo",
+      coverImage: "./assets/covers/crime-no-copan.jpg",
+      url: "https://www.companhiadasletras.com.br/9788535946000-crime-no-copan/p"
     }
   ];
   const categories = ["All", "Games", "Movies", "Series", "Books", "Music", "Other"];
@@ -91,6 +104,37 @@
     renderEntries();
   }
 
+  async function loadLetterboxd2025() {
+    const response = await fetch("./letterboxd-2025.json.gz.b64", { cache: "no-cache" });
+    if (!response.ok) throw new Error("Could not load the 2025 Letterboxd archive.");
+    const encoded = (await response.text()).trim();
+    const binary = Uint8Array.from(atob(encoded), char => char.charCodeAt(0));
+    if (!("DecompressionStream" in window)) throw new Error("This browser does not support compressed archive loading.");
+    const stream = new Blob([binary]).stream().pipeThrough(new DecompressionStream("gzip"));
+    const rows = await new Response(stream).json();
+    for (const [slug, title, releaseYear, date, rating, comment, rewatch] of rows) {
+      entries.push({
+        id: `lb-${slug}-${date.replaceAll(".", "")}`,
+        title,
+        category: "Movies",
+        year: Number(date.slice(0, 4)),
+        releaseYear,
+        date,
+        rating,
+        comment: comment || "",
+        source: comment ? "RESENHA PESSOAL · LETTERBOXD" : "DIÁRIO · LETTERBOXD",
+        rewatch: Boolean(rewatch),
+        url: `https://boxd.it/${slug}`
+      });
+    }
+    entries.sort((left, right) => right.date.localeCompare(left.date));
+    years = [...new Set(entries.map(entry => entry.year))].sort((left, right) => right-left);
+    updateHeroHighlights();
+    renderYears();
+    renderFilters();
+    renderEntries();
+  }
+
   function updateHeroHighlights(lastfmIndex = null) {
     const latestFilm = entries
       .filter(entry => entry.category === "Movies" && Number(entry.rating) >= 4.5)
@@ -114,6 +158,11 @@
     $("hero-games").textContent = gameNames.length > 1
       ? `${gameNames.slice(0, -1).join(", ")} e ${gameNames[gameNames.length - 1]}`
       : (gameNames[0] || "novos jogos");
+
+    const currentBook = entries.find(entry => entry.category === "Books" && entry.readingStatus === "Lendo");
+    $("hero-reading").textContent = currentBook
+      ? `${currentBook.title}, de ${currentBook.author}`
+      : "atualmente";
 
     const topArtist = lastfmIndex?.current_15d_artist?.name;
     $("hero-artist").textContent = topArtist || "as últimas descobertas";
@@ -327,9 +376,10 @@
                   <div class="media-copy">
                     <h2 class="media-title">${entry.url ? `<a href="${escapeHtml(entry.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(entry.title)}</a>` : escapeHtml(entry.title)}</h2>
                     ${entry.artist ? `<p class="media-artist">${escapeHtml(entry.artist)}</p>` : ""}
+                    ${entry.author ? `<p class="media-author">${escapeHtml(entry.author)}</p>` : ""}
                     ${entry.platform ? `<p class="media-platform">${escapeHtml(entry.platform)}</p>` : ""}
                     ${entry.playCount ? `<p class="media-play-count">${entry.playCount} reproduções no mês${entry.isNewDiscovery ? ' <span class="discovery-note">· nova descoberta registrada</span>' : ""}</p>` : `<div class="media-rating" aria-label="${entry.rating ? entry.rating + ' de 5 estrelas' : 'Sem avaliação'}">${stars(entry.rating)}</div>`}
-                    <p class="media-date${entry.gameStatus ? " media-status" : ""}">${entry.gameStatus ? escapeHtml(entry.gameStatus.toUpperCase()) : displayDate}</p>
+                    <p class="media-date${entry.gameStatus || entry.readingStatus ? " media-status" : ""}">${entry.gameStatus ? escapeHtml(entry.gameStatus.toUpperCase()) : (entry.readingStatus ? escapeHtml(entry.readingStatus.toUpperCase()) : displayDate)}</p>
                   </div>
                   <div class="media-actions">
                     ${isAlbum
@@ -479,7 +529,7 @@
     }
   });
 
-  loadLetterboxd2026().then(() => loadLastFm()).catch(error => {
+  loadLetterboxd2026().then(() => loadLetterboxd2025()).then(() => loadLastFm()).catch(error => {
     console.error(error);
     count.textContent = "ARCHIVE UNAVAILABLE";
     empty.hidden = false;
