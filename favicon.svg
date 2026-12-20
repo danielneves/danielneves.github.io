@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <rect width="64" height="64" rx="14" fill="#174b83"/>
-  <path d="M12 14h12c11 0 17 7 17 18S35 50 24 50H12V14zm9 8v20h3c5 0 8-3 8-10s-3-10-8-10h-3z" fill="#f2f7ff"/>
-  <path d="M43 14h9v36h-9z" fill="#8ec9c8"/>
+  <text x="32" y="43" text-anchor="middle" fill="#f2f7ff" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700" letter-spacing="-2">DN</text>
+  <circle cx="52" cy="12" r="4" fill="#8ec9c8"/>
 </svg>
