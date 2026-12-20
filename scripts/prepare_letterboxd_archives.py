@@ -20,7 +20,8 @@ def main() -> None:
         compressed = MEDIA / compressed_name
         output = MEDIA / plain_name
         encoded = compressed.read_text(encoding="ascii").strip()
-        raw = gzip.decompress(base64.b64decode(encoded, validate=True))
+        padded = encoded + ("=" * (-len(encoded) % 4))
+        raw = gzip.decompress(base64.b64decode(padded, validate=True))
         data = json.loads(raw.decode("utf-8"))
 
         if plain_name == "letterboxd-2026.json":
