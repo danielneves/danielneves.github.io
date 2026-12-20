@@ -2,31 +2,31 @@
   "covers": [
     {
       "id": "ocarina-of-time",
-      "file": "ocarina-of-time.png",
-      "url": "https://cdn2.steamgriddb.com/grid/b8e48146d3d3ee562fcee8ddcabe0c00.png",
-      "source": "https://www.steamgriddb.com/grid/768027",
-      "title": "The Legend of Zelda: Ocarina of Time"
+      "file": "ocarina-of-time-switch2-poster.webp",
+      "url": "https://www.zeldaxtreme.com/img/press/ootr/keyart-tall-1920.webp",
+      "source": "https://www.zeldaxtreme.com/ocarina-of-time-remake/official-art/",
+      "title": "The Legend of Zelda: Ocarina of Time · Nintendo Switch 2 · official portrait key art"
     },
     {
       "id": "grand-theft-auto-vi-ps5",
-      "file": "grand-theft-auto-vi-ps5.jpg",
-      "url": "https://bbpcdn.pstatic.gr/bpimg29/2m820R/1SOmGa_SX1024Y1024/1726058558/grand-theft-auto-vi-ps5.jpg",
-      "source": "https://www.bestprice.gr/cat/8273/ps5-games/f/1_2808_1448_84436/rockstar-games-2026.html",
-      "title": "Grand Theft Auto VI · PlayStation 5"
+      "file": "grand-theft-auto-vi-poster.jpg",
+      "url": "https://www.rockstargames.com/VI/_next/static/media/Leonida_Map_Poster.08ir77j-.26ny.jpg?akim=1&imdensity=1&imwidth=1200",
+      "source": "https://www.rockstargames.com/VI/media/artwork-wallpapers",
+      "title": "Grand Theft Auto VI · official Leonida map and cover art poster"
     },
     {
       "id": "metaphor-refantazio-switch2",
-      "file": "metaphor-refantazio-switch2.jpg",
-      "url": "https://hobby-genki.com/499493-large_default/nintendo-switch-2-metaphor-refantazio-famitsu-dx-pack-multi-language.jpg",
-      "source": "https://hobby-genki.com/en/atlus/90748-nintendo-switch-2-metaphor-refantazio-famitsu-dx-pack-multi-language.html",
-      "title": "Metaphor: ReFantazio · Nintendo Switch 2"
+      "file": "metaphor-refantazio-poster.jpg",
+      "url": "https://jolstatic.fr/www/captures/6889/4/171304.jpg",
+      "source": "https://www.jeuxonline.info/image/171285/artwork-metaphor-key-art-vertical-re",
+      "title": "Metaphor: ReFantazio · vertical key art"
     },
     {
       "id": "hades-ii-switch2",
-      "file": "hades-ii-switch2.jpg",
-      "url": "https://8-bits.cl/cdn/shop/files/hadesiiswitch.jpg?v=1762887778&width=1445",
-      "source": "https://8-bits.cl/products/hades-ii-nintendo-switch-2",
-      "title": "Hades II · Nintendo Switch 2"
+      "file": "hades-ii-poster.jpg",
+      "url": "https://store-images.s-microsoft.com/image/apps.16991.14168713998280490.3bef2b54-b349-4934-b798-3138e1ef4c3c.b84aedda-36ac-44cf-a639-3874a4f72a4d",
+      "source": "https://www.xbox.com/en-US/play/games/hades-ii/9PCR3Z2MSM4T",
+      "title": "Hades II · standalone key art"
     },
     {
       "id": "crime-no-copan",
@@ -35,5 +35,9 @@
       "source": "https://www.livrarialoyola.com.br/produto/crime-no-copan-448397",
       "title": "Crime no Copan · Victor Bonini"
     }
-  ]
+  ],
+  "artwork_guidelines": {
+    "game_cover_style": "Poster / standalone key art only. Use portrait artwork (prefer 2:3 or 3:4); never use a retail box, case, spine, platform banner, store border or packaging mockup. Crop to the artwork itself, preserve the key subject and title, and keep the original image locally in this repository.",
+    "applies_to": "All current and future game entries."
+  }
 }
