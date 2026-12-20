@@ -51,6 +51,7 @@ test("game platform is revealed through an accessible subtle info marker", async
 });
 
 test("archive rows animate from grayscale to color on hover", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/media/");
   const row = page.locator("#archive-list .media-row").first();
   await expect(row).toBeVisible();
