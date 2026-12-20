@@ -11,7 +11,46 @@
       comment: "",
       source: "ARQUIVO PESSOAL · REGISTRO MANUAL",
       mark: "Z",
-      coverImage: ""
+      coverImage: "./assets/covers/ocarina-of-time.png",
+      url: "https://www.nintendo.com/pt-pt/Jogos/Nintendo-64/The-Legend-of-Zelda-Ocarina-of-Time-269536.html"
+    },
+    {
+      id: "manual-gta-vi-2026",
+      title: "Grand Theft Auto VI",
+      category: "Games",
+      platform: "PlayStation 5",
+      year: 2026,
+      date: "2026.12.20",
+      comment: "",
+      source: "ARQUIVO PESSOAL · JOGANDO",
+      gameStatus: "Jogando",
+      coverImage: "./assets/covers/grand-theft-auto-vi-ps5.jpg",
+      url: "https://www.rockstargames.com/VI"
+    },
+    {
+      id: "manual-metaphor-refantazio-2026",
+      title: "Metaphor: ReFantazio",
+      category: "Games",
+      platform: "Nintendo Switch 2",
+      year: 2026,
+      date: "2026.12.20",
+      comment: "",
+      source: "ARQUIVO PESSOAL · JOGANDO",
+      gameStatus: "Jogando",
+      coverImage: "./assets/covers/metaphor-refantazio-switch2.jpg"
+    },
+    {
+      id: "manual-hades-ii-2026",
+      title: "Hades II",
+      category: "Games",
+      platform: "Nintendo Switch 2",
+      year: 2026,
+      date: "2026.12.20",
+      comment: "",
+      source: "ARQUIVO PESSOAL · JOGANDO",
+      gameStatus: "Jogando",
+      coverImage: "./assets/covers/hades-ii-switch2.jpg",
+      url: "https://www.supergiantgames.com/games/hades-ii/"
     }
   ];
   const categories = ["All", "Games", "Movies", "Series", "Books", "Music", "Other"];
@@ -52,10 +91,42 @@
     renderEntries();
   }
 
+  function updateHeroHighlights(lastfmIndex = null) {
+    const latestFilm = entries
+      .filter(entry => entry.category === "Movies" && Number(entry.rating) >= 4.5)
+      .sort((a, b) => b.date.localeCompare(a.date))[0];
+    const filmLink = $("hero-film");
+    const filmFallback = $("hero-film-fallback");
+    if (latestFilm) {
+      filmLink.textContent = latestFilm.title;
+      filmLink.href = latestFilm.url || "https://letterboxd.com/";
+      filmLink.hidden = false;
+      filmFallback.hidden = true;
+    } else {
+      filmLink.hidden = true;
+      filmFallback.hidden = false;
+    }
+
+    const gameEntries = entries.filter(entry => entry.category === "Games" && entry.gameStatus === "Jogando");
+    const gameNames = gameEntries.map(entry =>
+      entry.platform ? `${entry.title} (${entry.platform})` : entry.title
+    );
+    $("hero-games").textContent = gameNames.length > 1
+      ? `${gameNames.slice(0, -1).join(", ")} e ${gameNames[gameNames.length - 1]}`
+      : (gameNames[0] || "novos jogos");
+
+    const topArtist = lastfmIndex?.current_15d_artist?.name;
+    $("hero-artist").textContent = topArtist || "as últimas descobertas";
+    $("hero-artist").title = topArtist
+      ? `Artista mais ouvido nos últimos 15 dias registrados · ${lastfmIndex.current_15d_artist.play_count} reproduções`
+      : "Aguardando dados suficientes do histórico Last.fm";
+  }
+
   async function loadLastFm() {
     const indexResponse = await fetch("./lastfm/index.json", { cache: "no-cache" });
     if (!indexResponse.ok) return;
     const index = await indexResponse.json();
+    updateHeroHighlights(index);
     for (const month of index.months || []) {
       const response = await fetch("./lastfm/" + month.file, { cache: "no-cache" });
       if (!response.ok) continue;
@@ -256,8 +327,9 @@
                   <div class="media-copy">
                     <h2 class="media-title">${entry.url ? `<a href="${escapeHtml(entry.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(entry.title)}</a>` : escapeHtml(entry.title)}</h2>
                     ${entry.artist ? `<p class="media-artist">${escapeHtml(entry.artist)}</p>` : ""}
+                    ${entry.platform ? `<p class="media-platform">${escapeHtml(entry.platform)}</p>` : ""}
                     ${entry.playCount ? `<p class="media-play-count">${entry.playCount} reproduções no mês${entry.isNewDiscovery ? ' <span class="discovery-note">· nova descoberta registrada</span>' : ""}</p>` : `<div class="media-rating" aria-label="${entry.rating ? entry.rating + ' de 5 estrelas' : 'Sem avaliação'}">${stars(entry.rating)}</div>`}
-                    <p class="media-date">${displayDate}</p>
+                    <p class="media-date${entry.gameStatus ? " media-status" : ""}">${entry.gameStatus ? escapeHtml(entry.gameStatus.toUpperCase()) : displayDate}</p>
                   </div>
                   <div class="media-actions">
                     ${isAlbum
