@@ -11,6 +11,7 @@ on:
       - "scripts/sync_movie_posters.py"
       - "scripts/prepare_letterboxd_archives.py"
       - "media/letterboxd-*.json.gz.b64"
+      - "media/letterboxd-2012-2019.parts/**"
       - "scripts/generate_media_social_assets.py"
       - "media/favicon.svg"
       - ".github/workflows/media-cover-assets.yml"
@@ -58,10 +59,10 @@ jobs:
         run: python scripts/generate_media_social_assets.py
       - name: Commit local media and Last.fm files
         run: |
-          if [[ -n "$(git status --porcelain media/assets/covers media/lastfm media/og-media.png media/favicon-32.png media/apple-touch-icon.png media/letterboxd-2026.json media/letterboxd-2012-2019.json media/movie-posters.json)" ]]; then
+          if [[ -n "$(git status --porcelain media/assets/covers media/lastfm media/og-media.png media/favicon-32.png media/apple-touch-icon.png media/letterboxd-2026.json media/letterboxd-2012-2019.json media/letterboxd-2012-2019.parts media/movie-posters.json)" ]]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add media/assets/covers media/lastfm media/og-media.png media/favicon-32.png media/apple-touch-icon.png media/letterboxd-2026.json media/letterboxd-2012-2019.json media/movie-posters.json
+            git add media/assets/covers media/lastfm media/og-media.png media/favicon-32.png media/apple-touch-icon.png media/letterboxd-2026.json media/letterboxd-2012-2019.json media/letterboxd-2012-2019.parts media/movie-posters.json
             git commit -m "Store local media cover artwork"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           else
