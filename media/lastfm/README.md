@@ -7,13 +7,13 @@ Perfil monitorado: [danielnbl](https://www.last.fm/user/danielnbl)
 - O GitHub Actions consulta o feed público de faixas recentes uma vez por semana, às segundas-feiras às 09:00 (horário de Fortaleza).
 - Cada audição é guardada em `plays.json`, com identificador para deduplicação.
 - Os registros são agrupados por mês no fuso `America/Fortaleza`.
-- Cada arquivo mensal contém o top 5 de álbuns, agrupados por artista + álbum e ordenados pela quantidade de audições.
+- Cada arquivo mensal contém o Top 3 de álbuns, agrupados por artista + álbum e ordenados pela quantidade de audições.
 - `index.json` lista os meses disponíveis para o site e o artista mais ouvido nos últimos 15 dias de audições registradas.
 
 ## Arquivos
 
 - `plays.json`: histórico incremental de audições capturadas.
-- `YYYY-MM.json`: snapshot mensal e ranking dos cinco álbuns mais ouvidos.
+- `YYYY-MM.json`: snapshot mensal e ranking dos três álbuns mais ouvidos.
 - `index.json`: índice dos snapshots e destaque do artista mais ouvido nos últimos 15 dias de audições registradas.
 
 ## Limitações e integridade dos dados
@@ -28,4 +28,8 @@ A descoberta é considerada nova quando a primeira audição daquele álbum apar
 
 O parser só contabiliza itens que tragam data, artista e álbum. Se o formato do feed mudar ou deixar de fornecer o álbum, esses itens serão ignorados em vez de gerar dados incorretos.
 
-Não há chave de API no repositório. O serviço RSS é uma dependência externa e pode mudar ou ficar indisponível; os JSONs já salvos permanecem no histórico.
+O monitoramento incremental por RSS não reconstrói meses anteriores à sua ativação. No estado atual, o histórico local disponível começa em 18/12/2026 e contém 49 audições capturadas até 19/12/2026; por isso, apenas dezembro de 2026 tem um Top 3 verificável neste arquivo.
+
+Para recuperar os gráficos mensais históricos de 2026, o workflow também suporta o método oficial `user.getWeeklyAlbumChart` do Last.fm, consultado por intervalo de datas. Ele requer uma chave de aplicação Last.fm (não exige autenticação da conta). Cadastre-a no repositório como secret `LASTFM_API_KEY` em **Settings → Secrets and variables → Actions**. O próximo workflow semanal ou uma execução manual buscará os Top 3 de cada mês de 2026 e manterá as capas localmente. Sem esse secret, o coletor continua usando apenas as audições capturadas pelo RSS.
+
+O serviço RSS comunitário pode mudar ou ficar indisponível; os JSONs já salvos permanecem no histórico.
