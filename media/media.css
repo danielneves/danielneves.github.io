@@ -595,3 +595,36 @@ h1 em { display: inline-block; animation: hero-reveal .85s .2s cubic-bezier(.2,.
   color: var(--muted);
   font: 11px/1.35 var(--sans);
 }
+
+
+/* Ano sempre visível; títulos mensais mostram apenas o mês. */
+.archive-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 72px;
+  margin: 0 auto;
+  padding: 12px 0;
+  background: rgba(16, 17, 16, .96);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.archive-toolbar .year-control { flex-shrink: 0; }
+.archive-toolbar .toolbar-actions { gap: 20px; }
+@media (max-width: 600px) {
+  .archive-toolbar {
+    min-height: 76px;
+    gap: 10px;
+    padding: 10px 0;
+  }
+  .archive-toolbar .year-control { gap: 7px; }
+  .archive-toolbar .year-label { margin-left: 0; }
+  .archive-toolbar #year-select { min-width: 60px; }
+  .archive-toolbar .toolbar-actions { gap: 12px; }
+}
