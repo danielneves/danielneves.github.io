@@ -96,8 +96,11 @@ test.describe("homepage", () => {
   test("homepage has accessible image alternatives and named interactive controls", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("img:not([alt])")).toHaveCount(0);
-    await expect(page.locator("button:not([aria-label]):not([aria-labelledby])")).toHaveCount(0);
-    await expect(page.locator("nav[aria-label]")).toHaveCount(2);
+    const unnamedButtons = await page.locator("button").evaluateAll(buttons =>
+      buttons.filter(button => !button.innerText.trim() && !button.getAttribute("aria-label") && !button.getAttribute("aria-labelledby")).length
+    );
+    expect(unnamedButtons).toBe(0);
+    await expect(page.locator("nav[aria-label]")).toHaveCount(3);
     await expect(page.locator('link[rel="icon"]')).toHaveAttribute("href", "/favicon.svg");
   });
 
