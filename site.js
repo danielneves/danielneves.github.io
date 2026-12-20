@@ -28,10 +28,10 @@
   };
 
   const talkData = {
-    kuya: { title: "Sobre [Viver] de Design no Ceará", meta: "25 SET 2026 · KUYA" },
-    ninna: { title: "A Relação entre Design e Produto", meta: "29 SET 2026 · NINNA HUB" },
-    unifor: { title: "O Design que Ninguém Vê", meta: "04 NOV 2026 · UNIFOR" },
-    unifanor: { title: "UX, IA e Tecnologia", meta: "06 NOV 2026 · UNIFANOR" }
+    kuya: { title: "Sobre [Viver] de Design no Ceará", meta: "25 SET 2026 · KUYA", image: "/assets/debate-sobre-viver-de-design-kuya.webp", alt: "Daniel Neves participa do debate Sobre [Viver] de Design no Ceará, na KUYA." },
+    ninna: { title: "A Relação entre Design e Produto", meta: "29 SET 2026 · NINNA HUB", image: "/assets/fishbowl-design-e-produto-ninna-hub.webp", alt: "Daniel Neves participa do Fishbowl sobre design e produto no Ninna Hub." },
+    unifor: { title: "O Design que Ninguém Vê", meta: "04 NOV 2026 · UNIFOR", image: "/assets/oficina-o-design-que-ninguem-ve-unifor.webp", alt: "Registro da oficina O Design que Ninguém Vê, realizada na Unifor." },
+    unifanor: { title: "UX, IA e Tecnologia", meta: "06 NOV 2026 · UNIFANOR", image: "", alt: "" }
   };
 
   function renderExperience(button, pinned = false) {
@@ -65,8 +65,20 @@
     });
     const title = document.getElementById("talk-preview-title");
     const meta = document.getElementById("talk-preview-meta");
+    const image = document.getElementById("talk-preview-image");
     if (title) title.textContent = data.title;
     if (meta) meta.textContent = data.meta;
+    if (image) {
+      if (data.image) {
+        image.src = data.image;
+        image.alt = data.alt;
+        image.hidden = false;
+      } else {
+        image.removeAttribute("src");
+        image.alt = "";
+        image.hidden = true;
+      }
+    }
   }
 
   const experienceList = document.querySelector(".experience-list");
