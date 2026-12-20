@@ -8,6 +8,9 @@ on:
     paths:
       - "media/assets/covers/manifest.json"
       - "scripts/sync_media_covers.py"
+      - "scripts/sync_movie_posters.py"
+      - "scripts/prepare_letterboxd_archives.py"
+      - "media/letterboxd-*.json.gz.b64"
       - "scripts/generate_media_social_assets.py"
       - "media/favicon.svg"
       - ".github/workflows/media-cover-assets.yml"
@@ -36,18 +39,29 @@ jobs:
       - name: Validate frontend and collector scripts
         run: |
           node --check media/media.js
-          python -m py_compile scripts/lastfm_archive.py scripts/sync_media_covers.py scripts/generate_media_social_assets.py
+          python -m py_compile scripts/lastfm_archive.py scripts/sync_media_covers.py scripts/generate_media_social_assets.py scripts/prepare_letterboxd_archives.py scripts/sync_movie_posters.py
           pip install Pillow
+      - name: Prepare browser-compatible Letterboxd archives
+        run: python scripts/prepare_letterboxd_archives.py
       - name: Download covers into the repository
         run: python scripts/sync_media_covers.py
+      - name: Fetch textless movie artwork from TMDb
+        env:
+          TMDB_API_TOKEN: ${{ secrets.TMDB_API_TOKEN }}
+        run: |
+          if [[ -n "$TMDB_API_TOKEN" ]]; then
+            python scripts/sync_movie_posters.py
+          else
+            echo "TMDB_API_TOKEN not configured; skipping the movie poster sync."
+          fi
       - name: Generate social preview and favicon artwork
         run: python scripts/generate_media_social_assets.py
       - name: Commit local media and Last.fm files
         run: |
-          if [[ -n "$(git status --porcelain media/assets/covers media/lastfm media/og-media.png media/favicon-32.png media/apple-touch-icon.png)" ]]; then
+          if [[ -n "$(git status --porcelain media/assets/covers media/lastfm media/og-media.png media/favicon-32.png media/apple-touch-icon.png media/letterboxd-2026.json media/letterboxd-2012-2019.json media/movie-posters.json)" ]]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add media/assets/covers media/lastfm media/og-media.png media/favicon-32.png media/apple-touch-icon.png
+            git add media/assets/covers media/lastfm media/og-media.png media/favicon-32.png media/apple-touch-icon.png media/letterboxd-2026.json media/letterboxd-2012-2019.json media/movie-posters.json
             git commit -m "Store local media cover artwork"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           else
