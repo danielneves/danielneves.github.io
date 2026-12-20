@@ -890,3 +890,34 @@ h1 em { display: inline-block; animation: hero-reveal .85s .2s cubic-bezier(.2,.
   .page-footer { width: calc(100% - 40px); }
 }
 
+/* Figma media-row anatomy: cover, metadata, right-aligned date/rank. */
+#archive-list .media-row:not(.music-row) {
+  grid-template-columns: 58px minmax(0, 1fr) 80px;
+}
+#archive-list .media-row.no-cover:not(.music-row) {
+  grid-template-columns: minmax(0, 1fr) 80px;
+}
+#archive-list .media-actions {
+  width: 80px;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.media-date-side {
+  margin: 0;
+  color: var(--quiet);
+  font: 10px/1 var(--mono);
+  letter-spacing: .06em;
+  text-align: right;
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  #archive-list .media-row:not(.music-row) {
+    grid-template-columns: 54px minmax(0, 1fr) 80px;
+  }
+  #archive-list .media-row.no-cover:not(.music-row) {
+    grid-template-columns: minmax(0, 1fr) 80px;
+  }
+  #archive-list .media-actions { width: 80px; }
+  .media-date-side { font-size: 8px; }
+}
+
