@@ -108,4 +108,5 @@ test("desktop layout follows the Figma 1440px composition", async ({ page }) => 
   expect(layout.archive.x).toBe(28);
   expect(layout.archive.width).toBe(1384);
   expect(layout.row.width).toBe(1040);
+  await expect(page.locator("#archive-list .media-row:not(.music-row) .media-date-side").first()).toBeVisible();
 });
