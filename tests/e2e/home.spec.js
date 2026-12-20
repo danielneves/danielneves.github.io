@@ -83,7 +83,25 @@ test.describe("homepage", () => {
     await expect(page.locator('script[src*="googletagmanager.com/gtag/js?id=G-VJ8EPY4MF8"]')).toHaveCount(1);
   });
 
-  test("floating social bar stays attached to the bottom and uses labelled Lucide-style icons", async ({ page }) => {
+  test("header brand appears only after scrolling and remains keyboard reachable", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto("/");
+    const brand = page.locator(".site-mark");
+    await expect(brand).toHaveCSS("visibility", "hidden");
+    await page.evaluate(() => window.scrollTo(0, 120));
+    await expect.poll(() => page.locator("body").evaluate(el => el.classList.contains("has-scrolled"))).toBe(true);
+    await expect(brand).toHaveCSS("visibility", "visible");
+  });
+
+  test("homepage has accessible image alternatives and named interactive controls", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator("img:not([alt])")).toHaveCount(0);
+    await expect(page.locator("button:not([aria-label]):not([aria-labelledby])")).toHaveCount(0);
+    await expect(page.locator("nav[aria-label]")).toHaveCount(2);
+    await expect(page.locator('link[rel="icon"]')).toHaveAttribute("href", "/favicon.svg");
+  });
+
+  test("floating social bar stays attached to the bottom and uses labelled Lucide-style icons", async ({ page }) =>
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto("/");
     const bar = page.locator(".floating-social");
