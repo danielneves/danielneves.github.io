@@ -11,8 +11,8 @@
       comment: "",
       source: "ARQUIVO PESSOAL · REGISTRO MANUAL",
       mark: "Z",
-      coverImage: "./assets/covers/ocarina-of-time.png",
-      url: "https://www.nintendo.com/pt-pt/Jogos/Nintendo-64/The-Legend-of-Zelda-Ocarina-of-Time-269536.html"
+      coverImage: "./assets/covers/ocarina-of-time-switch2-poster.webp",
+      url: "https://www.nintendo.com/us/store/products/the-legend-of-zelda-ocarina-of-time-125697/"
     },
     {
       id: "manual-gta-vi-2026",
@@ -100,7 +100,6 @@
     years = [...new Set(entries.map(entry => entry.year))].sort((left, right) => right-left);
     activeYear = years.includes(2026) ? 2026 : years[0];
     renderYears();
-    renderFilters();
     renderEntries();
   }
 
@@ -129,7 +128,6 @@
     years = [...new Set(entries.map(entry => entry.year))].sort((left, right) => right-left);
     updateHeroHighlights();
     renderYears();
-    renderFilters();
     renderEntries();
   }
 
@@ -162,7 +160,42 @@
     years = [...new Set(entries.map(entry => entry.year))].sort((left, right) => right-left);
     updateHeroHighlights();
     renderYears();
-    renderFilters();
+    renderEntries();
+  }
+
+  async function loadLetterboxdYearsBefore2020() {
+    const response = await fetch("./letterboxd-2012-2019.json.gz.b64", { cache: "no-cache" });
+    if (!response.ok) throw new Error("Could not load the 2012–2019 Letterboxd archive.");
+    const encoded = (await response.text()).trim();
+    const binary = Uint8Array.from(atob(encoded), char => char.charCodeAt(0));
+    if (!("DecompressionStream" in window)) throw new Error("This browser does not support compressed archive loading.");
+    const stream = new Blob([binary]).stream().pipeThrough(new DecompressionStream("gzip"));
+    const archive = await new Response(stream).json();
+
+    for (const yearArchive of archive.archives || []) {
+      for (const [watchedAt, loggedAt, title, releaseYear, rating, rewatch, tags, url] of yearArchive.entries || []) {
+        const slug = url.split("/").pop();
+        entries.push({
+          id: "lb-" + slug + "-" + watchedAt.replaceAll("-", ""),
+          title,
+          category: "Movies",
+          year: Number(watchedAt.slice(0, 4)),
+          releaseYear,
+          date: watchedAt.replaceAll("-", "."),
+          loggedAt,
+          rating,
+          comment: "",
+          source: "DIÁRIO · LETTERBOXD",
+          rewatch: Boolean(rewatch),
+          tags: tags || [],
+          url
+        });
+      }
+    }
+
+    entries.sort((left, right) => right.date.localeCompare(left.date));
+    years = [...new Set(entries.map(entry => entry.year))].sort((left, right) => right - left);
+    renderYears();
     renderEntries();
   }
 
@@ -232,18 +265,12 @@
   let lastFocused = null;
   let revealObserver = null;
   let renderTimer = null;
-  let filterCloseTimer = null;
   let drawerCloseTimer = null;
 
   const $ = id => document.getElementById(id);
-  const yearSelect = $("year-select");
   const yearTrack = $("year-track");
   const list = $("archive-list");
   const empty = $("empty-state");
-  const count = $("entry-count");
-  const filterTrigger = $("filter-trigger");
-  const filterMenu = $("filter-menu");
-  const filterOptions = $("filter-options");
   const backdrop = $("drawer-backdrop");
   const drawer = $("comment-drawer");
 
@@ -252,23 +279,12 @@
   }[char]));
 
   function renderYears() {
-    yearSelect.innerHTML = years.map(year => `<option value="${year}">${year}</option>`).join("");
-    yearSelect.value = String(activeYear);
     yearTrack.innerHTML = years.map(year =>
-      `<button type="button" data-year="${year}" aria-current="${year === activeYear ? "true" : "false"}">${year}</button>`
+      '<button type="button" data-year="' + year + '" aria-current="' + (year === activeYear ? "true" : "false") + '">' + year + '</button>'
     ).join("");
-    $("previous-year").disabled = years.indexOf(activeYear) === years.length - 1;
-    $("next-year").disabled = years.indexOf(activeYear) <= 0;
   }
 
-  function renderFilters() {
-    filterOptions.innerHTML = categories.map(category =>
-      `<button class="filter-option" type="button" data-category="${category}" aria-pressed="${category === activeCategory}">${categoryLabels[category]}</button>`
-    ).join("");
-    $("filter-dot").hidden = activeCategory === "All";
-  }
-
-  function stars(rating) {
+    function stars(rating) {
     if (!rating) return "";
     const value = Math.max(0, Math.min(5, Number(rating)));
     const full = Math.floor(value);
@@ -301,7 +317,6 @@
           <a class="music-source" href="https://www.last.fm/user/danielnbl" target="_blank" rel="noopener noreferrer">LAST.FM ↗</a>
         </h3>
         <p class="music-caption">TOP 5 · ÁLBUNS MAIS OUVIDOS NO MÊS</p>
-        <p class="music-discovery-hint">A indicação de nova descoberta aparece quando o álbum surge pela primeira vez no histórico monitorado.</p>
         ${rows}
       </section>`;
   }
@@ -333,7 +348,6 @@
   function renderEntries() {
     const visible = entries.filter(entry => entry.year === activeYear &&
       (activeCategory === "All" || entry.category === activeCategory));
-    count.textContent = `${visible.length} ${visible.length === 1 ? "REGISTRO" : "REGISTROS"}`;
 
     const months = new Map();
     for (const entry of visible) {
@@ -386,7 +400,7 @@
               <span>${String(categoryEntries.length).padStart(2, "0")}</span>
               ${musicCategory ? '<a class="music-source" href="https://www.last.fm/user/danielnbl" target="_blank" rel="noopener noreferrer">LAST.FM ↗</a>' : ""}
             </h3>
-            ${musicCategory ? '<p class="music-caption">TOP 5 · ÁLBUNS MAIS OUVIDOS NO MÊS</p><p class="music-discovery-hint">A indicação de nova descoberta aparece quando o álbum surge pela primeira vez no histórico monitorado.</p>' : ""}
+            ${musicCategory ? '<p class="music-caption">TOP 5 · ÁLBUNS MAIS OUVIDOS NO MÊS</p>' : ""}
             ${categoryEntries.map((entry, index) => {
               const [year, monthNumber, day] = entry.date.split(".").map(Number);
               const displayDate = dateFormatter.format(new Date(year, monthNumber - 1, day)).replace(".", "").toUpperCase();
@@ -500,49 +514,12 @@
     }
   }
 
-  $("previous-year").addEventListener("click", () => {
-    const index = years.indexOf(activeYear);
-    if (index < years.length - 1) setYear(years[index + 1]);
-  });
-  $("next-year").addEventListener("click", () => {
-    const index = years.indexOf(activeYear);
-    if (index > 0) setYear(years[index - 1]);
-  });
-  yearSelect.addEventListener("change", event => setYear(event.target.value));
   yearTrack.addEventListener("click", event => {
     const button = event.target.closest("[data-year]");
     if (button) setYear(button.dataset.year);
   });
-  function setFilterOpen(open) {
-    window.clearTimeout(filterCloseTimer);
-    filterTrigger.setAttribute("aria-expanded", String(open));
-    if (open) {
-      filterMenu.hidden = false;
-      window.requestAnimationFrame(() => filterMenu.classList.add("is-open"));
-    } else {
-      filterMenu.classList.remove("is-open");
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        filterMenu.hidden = true;
-      } else {
-        filterCloseTimer = window.setTimeout(() => { filterMenu.hidden = true; }, 190);
-      }
-    }
-  }
 
-  filterTrigger.addEventListener("click", () => {
-    const expanded = filterTrigger.getAttribute("aria-expanded") === "true";
-    setFilterOpen(!expanded);
-  });
-  filterOptions.addEventListener("click", event => {
-    const button = event.target.closest("[data-category]");
-    if (!button) return;
-    activeCategory = button.dataset.category;
-    renderFilters();
-    transitionEntries();
-    setFilterOpen(false);
-  });
   document.addEventListener("click", event => {
-    if (!event.target.closest(".filter-wrap")) setFilterOpen(false);
     const commentButton = event.target.closest("[data-comment]");
     if (commentButton) openComment(entries.find(entry => entry.id === commentButton.dataset.comment));
     if (event.target === backdrop) closeDrawer();
@@ -560,9 +537,8 @@
     }
   });
 
-  loadLetterboxd2026().then(() => loadLetterboxd2025()).then(() => loadLetterboxdYear(2024)).then(() => loadLetterboxdYear(2023)).then(() => loadLetterboxdYear(2022)).then(() => loadLetterboxdYear(2021)).then(() => loadLetterboxdYear(2020)).then(() => loadLastFm()).catch(error => {
+  loadLetterboxd2026().then(() => loadLetterboxd2025()).then(() => loadLetterboxdYear(2024)).then(() => loadLetterboxdYear(2023)).then(() => loadLetterboxdYear(2022)).then(() => loadLetterboxdYear(2021)).then(() => loadLetterboxdYear(2020)).then(() => loadLetterboxdYearsBefore2020()).then(() => loadLastFm()).catch(error => {
     console.error(error);
-    count.textContent = "ARCHIVE UNAVAILABLE";
     empty.hidden = false;
     empty.querySelector("p").textContent = "Não foi possível carregar o arquivo.";
     empty.querySelector("span:last-child").textContent = "Atualize a página e tente novamente.";
