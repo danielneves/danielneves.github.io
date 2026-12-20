@@ -91,7 +91,7 @@ def rows_from_archive() -> list[tuple[str, int | None]]:
             if len(row) >= 4:
                 add(row[2], row[3])
 
-    return sorted(movies.values(), key=lambda item: ((item[1] or 0), normalize(item[0])))
+    # Prioritize the newest diary year so a long first run fills the current year first.\n    return sorted(movies.values(), key=lambda item: (-(item[1] or 0), normalize(item[0])))
 
 
 def request_json(url: str, retries: int = 5) -> dict:
@@ -200,6 +200,26 @@ def choose_textless_image(images: dict) -> tuple[dict | None, str]:
         )
         return backdrops[0], "backdrop_crop"
 
+    # Last resort: an English-tagged backdrop is still usually a clean cinematic frame,
+    # unlike a localized key-art poster, which is much more likely to contain lettering.
+    fallback_backdrops = [
+        image for image in images.get("backdrops", [])
+        if image.get("iso_639_1") in (None, "en")
+        and image.get("file_path")
+        and image.get("width", 0) >= 700
+        and image.get("height", 0) >= 350
+    ]
+    if fallback_backdrops:
+        fallback_backdrops.sort(
+            key=lambda image: (
+                image.get("vote_average", 0),
+                image.get("vote_count", 0),
+                image.get("width", 0),
+            ),
+            reverse=True,
+        )
+        return fallback_backdrops[0], "backdrop_crop_fallback"
+
     return None, ""
 
 
@@ -245,10 +265,13 @@ def load_manifest() -> dict:
 
 def main() -> None:
     if not TOKEN:
-        raise SystemExit(
-            "TMDB_API_TOKEN is missing. Add a TMDb API Read Access Token as a GitHub Actions secret "
-            "named TMDB_API_TOKEN, then run the 'Sync textless movie posters' workflow."
-        )
+        if not MANIFEST.exists():
+            MANIFEST.write_text(
+                json.dumps({"provider": "The Movie Database (TMDb)", "posters": {}, "unmatched": []}, indent=2) + "\\n",
+                encoding="utf-8",
+            )
+        print("TMDB_API_TOKEN is not configured. Existing local movie posters remain unchanged; new downloads are skipped.")
+        return
 
     movies = rows_from_archive()
     manifest = load_manifest()
@@ -319,7 +342,18 @@ def main() -> None:
         "checked_unique_films": len(movies),
     })
     MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    year_counts = {}
+    for title, year in movies:
+        year_counts.setdefault(str(year or "unknown"), {"total": 0, "with_poster": 0})
+        year_counts[str(year or "unknown")]["total"] += 1
+        key = poster_key(title, year)
+        if key in posters and (MEDIA / posters[key]["file"].removeprefix("./")).exists():
+            year_counts[str(year or "unknown")]["with_poster"] += 1
+
     print(f"Complete. New local posters: {added}; reused: {skipped}; unresolved: {len(unmatched)}.")
+    if "2026" in year_counts:
+        coverage = year_counts["2026"]
+        print(f"2026 poster coverage: {coverage['with_poster']}/{coverage['total']} unique films.")
     print(f"Manifest: {MANIFEST}; downloaded artwork: {COVER_DIR}")
 
 
