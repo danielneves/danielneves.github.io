@@ -5,6 +5,7 @@ from __future__ import annotations
 import calendar
 import datetime as dt
 import html
+import hashlib
 import json
 import os
 import re
@@ -16,6 +17,8 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "media" / "lastfm"
+COVER_DIR = ROOT / "media" / "assets" / "covers" / "lastfm"
+MAX_COVER_BYTES = 8 * 1024 * 1024
 STATE = DATA / "plays.json"
 INDEX = DATA / "index.json"
 USERNAME = os.environ.get("LASTFM_USERNAME", "danielnbl")
@@ -100,6 +103,42 @@ def parse_item(item):
     }
 
 
+def persist_cover(url, play_id):
+    """Save RSS artwork locally; never keep a remote hotlink in archive JSON."""
+    if not url:
+        return ""
+    if url.startswith("./assets/covers/"):
+        return url
+    if not url.startswith(("https://", "http://")):
+        return ""
+
+    digest = hashlib.sha256(play_id.encode("utf-8")).hexdigest()[:20]
+    request = urllib.request.Request(url, headers={"User-Agent": "DanielMediaArchive/1.0"})
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            content_type = response.headers.get("Content-Type", "").split(";")[0].lower()
+            data = response.read(MAX_COVER_BYTES + 1)
+        if not data or len(data) > MAX_COVER_BYTES:
+            raise ValueError("image is empty or exceeds 8 MB")
+        if data.startswith(b"\xff\xd8\xff"):
+            extension = ".jpg"
+        elif data.startswith(b"\x89PNG\r\n\x1a\n"):
+            extension = ".png"
+        elif data.startswith(b"RIFF") and data[8:12] == b"WEBP":
+            extension = ".webp"
+        else:
+            raise ValueError(f"unsupported image payload ({content_type})")
+
+        COVER_DIR.mkdir(parents=True, exist_ok=True)
+        destination = COVER_DIR / f"{digest}{extension}"
+        if not destination.exists():
+            destination.write_bytes(data)
+        return f"./assets/covers/lastfm/{destination.name}"
+    except Exception as error:
+        print(f"WARNING: could not save Last.fm artwork for {play_id}: {error}")
+        return ""
+
+
 def load_json(path, default):
     if path.exists():
         return json.loads(path.read_text(encoding="utf-8"))
@@ -121,9 +160,14 @@ def main():
             print("WARNING: 50+ plays returned and the oldest is within 7 days; weekly counts may be truncated.")
 
     state = load_json(STATE, {"username": USERNAME, "timezone": "America/Fortaleza", "plays": []})
+    # Migrate old RSS image URLs into repository-local cover files.
+    for play in state["plays"]:
+        play["image"] = persist_cover(play.get("image", ""), play["id"])
+
     known = {play["id"] for play in state["plays"]}
     added = 0
     for item in items:
+        item["image"] = persist_cover(item.get("image", ""), item["id"])
         if item["id"] not in known:
             state["plays"].append(item)
             known.add(item["id"])
@@ -179,8 +223,38 @@ def main():
         (DATA / filename).write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         index.append({"month": month_key, "file": filename, "tracked_plays": len(plays), "album_count": len(ranking)})
 
-    INDEX.write_text(json.dumps({"username": USERNAME, "updated_at": local_now().isoformat(), "months": index}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    now = local_now()
+    window_start = now - dt.timedelta(days=15)
+    artist_counts = {}
+    for play in state["plays"]:
+        played_at = dt.datetime.fromisoformat(play["played_at"]).astimezone(TZ)
+        if window_start <= played_at <= now:
+            artist_key = play["artist"].casefold()
+            artist_counts.setdefault(artist_key, {"name": play["artist"], "play_count": 0})
+            artist_counts[artist_key]["play_count"] += 1
+
+    top_artist = None
+    if artist_counts:
+        top_artist = sorted(
+            artist_counts.values(),
+            key=lambda artist: (-artist["play_count"], artist["name"].casefold())
+        )[0]
+        top_artist.update({
+            "from": window_start.isoformat(),
+            "to": now.isoformat(),
+            "window_days": 15,
+            "source_note": "Calculated from plays captured in the local archive."
+        })
+
+    INDEX.write_text(json.dumps({
+        "username": USERNAME,
+        "updated_at": now.isoformat(),
+        "current_15d_artist": top_artist,
+        "months": index
+    }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Feed items parsed: {len(items)}; new plays: {added}; total stored: {len(state['plays'])}")
+    if top_artist:
+        print(f"Top artist in tracked 15-day window: {top_artist['name']} ({top_artist['play_count']} plays)")
 
 
 if __name__ == "__main__":
