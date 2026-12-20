@@ -14,7 +14,7 @@ export default defineConfig({
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: {
-    command: "python3 -m http.server 4173 --directory media",
+    command: "python3 -m http.server 4173 --directory .",
     url: "http://127.0.0.1:4173/media/",
     reuseExistingServer: !process.env.CI,
     timeout: 30_000,
