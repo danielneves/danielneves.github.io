@@ -161,38 +161,6 @@
     renderEntries();
   }
 
-  async function loadLetterboxdYearsBefore2020() {
-    const response = await fetch("./letterboxd-2012-2019.json", { cache: "no-cache" });
-    if (!response.ok) throw new Error(`Letterboxd 2012–2019 JSON returned HTTP ${response.status}`);
-    const archive = await response.json();
-    if (!Array.isArray(archive.archives)) throw new Error("Pre-2020 Letterboxd archive has an unexpected format.");
-
-    for (const yearArchive of archive.archives) {
-      for (const [watchedAt, loggedAt, title, releaseYear, rating, rewatch, tags, url] of yearArchive.entries || []) {
-        const slug = url.split("/").pop();
-        entries.push({
-          id: `lb-${slug}-${watchedAt.replaceAll("-", "")}`,
-          title,
-          category: "Movies",
-          year: Number(watchedAt.slice(0, 4)),
-          releaseYear,
-          date: watchedAt.replaceAll("-", "."),
-          loggedAt,
-          rating,
-          comment: "",
-          source: "DIÁRIO · LETTERBOXD",
-          rewatch: Boolean(rewatch),
-          tags: tags || [],
-          url
-        });
-      }
-    }
-    entries.sort((left, right) => right.date.localeCompare(left.date));
-    years = [...new Set(entries.map(entry => entry.year))].sort((a,b) => b-a);
-    renderYears();
-    renderEntries();
-  }
-
   function normalizedMovieTitle(value) {
     return String(value || "")
       .normalize("NFKD")
@@ -576,10 +544,9 @@
   (async () => {
     await loadSafely("Letterboxd 2026", loadLetterboxd2026);
     await loadSafely("Letterboxd 2025", loadLetterboxd2025);
-    for (const year of [2024, 2023, 2022, 2021, 2020]) {
+    for (const year of [2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014, 2013, 2012]) {
       await loadSafely(`Letterboxd ${year}`, () => loadLetterboxdYear(year));
     }
-    await loadSafely("Letterboxd 2012–2019", loadLetterboxdYearsBefore2020);
     await loadSafely("Last.fm", loadLastFm);
     await loadSafely("TMDb movie posters", loadMoviePosters);
 
