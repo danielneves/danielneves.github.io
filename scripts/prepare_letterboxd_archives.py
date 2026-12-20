@@ -34,7 +34,7 @@ def main() -> None:
             count = sum(len(year.get("entries", [])) for year in archives)
 
         output.write_text(
-            json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\\n",
+            json.dumps(data, ensure_ascii=False, separators=(",", ":")) + chr(10),
             encoding="utf-8",
         )
         print(f"Prepared {plain_name}: {count} diary records, {output.stat().st_size:,} bytes")
