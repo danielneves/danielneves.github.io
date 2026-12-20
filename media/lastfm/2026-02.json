@@ -1,0 +1,40 @@
+{
+  "username": "danielnbl",
+  "year": 2026,
+  "month": 2,
+  "timezone": "America/Fortaleza",
+  "generated_at": "2026-12-20T00:49:00-03:00",
+  "period": {
+    "from": "2026-02-01",
+    "to": "2026-02-28"
+  },
+  "source": "Last.fm listening-history backup",
+  "source_note": "Ranking calculado a partir do backup de scrobbles; dezembro contém dados até 19/12/2026. Álbuns agrupados por artista + álbum.",
+  "tracked_plays": 756,
+  "albums": [
+    {
+      "artist": "PinkPantheress",
+      "name": "Fancy Some More?",
+      "play_count": 44,
+      "image": "",
+      "url": "",
+      "rank": 1
+    },
+    {
+      "artist": "Bad Bunny",
+      "name": "DeBÍ TiRAR MáS FOToS",
+      "play_count": 38,
+      "image": "",
+      "url": "",
+      "rank": 2
+    },
+    {
+      "artist": "Charli xcx",
+      "name": "Wuthering Heights",
+      "play_count": 38,
+      "image": "",
+      "url": "",
+      "rank": 3
+    }
+  ]
+}
