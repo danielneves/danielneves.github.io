@@ -541,28 +541,28 @@ button:focus-visible, a:focus-visible {
   display: flex;
   gap: 8px;
   padding: 9px 14px max(9px, env(safe-area-inset-bottom));
-  border: 1px solid rgba(142, 201, 200, .16);
+  border: 1px solid rgba(105, 166, 255, .38);
   border-bottom: 0;
   border-radius: 18px 18px 0 0;
-  background: rgba(12, 14, 15, .9);
+  background: #174b83;
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   opacity: .96;
   transform: translateX(-50%);
-  box-shadow: 0 -8px 32px rgba(0, 0, 0, .18);
+  box-shadow: 0 -8px 32px rgba(0, 0, 0, .28);
   transition: opacity .25s ease, background .25s ease;
 }
-.floating-social:hover { opacity: 1; background: rgba(12, 14, 15, .97); }
+.floating-social:hover { opacity: 1; background: #205b99; }
 .floating-social a {
   width: 42px;
   height: 42px;
   display: grid;
   place-items: center;
   border-radius: 50%;
-  color: var(--text-muted);
+  color: #f2f7ff;
   transition: color .2s ease, background .2s ease, transform .25s var(--ease-out);
 }
-.floating-social a:hover { color: var(--teal); background: rgba(142, 201, 200, .09); transform: translateY(-2px); }
+.floating-social a:hover { color: #ffffff; background: rgba(255, 255, 255, .16); transform: translateY(-2px); }
 .floating-social svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .floating-social a:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
 
