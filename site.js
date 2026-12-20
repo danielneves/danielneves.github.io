@@ -1,6 +1,78 @@
 (() => {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // A restrained dotted cursor trail, using the site's teal accent.
+  const finePointer = window.matchMedia("(pointer: fine)").matches;
+  if (!reduceMotion && finePointer) {
+    const cursorCanvas = document.createElement("canvas");
+    cursorCanvas.className = "cursor-trail";
+    cursorCanvas.setAttribute("aria-hidden", "true");
+    document.body.appendChild(cursorCanvas);
+    const ctx = cursorCanvas.getContext("2d");
+    if (ctx) {
+      const points = [];
+      const pointCount = 10;
+      let pointer = null;
+      let frame = 0;
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+      let lastMove = 0;
+
+      const resizeCursorCanvas = () => {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        cursorCanvas.width = Math.round(width * dpr);
+        cursorCanvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+      const animateCursor = () => {
+        ctx.clearRect(0, 0, width, height);
+        if (pointer) {
+          points[0] = { x: pointer.x, y: pointer.y };
+          for (let i = 1; i < points.length; i++) {
+            const previous = points[i - 1];
+            const current = points[i];
+            current.x += (previous.x - current.x) * 0.34;
+            current.y += (previous.y - current.y) * 0.34;
+          }
+          const idle = Math.min((performance.now() - lastMove) / 650, 1);
+          const fade = 1 - idle;
+          points.forEach((point, index) => {
+            const progress = 1 - index / pointCount;
+            const radius = 1.45 * progress + 0.35;
+            ctx.beginPath();
+            ctx.arc(point.x, point.y, radius, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(142, 201, 200, ${0.25 * progress * fade})`;
+            ctx.fill();
+          });
+        }
+        frame = requestAnimationFrame(animateCursor);
+      };
+      window.addEventListener("resize", resizeCursorCanvas, { passive: true });
+      window.addEventListener("pointermove", (event) => {
+        if (event.pointerType === "touch") return;
+        if (!points.length) {
+          for (let i = 0; i < pointCount; i++) {
+            points.push({ x: event.clientX, y: event.clientY });
+          }
+        }
+        pointer = { x: event.clientX, y: event.clientY };
+        lastMove = performance.now();
+      }, { passive: true });
+      document.addEventListener("pointerleave", () => { pointer = null; });
+      resizeCursorCanvas();
+      frame = requestAnimationFrame(animateCursor);
+      window.addEventListener("pagehide", () => {
+        cancelAnimationFrame(frame);
+        cursorCanvas.remove();
+      }, { once: true });
+    } else {
+      cursorCanvas.remove();
+    }
+  }
+
   const experienceData = {
     atlantico: {
       title: "Instituto Atlântico",
