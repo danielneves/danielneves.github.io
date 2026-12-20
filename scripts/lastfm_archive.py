@@ -24,7 +24,7 @@ STATE = DATA / "plays.json"
 INDEX = DATA / "index.json"
 USERNAME = os.environ.get("LASTFM_USERNAME", "danielnbl")
 API_KEY = os.environ.get("LASTFM_API_KEY", "").strip()
-BACKFILL_2026 = os.environ.get("LASTFM_BACKFILL_2026", "0") == "1"
+BACKFILL_2026 = os.environ.get("LASTFM_BACKFILL_2026", "0").strip().lower() in {"1", "true", "yes"}
 API_URL = "https://ws.audioscrobbler.com/2.0/"
 FEED_URL = f"https://lfm.xiffy.nl/{USERNAME}"
 TZ = ZoneInfo("America/Fortaleza")
