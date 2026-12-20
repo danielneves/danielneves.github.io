@@ -1,0 +1,44 @@
+name: Sync media cover assets
+
+on:
+  push:
+    branches:
+      - feat/media-current-hero-games-covers
+    paths:
+      - "media/assets/covers/manifest.json"
+      - "scripts/sync_media_covers.py"
+      - ".github/workflows/media-cover-assets.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: media-cover-assets
+  cancel-in-progress: false
+
+jobs:
+  download-and-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out feature branch
+        uses: actions/checkout@v4
+        with:
+          ref: \${{ github.ref_name }}
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download covers into the repository
+        run: python scripts/sync_media_covers.py
+      - name: Commit local cover files
+        run: |
+          if [[ -n "$(git status --porcelain media/assets/covers)" ]]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add media/assets/covers/*.jpg media/assets/covers/*.png
+            git commit -m "Store media cover artwork locally"
+            git push origin "HEAD:\${GITHUB_REF_NAME}"
+          else
+            echo "All media covers are already stored."
+          fi
