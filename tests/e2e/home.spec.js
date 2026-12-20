@@ -1,0 +1,60 @@
+import { expect, test } from "@playwright/test";
+
+test.describe("homepage", () => {
+  test("renders the Figma sections and the correct contact address", async ({ page }) => {
+    await page.goto("/");
+    await expect(page).toHaveTitle(/Daniel Neves — Senior Product Designer/);
+    await expect(page.getByRole("heading", { name: "Daniel Neves", level: 1 })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Experiência em UX e Produto." })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Formação." })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Palestras, oficinas e debates." })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Também por aí." })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Blog e mídia." })).toBeVisible();
+
+    const emailLinks = page.locator('a[href^="mailto:"]');
+    await expect(emailLinks).toHaveCount(4);
+    await expect(emailLinks.first()).toHaveAttribute("href", /^mailto:contato@danielneves\.com/);
+  });
+
+  test("experience list updates its accessible selected state and detail panel", async ({ page }) => {
+    await page.goto("/");
+    const adplist = page.locator('[data-experience="adplist"]');
+    await adplist.click();
+    await expect(adplist).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("#experience-detail-title")).toHaveText("ADPList");
+    await expect(page.locator("#experience-detail-role")).toHaveText("Mentor em UX Design");
+    await expect(page.locator('[data-experience="atlantico"]')).toHaveAttribute("aria-pressed", "false");
+  });
+
+  test("talk selection updates the event preview", async ({ page }) => {
+    await page.goto("/");
+    const unifor = page.locator('[data-talk="unifor"]');
+    await unifor.click();
+    await expect(unifor).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("#talk-preview-title")).toHaveText("O Design que Ninguém Vê");
+    await expect(page.locator("#talk-preview-meta")).toHaveText("04 NOV 2026 · UNIFOR");
+  });
+
+  test("mobile navigation opens and closes", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    const toggle = page.getByRole("button", { name: "Menu" });
+    await expect(toggle).toBeVisible();
+    await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+    await expect(page.locator("#mobile-nav")).toBeVisible();
+    await page.locator("#mobile-nav").getByRole("link", { name: "Experiência" }).click();
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await expect(page.locator("#mobile-nav")).toBeHidden();
+  });
+
+  test("mobile layout does not create horizontal overflow", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    const dimensions = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      page: document.documentElement.scrollWidth
+    }));
+    expect(dimensions.page).toBeLessThanOrEqual(dimensions.viewport);
+  });
+});
