@@ -560,7 +560,7 @@
     }
   });
 
-  loadLetterboxd2026().then(() => loadLetterboxd2025()).then(() => loadLetterboxdYear(2024)).then(() => loadLetterboxdYear(2023)).then(() => loadLastFm()).catch(error => {
+  loadLetterboxd2026().then(() => loadLetterboxd2025()).then(() => loadLetterboxdYear(2024)).then(() => loadLetterboxdYear(2023)).then(() => loadLetterboxdYear(2022)).then(() => loadLetterboxdYear(2021)).then(() => loadLetterboxdYear(2020)).then(() => loadLastFm()).catch(error => {
     console.error(error);
     count.textContent = "ARCHIVE UNAVAILABLE";
     empty.hidden = false;
