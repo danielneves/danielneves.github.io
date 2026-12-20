@@ -68,7 +68,7 @@
   ];
   const categories = ["All", "Games", "Movies", "Series", "Books", "Music", "Other"];
   const categoryLabels = { All: "Tudo", Games: "Jogos", Movies: "Filmes", Series: "Séries", Books: "Livros", Music: "Música", Other: "Outros" };
-  const monthFormatter = new Intl.DateTimeFormat("pt-BR", { month: "long", year: "numeric" });
+  const monthFormatter = new Intl.DateTimeFormat("pt-BR", { month: "long" });
   const dateFormatter = new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "short" });
   let years = [...new Set(entries.map(entry => entry.year))].sort((a,b) => b-a);
   let activeYear = years.includes(2026) ? 2026 : (years[0] || new Date().getFullYear());
