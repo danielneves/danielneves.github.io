@@ -79,6 +79,34 @@ test.describe("homepage", () => {
     await expect(page.locator("#mobile-nav")).toBeHidden();
   });
 
+  test("homepage sections follow the requested editorial order", async ({ page }) => {
+    await page.goto("/");
+    const ids = ["palestras", "comunidade", "experiencia", "formacao", "publicacoes"];
+    const positions = await page.evaluate(ids => ids.map(id => document.getElementById(id).getBoundingClientRect().top + window.scrollY), ids);
+    expect(positions).toEqual([...positions].sort((a, b) => a - b));
+  });
+
+  test("blog card is disabled and shows its coming-soon tooltip", async ({ page }) => {
+    await page.goto("/");
+    const blog = page.locator(".blog-card-disabled");
+    await expect(blog).toHaveAttribute("aria-disabled", "true");
+    await expect(blog).not.toHaveAttribute("href");
+    await expect(blog).toHaveAttribute("data-tooltip", "Em breve");
+  });
+
+  test("mobile tap keeps selected experience and talk previews", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    const experience = page.locator('[data-experience="adplist"]');
+    await experience.tap();
+    await expect(page.locator("#experience-detail-title")).toHaveText("ADPList");
+    await expect(experience).toHaveAttribute("aria-pressed", "true");
+    const talk = page.locator('[data-talk="unifor"]');
+    await talk.tap();
+    await expect(page.locator("#talk-preview-title")).toHaveText("O Design que Ninguém Vê");
+    await expect(talk).toHaveAttribute("aria-pressed", "true");
+  });
+
   test("mobile layout does not create horizontal overflow", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/");
