@@ -738,9 +738,16 @@ h1 em { display: inline-block; animation: hero-reveal .85s .2s cubic-bezier(.2,.
 .media-credits {
   display: flex;
   flex-direction: column;
+  align-items: flex-end;
   gap: 4px;
   color: var(--quiet);
   text-align: right;
+}
+.media-credits img {
+  width: 64px;
+  height: 24px;
+  object-fit: contain;
+  opacity: .9;
 }
 .media-credits span {
   font: 9px var(--mono);
