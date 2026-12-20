@@ -231,7 +231,7 @@ def main():
     state["username"] = "danielnbl"
     state["timezone"] = "America/Fortaleza"
     state["backup_imported_at"] = dt.datetime.now(TZ).isoformat()
-    STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     now = dt.datetime.now(TZ)
     current_month = now.strftime("%Y-%m")
@@ -248,7 +248,7 @@ def main():
         if month_key != current_month and destination.exists():
             continue
         snapshot = month_snapshot(month_key, month_plays, now)
-        destination.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+        destination.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         written.append(month_key)
 
     months = []
@@ -263,7 +263,7 @@ def main():
     index = json.loads(INDEX.read_text(encoding="utf-8")) if INDEX.exists() else {"username": "danielnbl"}
     index["months"] = months
     index["updated_at"] = now.isoformat()
-    INDEX.write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    INDEX.write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Imported 2026 scrobbles: {imported}; skipped/duplicate/out-of-year rows: {skipped}.")
     print(f"Local play database: {len(existing)} total plays. Monthly snapshots written: {written}.")
 
