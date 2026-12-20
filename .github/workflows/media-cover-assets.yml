@@ -10,6 +10,7 @@ on:
       - "scripts/sync_media_covers.py"
       - "scripts/sync_movie_posters.py"
       - "scripts/prepare_letterboxd_archives.py"
+      - "scripts/import_lastfm_backup.py"
       - "media/letterboxd-*.json.gz.b64"
       - "media/letterboxd-2012-2019.parts/**"
       - "scripts/generate_media_social_assets.py"
@@ -40,7 +41,7 @@ jobs:
       - name: Validate frontend and collector scripts
         run: |
           node --check media/media.js
-          python -m py_compile scripts/lastfm_archive.py scripts/sync_media_covers.py scripts/generate_media_social_assets.py scripts/prepare_letterboxd_archives.py scripts/sync_movie_posters.py
+          python -m py_compile scripts/lastfm_archive.py scripts/sync_media_covers.py scripts/generate_media_social_assets.py scripts/prepare_letterboxd_archives.py scripts/sync_movie_posters.py scripts/import_lastfm_backup.py
           pip install Pillow
       - name: Prepare browser-compatible Letterboxd archives
         run: python scripts/prepare_letterboxd_archives.py

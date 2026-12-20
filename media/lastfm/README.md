@@ -16,6 +16,16 @@ Perfil monitorado: [danielnbl](https://www.last.fm/user/danielnbl)
 - `YYYY-MM.json`: snapshot mensal e ranking dos três álbuns mais ouvidos.
 - `index.json`: índice dos snapshots e destaque do artista mais ouvido nos últimos 15 dias de audições registradas.
 
+## Política de snapshots estáticos
+
+- `plays.json` é o banco local append-only: novas audições são acrescentadas e deduplicadas por timestamp/faixa.
+- O Top 3 do mês vigente é recalculado uma vez por semana.
+- Quando o mês termina, seu `YYYY-MM.json` passa a ser imutável. As execuções seguintes não reabrem nem recalculam meses fechados.
+- O hero continua dinâmico e usa as audições observadas nos últimos 15 dias.
+- A consulta histórica à API não é executada no workflow semanal. O backfill de 2026 só acontece quando alguém dispara manualmente o workflow e marca `backfill_2026`; arquivos mensais já existentes são sempre preservados.
+
+Para a conta gratuita, a leitura de histórico via API foi restringida pelo Last.fm a partir de 1º de dezembro de 2026. A chave para consultar gráficos exige Last.fm Pro; os métodos gratuitos restantes são voltados a scrobbling/now playing. Um backup exportado de scrobbles permite preencher os meses sem depender desse acesso.
+
 ## Limitações e integridade dos dados
 
 A fonte é o serviço comunitário [lfm.xiffy.nl](https://lfm.xiffy.nl/), não uma API oficial do Last.fm. A implementação consultada chama `user.getrecenttracks` sem solicitar um limite maior, portanto usa o limite padrão de 50 faixas por consulta. A rotina semanal respeita a preferência por baixa frequência, mas pode subcontar reproduções quando houver 50 ou mais faixas na janela de sete dias. O coletor emite um alerta se detectar esse risco. Audições perdidas enquanto o workflow ou a fonte estiver indisponível não podem ser recuperadas com garantia.
@@ -30,6 +40,22 @@ O parser só contabiliza itens que tragam data, artista e álbum. Se o formato d
 
 O monitoramento incremental por RSS não reconstrói meses anteriores à sua ativação. No estado atual, o histórico local disponível começa em 18/12/2026 e contém 49 audições capturadas até 19/12/2026; por isso, apenas dezembro de 2026 tem um Top 3 verificável neste arquivo.
 
-Para recuperar os gráficos mensais históricos de 2026, o workflow suporta o método oficial `user.getWeeklyAlbumChart` do Last.fm, consultado por intervalo de datas. O método não exige uma sessão autenticada da conta, mas exige uma chave de API. **Desde 1º de dezembro de 2026, criar uma chave nova e consultar endpoints de leitura da API exigem uma conta Last.fm Pro**; a exceção gratuita anunciada cobre somente métodos de scrobble, atualização de faixa atual e autenticação básica, não a leitura dos gráficos. A chave deve pertencer a uma conta Pro e ser cadastrada no repositório como secret `LASTFM_API_KEY` em **Settings → Secrets and variables → Actions**. Com esse secret, uma execução manual ou a próxima execução semanal tentará buscar os Top 3 dos meses de 2026 e guardar as capas localmente. Sem uma chave válida associada ao Pro, o coletor continua usando apenas as audições capturadas pelo RSS.
+Para recuperar os gráficos mensais históricos de 2026, o workflow suporta o método oficial `user.getWeeklyAlbumChart` do Last.fm, consultado por intervalo de datas. O método não exige uma sessão autenticada da conta, mas exige uma chave de API. **Desde 1º de dezembro de 2026, criar uma chave nova e consultar endpoints de leitura da API exigem uma conta Last.fm Pro**; a exceção gratuita anunciada cobre somente métodos de scrobble, atualização de faixa atual e autenticação básica, não a leitura dos gráficos. A chave deve pertencer a uma conta Pro e ser cadastrada no repositório como secret `LASTFM_API_KEY` em **Settings → Secrets and variables → Actions**. Com esse secret, execute manualmente o workflow e marque `backfill_2026` para buscar apenas os meses de 2026 ainda sem arquivo local. As execuções semanais não repetem o backfill. Sem uma chave válida associada ao Pro, o coletor continua usando apenas as audições capturadas pelo RSS.
 
 O serviço RSS comunitário pode mudar ou ficar indisponível; os JSONs já salvos permanecem no histórico.
+
+
+## Backup completo
+
+Para calcular um Top 3 confiável de todos os meses de 2026, o melhor insumo é um export de scrobbles com artista, álbum, faixa e data/hora. Aceitamos CSV, JSON ou SQLite. O histórico atualmente arquivado por RSS é apenas uma janela recente de 50 faixas por consulta e não reconstrói o ano inteiro.
+
+
+### Importar um backup completo
+
+Quando você enviar o backup, ele pode ser CSV, JSON ou SQLite. O importador offline fica no repositório:
+
+```bash
+python scripts/import_lastfm_backup.py /caminho/para/backup.csv
+```
+
+O CSV precisa trazer, no mínimo, artista, álbum, faixa e timestamp (ou data/hora). O SQLite pode usar a tabela `scrobbles` com colunas `uts_timestamp`, `artist`, `album` e `track`, como no esquema do `lastfm-to-sqlite`. O importador filtra 2026, deduplica e incorpora as audições em `plays.json`, recalculando os snapshots mensais uma única vez. Depois disso, o workflow semanal só atualiza o mês vigente e o destaque do hero.
