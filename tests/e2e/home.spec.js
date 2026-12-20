@@ -57,4 +57,22 @@ test.describe("homepage", () => {
     }));
     expect(dimensions.page).toBeLessThanOrEqual(dimensions.viewport);
   });
+  test("homepage exposes analytics, canonical URL and structured SEO metadata", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator('script[src*="googletagmanager.com/gtag/js?id=G-VJ8EPY4MF8"]')).toHaveCount(1);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://danielneves.com/");
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /Senior Product Designer em Fortaleza/);
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", /Daniel Neves/);
+    await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute("content", "summary_large_image");
+    const structuredData = await page.locator('script[type="application/ld+json"]').textContent();
+    expect(JSON.parse(structuredData).["@type"]).toBe("Person");
+    expect(JSON.parse(structuredData).email).toBe("mailto:contato@danielneves.com");
+  });
+
+  test("media page shares the same GA4 measurement ID", async ({ page }) => {
+    await page.goto("/media/");
+    await expect(page.locator('script[src*="googletagmanager.com/gtag/js?id=G-VJ8EPY4MF8"]')).toHaveCount(1);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://danielneves.com/media/");
+  });
+
 });
