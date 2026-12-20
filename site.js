@@ -286,19 +286,34 @@
   const menuButton = document.querySelector(".menu-toggle");
   const mobileNav = document.getElementById("mobile-nav");
   if (menuButton && mobileNav) {
+    const closeMobileNav = () => {
+      mobileNav.hidden = true;
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.textContent = "Menu";
+    };
     menuButton.addEventListener("click", () => {
-      const expanded = menuButton.getAttribute("aria-expanded") === "true";
-      menuButton.setAttribute("aria-expanded", String(!expanded));
-      mobileNav.hidden = expanded;
-      menuButton.textContent = expanded ? "Menu" : "Fechar";
+      const shouldOpen = menuButton.getAttribute("aria-expanded") !== "true";
+      mobileNav.hidden = !shouldOpen;
+      menuButton.setAttribute("aria-expanded", String(shouldOpen));
+      menuButton.textContent = shouldOpen ? "Fechar" : "Menu";
     });
     mobileNav.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        mobileNav.hidden = true;
-        menuButton.setAttribute("aria-expanded", "false");
-        menuButton.textContent = "Menu";
-      });
+      link.addEventListener("click", closeMobileNav);
     });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
+        closeMobileNav();
+        menuButton.focus();
+      }
+    });
+    document.addEventListener("click", (event) => {
+      if (
+        menuButton.getAttribute("aria-expanded") === "true" &&
+        !mobileNav.contains(event.target) &&
+        !menuButton.contains(event.target)
+      ) closeMobileNav();
+    });
+    window.matchMedia("(min-width: 641px)").addEventListener("change", closeMobileNav);
   }
 
   if (!reduceMotion && "IntersectionObserver" in window) {
