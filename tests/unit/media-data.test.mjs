@@ -6,23 +6,25 @@ import test from "node:test";
 const media = path.resolve("media");
 const read = (name) => JSON.parse(fs.readFileSync(path.join(media, name), "utf8"));
 
-test("2012–2019 archive keeps eight years and all 500 diary records", () => {
-  const archive = read("letterboxd-2012-2019.json");
-  assert.equal(archive.archives.length, 8);
-  assert.equal(archive.archives.reduce((total, year) => total + year.entries.length, 0), 500);
-  assert.deepEqual(archive.archives.map((year) => year.diary_year), [2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019]);
-  for (const year of archive.archives) {
-    for (const row of year.entries) {
-      assert.equal(row.length, 8, `Unexpected row shape in ${year.diary_year}`);
-      assert.match(row[0], new RegExp("^" + year.diary_year + "-"));
+test("2012–2019 independent archives keep all 500 diary records", () => {
+  let total = 0;
+  for (const year of [2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019]) {
+    const archive = read(`letterboxd-${year}.json`);
+    assert.equal(archive.diary_year, year);
+    assert.equal(archive.entries.length, archive.entry_count);
+    total += archive.entries.length;
+    for (const row of archive.entries) {
+      assert.equal(row.length, 8, `Unexpected row shape in ${year}`);
+      assert.match(row[0], new RegExp("^" + year + "-"));
       assert.ok(row[2], "Film title must not be empty");
       assert.match(row[7], /^https:\/\/boxd\.it\//);
     }
   }
+  assert.equal(total, 500);
 });
 
 test("annual Letterboxd files match their declared diary years", () => {
-  for (const year of [2020, 2021, 2022, 2023, 2024]) {
+  for (const year of [2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]) {
     const archive = read(`letterboxd-${year}.json`);
     assert.equal(archive.diary_year, year);
     assert.equal(archive.entries.length, archive.entry_count);
@@ -57,7 +59,7 @@ test("books are ordered before films in each month", () => {
 test("archive sources fail independently instead of replacing the whole page with a generic error", () => {
   const source = fs.readFileSync(path.join(media, "media.js"), "utf8");
   assert.match(source, /async function loadSafely\(/);
-  assert.match(source, /loadSafely\("Letterboxd 2012–2019", loadLetterboxdYearsBefore2020\)/);
+  assert.match(source, /2019, 2018, 2017, 2016, 2015, 2014, 2013, 2012/);
   assert.match(source, /loadSafely\("Last\.fm", loadLastFm\)/);
   assert.doesNotMatch(source, /Não foi possível carregar o arquivo/);
   assert.doesNotMatch(source, /DecompressionStream/);
