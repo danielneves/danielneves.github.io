@@ -677,3 +677,60 @@ h1 em { display: inline-block; animation: hero-reveal .85s .2s cubic-bezier(.2,.
   }
   .media-row { filter: none; opacity: 1; }
 }
+
+/* Informações de plataforma: o nome do console aparece apenas ao hover/foco. */
+.hero-game { display: inline-block; position: relative; white-space: nowrap; }
+.platform-info {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  margin-left: 5px;
+  vertical-align: 2px;
+  border: 1px solid rgba(153, 155, 145, .48);
+  border-radius: 50%;
+  color: var(--quiet);
+  font: 8px/1 var(--mono);
+  font-weight: 500;
+  cursor: help;
+  outline: none;
+  transition: color .2s ease, border-color .2s ease, opacity .2s ease;
+}
+.platform-info > span:first-child { transform: translateY(-.25px); }
+.platform-info:hover, .platform-info:focus-visible {
+  color: var(--text);
+  border-color: rgba(238, 237, 231, .72);
+}
+.platform-tooltip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 9px);
+  z-index: 100;
+  width: max-content;
+  max-width: 220px;
+  padding: 7px 9px;
+  border: 1px solid var(--line-strong);
+  background: #1b1e1a;
+  color: var(--text);
+  box-shadow: 0 8px 24px rgba(0,0,0,.24);
+  font: 10px/1.3 var(--sans);
+  letter-spacing: .01em;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, 3px);
+  transition: opacity .18s ease, transform .18s ease, visibility .18s ease;
+}
+.platform-info:hover .platform-tooltip,
+.platform-info:focus-visible .platform-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+.media-title .platform-info { margin-left: 2px; vertical-align: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .platform-info, .platform-tooltip { transition: none !important; }
+}
