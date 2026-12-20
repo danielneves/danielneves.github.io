@@ -230,8 +230,8 @@
   let pinnedTalk = false;
 
   document.querySelectorAll(".experience-item").forEach((button) => {
-    button.addEventListener("pointerenter", () => {
-      if (!pinnedExperience) renderExperience(button);
+    button.addEventListener("pointerenter", (event) => {
+      if (event.pointerType === "mouse" && !pinnedExperience) renderExperience(button);
     });
     button.addEventListener("focus", () => {
       if (!pinnedExperience) renderExperience(button);
@@ -243,8 +243,8 @@
   });
 
   document.querySelectorAll(".talk-item").forEach((button) => {
-    button.addEventListener("pointerenter", () => {
-      if (!pinnedTalk) renderTalk(button);
+    button.addEventListener("pointerenter", (event) => {
+      if (event.pointerType === "mouse" && !pinnedTalk) renderTalk(button);
     });
     button.addEventListener("focus", () => {
       if (!pinnedTalk) renderTalk(button);
@@ -255,12 +255,14 @@
     });
   });
 
-  // Leaving the whole list releases the click lock and restores its default item.
-  experienceList?.addEventListener("pointerleave", () => {
+  // Only mouse hover releases a pinned preview; touch users keep their selection.
+  experienceList?.addEventListener("pointerleave", (event) => {
+    if (event.pointerType !== "mouse") return;
     pinnedExperience = false;
     if (defaultExperience) renderExperience(defaultExperience);
   });
-  talkList?.addEventListener("pointerleave", () => {
+  talkList?.addEventListener("pointerleave", (event) => {
+    if (event.pointerType !== "mouse") return;
     pinnedTalk = false;
     if (defaultTalk) renderTalk(defaultTalk);
   });
