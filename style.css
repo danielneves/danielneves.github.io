@@ -543,8 +543,8 @@ body.has-scrolled .site-mark { opacity: 1; visibility: visible; transform: trans
 .floating-social {
   position: fixed !important;
   z-index: 1000;
-  left: 50%;
-  right: auto;
+  left: auto;
+  right: max(24px, env(safe-area-inset-right));
   bottom: 0 !important;
   top: auto !important;
   margin: 0;
@@ -553,28 +553,28 @@ body.has-scrolled .site-mark { opacity: 1; visibility: visible; transform: trans
   display: flex;
   gap: 8px;
   padding: 9px 14px max(9px, env(safe-area-inset-bottom));
-  border: 1px solid rgba(105, 166, 255, .38);
+  border: 1px solid rgba(142, 201, 200, .38);
   border-bottom: 0;
   border-radius: 18px 18px 0 0;
-  background: #174b83;
+  background: var(--teal);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   opacity: .96;
-  transform: translate3d(-50%, 0, 0);
+  transform: translate3d(0, 0, 0);
   box-shadow: 0 -8px 32px rgba(0, 0, 0, .28);
   transition: opacity .25s ease, background .25s ease;
 }
-.floating-social:hover { opacity: 1; background: #205b99; }
+.floating-social:hover { opacity: 1; background: var(--teal-bright); }
 .floating-social a {
   width: 42px;
   height: 42px;
   display: grid;
   place-items: center;
   border-radius: 50%;
-  color: #f2f7ff;
+  color: var(--bg);
   transition: color .2s ease, background .2s ease, transform .25s var(--ease-out);
 }
-.floating-social a:hover { color: #ffffff; background: rgba(255, 255, 255, .16); transform: translateY(-2px); }
+.floating-social a:hover { color: var(--bg); background: rgba(12, 14, 15, .12); transform: translateY(-2px); }
 .floating-social svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .floating-social a:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
 
@@ -586,6 +586,7 @@ body.has-scrolled .site-mark { opacity: 1; visibility: visible; transform: trans
   .page-shell { max-width: 1600px; margin: 0 auto; }
 }
 @media (max-width: 900px) {
+  .floating-social { right: max(16px, env(safe-area-inset-right)); }
   .hero-section { grid-template-columns: minmax(0, 1fr) 180px; gap: 32px; }
   .experience-layout, .talks-layout { grid-template-columns: 1fr; }
   .experience-detail { min-height: 0; padding: 22px 0 0; border-left: 0; border-top: 1px solid var(--line); }
