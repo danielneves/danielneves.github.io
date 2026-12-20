@@ -367,8 +367,13 @@ def main():
                 month_key = f"2026-{month_number:02d}"
                 snapshot_path = DATA / f"{month_key}.json"
                 if month_key != current_month and snapshot_path.exists():
-                    print(f"Skipping archived month {month_key}: local snapshot already exists.")
-                    continue
+                    existing = load_json(snapshot_path, {})
+                    source = existing.get("source", "")
+                    # Replace only a partial RSS snapshot; keep backup/API snapshots immutable.
+                    if source not in (FEED_URL, "https://www.last.fm/api/show/user.getWeeklyAlbumChart"):
+                        print(f"Skipping archived month {month_key}: local backup/API snapshot already exists.")
+                        continue
+                    print(f"Replacing partial RSS snapshot for {month_key} with the official API chart.")
                 monthly = monthly_api_chart(2026, month_number, state["plays"])
                 if not monthly:
                     continue
