@@ -48,3 +48,14 @@ O serviço RSS comunitário pode mudar ou ficar indisponível; os JSONs já salv
 ## Backup completo
 
 Para calcular um Top 3 confiável de todos os meses de 2026, o melhor insumo é um export de scrobbles com artista, álbum, faixa e data/hora. Aceitamos CSV, JSON ou SQLite. O histórico atualmente arquivado por RSS é apenas uma janela recente de 50 faixas por consulta e não reconstrói o ano inteiro.
+
+
+### Importar um backup completo
+
+Quando você enviar o backup, ele pode ser CSV, JSON ou SQLite. O importador offline fica no repositório:
+
+```bash
+python scripts/import_lastfm_backup.py /caminho/para/backup.csv
+```
+
+O CSV precisa trazer, no mínimo, artista, álbum, faixa e timestamp (ou data/hora). O SQLite pode usar a tabela `scrobbles` com colunas `uts_timestamp`, `artist`, `album` e `track`, como no esquema do `lastfm-to-sqlite`. O importador filtra 2026, deduplica e incorpora as audições em `plays.json`, recalculando os snapshots mensais uma única vez. Depois disso, o workflow semanal só atualiza o mês vigente e o destaque do hero.
