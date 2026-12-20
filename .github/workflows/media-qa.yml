@@ -1,0 +1,70 @@
+name: Media archive QA
+
+on:
+  push:
+    branches:
+      - master
+      - "fix/**"
+      - "feat/**"
+    paths:
+      - "media/**"
+      - "scripts/prepare_letterboxd_archives.py"
+      - "scripts/sync_movie_posters.py"
+      - "tests/**"
+      - "package.json"
+      - "playwright.config.js"
+      - ".github/workflows/media-qa.yml"
+  pull_request:
+    branches: [master]
+    paths:
+      - "media/**"
+      - "scripts/prepare_letterboxd_archives.py"
+      - "scripts/sync_movie_posters.py"
+      - "tests/**"
+      - "package.json"
+      - "playwright.config.js"
+      - ".github/workflows/media-qa.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  media-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test and image dependencies
+        run: |
+          npm install
+          python -m pip install --upgrade pip
+          python -m pip install Pillow
+          npx playwright install --with-deps chromium
+      - name: Prepare plain JSON archives
+        run: python scripts/prepare_letterboxd_archives.py
+      - name: Check JavaScript syntax
+        run: node --check media/media.js
+      - name: Check Python scripts
+        run: python -m py_compile scripts/prepare_letterboxd_archives.py scripts/sync_movie_posters.py
+      - name: Run unit tests
+        run: |
+          npm run test:unit
+          python -m unittest discover -s tests/unit -p "test_*.py" -v
+      - name: Run Playwright browser tests
+        run: npm run test:e2e
+      - name: Upload Playwright diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: media-playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 14

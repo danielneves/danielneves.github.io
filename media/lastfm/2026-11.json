@@ -1,0 +1,40 @@
+{
+  "username": "danielnbl",
+  "year": 2026,
+  "month": 11,
+  "timezone": "America/Fortaleza",
+  "generated_at": "2026-12-20T00:49:00-03:00",
+  "period": {
+    "from": "2026-11-01",
+    "to": "2026-11-30"
+  },
+  "source": "Last.fm listening-history backup",
+  "source_note": "Ranking calculado a partir do backup de scrobbles; dezembro contém dados até 19/12/2026. Álbuns agrupados por artista + álbum.",
+  "tracked_plays": 756,
+  "albums": [
+    {
+      "artist": "Pabllo Vittar",
+      "name": "LOST IN LUST",
+      "play_count": 55,
+      "image": "",
+      "url": "",
+      "rank": 1
+    },
+    {
+      "artist": "Tinashe",
+      "name": "Popstar",
+      "play_count": 47,
+      "image": "",
+      "url": "",
+      "rank": 2
+    },
+    {
+      "artist": "Jorge Drexler",
+      "name": "Taracá",
+      "play_count": 39,
+      "image": "",
+      "url": "",
+      "rank": 3
+    }
+  ]
+}

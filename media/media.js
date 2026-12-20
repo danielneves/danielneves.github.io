@@ -452,12 +452,12 @@
                     ${entry.author ? `<p class="media-author">${escapeHtml(entry.author)}</p>` : ""}
                     ${entry.platform && !entry.gameStatus ? `<p class="media-platform">${escapeHtml(entry.platform)}</p>` : ""}
                     ${entry.playCount ? `<p class="media-play-count">${entry.playCount} reproduções no mês</p>` : `<div class="media-rating" aria-label="${entry.rating ? entry.rating + ' de 5 estrelas' : 'Sem avaliação'}">${stars(entry.rating)}</div>`}
-                    <p class="media-date${entry.gameStatus || entry.readingStatus ? " media-status" : ""}">${entry.gameStatus ? escapeHtml(entry.gameStatus.toUpperCase()) : (entry.readingStatus ? escapeHtml(entry.readingStatus.toUpperCase()) : displayDate)}</p>
+                    ${(entry.gameStatus || entry.readingStatus) ? `<p class="media-date media-status">${escapeHtml((entry.gameStatus || entry.readingStatus).toUpperCase())}</p>` : ""}
                   </div>
                   <div class="media-actions">
                     ${isAlbum
                       ? `<span class="album-rank" aria-label="Posição ${rank}">${rank}</span>`
-                      : (entry.comment ? `<button class="comment-button" type="button" data-comment="${escapeHtml(entry.id)}" aria-label="Ler comentário sobre ${escapeHtml(entry.title)}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5A1.5 1.5 0 0 1 4.5 3h11A1.5 1.5 0 0 1 17 4.5v8a1.5 1.5 0 0 1-1.5 1.5H8l-4.5 3v-3.2A1.5 1.5 0 0 1 3 12.5z"/></svg></button>` : "")}
+                      : `<span class="media-date media-date-side">${displayDate}</span>${entry.comment ? `<button class="comment-button" type="button" data-comment="${escapeHtml(entry.id)}" aria-label="Ler comentário sobre ${escapeHtml(entry.title)}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5A1.5 1.5 0 0 1 4.5 3h11A1.5 1.5 0 0 1 17 4.5v8a1.5 1.5 0 0 1-1.5 1.5H8l-4.5 3v-3.2A1.5 1.5 0 0 1 3 12.5z"/></svg></button>` : ""}`}
                   </div>
                 </article>`;
             }).join("")}
