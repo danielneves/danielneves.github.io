@@ -1,0 +1,40 @@
+{
+  "username": "danielnbl",
+  "year": 2026,
+  "month": 8,
+  "timezone": "America/Fortaleza",
+  "generated_at": "2026-12-20T00:49:00-03:00",
+  "period": {
+    "from": "2026-08-01",
+    "to": "2026-08-31"
+  },
+  "source": "Last.fm listening-history backup",
+  "source_note": "Ranking calculado a partir do backup de scrobbles; dezembro contém dados até 19/12/2026. Álbuns agrupados por artista + álbum.",
+  "tracked_plays": 928,
+  "albums": [
+    {
+      "artist": "Totô de Babalong",
+      "name": "Deusimar",
+      "play_count": 169,
+      "image": "",
+      "url": "",
+      "rank": 1
+    },
+    {
+      "artist": "Ariana Grande",
+      "name": "petal",
+      "play_count": 133,
+      "image": "",
+      "url": "",
+      "rank": 2
+    },
+    {
+      "artist": "Totô de Babalong",
+      "name": "Contém1drama",
+      "play_count": 76,
+      "image": "",
+      "url": "",
+      "rank": 3
+    }
+  ]
+}
