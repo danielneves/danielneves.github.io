@@ -532,3 +532,60 @@ h1 em { display: inline-block; animation: hero-reveal .85s .2s cubic-bezier(.2,.
   color: var(--text);
   font: 28px/1 var(--serif);
 }
+
+
+/* Latest Figma: live editorial hero and archive controls at the bottom. */
+.intro {
+  padding: 9px max(32px, calc((100% - 1040px) / 2)) 25px;
+}
+.intro .eyebrow { display: none; }
+.intro h1 { margin: 0; }
+.intro-copy {
+  max-width: 739px;
+  margin-top: 4px;
+}
+.hero-now {
+  margin-top: 0;
+  color: var(--muted);
+  font: 15px/24px var(--sans);
+}
+.hero-now p { margin: 0; }
+.hero-now strong { font-weight: 600; color: #3dcbd0; }
+.hero-now a { color: inherit; text-decoration: none; transition: opacity .2s ease; }
+.hero-now a:hover { opacity: .72; }
+.hero-now [hidden] { display: none !important; }
+.archive-toolbar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 112px;
+  padding: 14px 0 20px;
+  margin-top: 30px;
+}
+.year-control { gap: 14px; }
+.year-arrow { border-radius: 0; }
+.toolbar-actions { justify-content: center; gap: 20px; }
+.entry-count { font-size: 9px; }
+.filter-trigger { min-width: 44px; justify-content: center; }
+.filter-trigger svg { width: 14px; height: 14px; margin: 0; }
+.filter-trigger { font-size: 0; }
+.filter-trigger .filter-dot { margin-left: 0; }
+.media-platform {
+  margin: -3px 0 5px;
+  color: var(--muted);
+  font: 11px/1.35 var(--sans);
+}
+.media-status {
+  color: var(--accent);
+  font-size: 9px;
+  letter-spacing: .08em;
+}
+@media (max-width: 600px) {
+  .intro { padding: 8px 20px 23px; }
+  .intro h1 { margin: 0; }
+  .hero-now { font-size: 13px; line-height: 21px; }
+  .archive-toolbar { margin-top: 26px; min-height: 102px; }
+  .toolbar-actions { gap: 13px; }
+}

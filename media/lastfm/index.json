@@ -1,5 +1,20 @@
 {
   "username": "danielnbl",
-  "updated_at": null,
-  "months": []
+  "updated_at": "2026-12-19T21:50:06.013269-03:00",
+  "current_15d_artist": {
+    "name": "Ariana Grande",
+    "play_count": 25,
+    "from": "2026-12-04T21:50:06.013269-03:00",
+    "to": "2026-12-19T21:50:06.013269-03:00",
+    "window_days": 15,
+    "source_note": "Calculated from plays captured in the local archive."
+  },
+  "months": [
+    {
+      "month": "2026-12",
+      "file": "2026-12.json",
+      "tracked_plays": 49,
+      "album_count": 5
+    }
+  ]
 }

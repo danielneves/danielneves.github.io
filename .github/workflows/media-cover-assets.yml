@@ -1,0 +1,50 @@
+name: Sync media cover assets
+
+on:
+  push:
+    branches:
+      - master
+      - "feat/**"
+    paths:
+      - "media/assets/covers/manifest.json"
+      - "scripts/sync_media_covers.py"
+      - ".github/workflows/media-cover-assets.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: media-cover-assets
+  cancel-in-progress: false
+
+jobs:
+  download-and-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out current branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate frontend and collector scripts
+        run: |
+          node --check media/media.js
+          python -m py_compile scripts/lastfm_archive.py scripts/sync_media_covers.py
+      - name: Download covers into the repository
+        run: python scripts/sync_media_covers.py
+      - name: Commit local media and Last.fm files
+        run: |
+          if [[ -n "$(git status --porcelain media/assets/covers media/lastfm)" ]]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add media/assets/covers media/lastfm
+            git commit -m "Store local media cover artwork"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          else
+            echo "All media assets and snapshots are already stored."
+          fi

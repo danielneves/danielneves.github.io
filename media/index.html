@@ -19,12 +19,19 @@
 
     <main>
       <section class="intro" aria-labelledby="page-title">
-        <p class="eyebrow">ARQUIVO PESSOAL <span> / </span> 001</p>
         <h1 id="page-title">design é<br><em>referência</em></h1>
         <p class="intro-copy">Um arquivo vivo de filmes, jogos, livros, músicas e outras coisas que fazem parte de quem eu sou.</p>
+        <div class="hero-now" aria-label="O que estou acompanhando agora">
+          <p>Último filme muito bom que vi foi <strong><a id="hero-film" href="#" hidden></a><span id="hero-film-fallback">uma próxima descoberta</span></strong>,</p>
+          <p>estou jogando <strong id="hero-games">GTA VI, Metaphor: ReFantazio e Hades II</strong>,</p>
+          <p>lendo <strong id="hero-reading">atualmente</strong>,</p>
+          <p>e escutando muito <strong id="hero-artist">as últimas descobertas</strong>.</p>
+        </div>
       </section>
 
       <section class="archive" aria-label="Arquivo pessoal">
+        <div class="year-track" id="year-track" aria-label="Navegar pelos anos"></div>
+        <div class="archive-list" id="archive-list" aria-live="polite"></div>
         <div class="archive-toolbar">
           <div class="year-control">
             <button class="year-arrow" id="previous-year" type="button" aria-label="Ano anterior">←</button>
@@ -46,9 +53,6 @@
             </div>
           </div>
         </div>
-
-        <div class="year-track" id="year-track" aria-label="Navegar pelos anos"></div>
-        <div class="archive-list" id="archive-list" aria-live="polite"></div>
         <div class="empty-state" id="empty-state" hidden>
           <span class="empty-mark">—</span>
           <p>Nada por aqui ainda.</p>
