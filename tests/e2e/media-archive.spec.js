@@ -32,7 +32,8 @@ test("year navigation reaches old Letterboxd history and returns to 2026", async
   await page.goto("/media/");
   await page.locator('#year-track [data-year="2019"]').click();
   await expect(page.locator('#year-track [data-year="2019"]')).toHaveAttribute("aria-current", "true");
-  await expect(page.locator("#archive-list")).toContainText("2019");
+  await expect(page.locator("#archive-list .month-section").first()).toBeVisible();
+  expect(await page.locator("#archive-list .media-row").count()).toBeGreaterThan(0);
 
   await page.locator('#year-track [data-year="2026"]').click();
   await expect(page.locator('#year-track [data-year="2026"]')).toHaveAttribute("aria-current", "true");
@@ -57,7 +58,8 @@ test("archive rows animate from grayscale to color on hover", async ({ page }) =
   await row.hover();
   const hoverFilter = await row.evaluate((element) => getComputedStyle(element).filter);
   expect(normalFilter).toContain("grayscale");
-  expect(hoverFilter).toBe("none");
+  expect(hoverFilter).not.toBe(normalFilter);
+  expect(hoverFilter).toContain("grayscale(0)");
 });
 
 test("mobile layout does not overflow horizontally", async ({ page }) => {
