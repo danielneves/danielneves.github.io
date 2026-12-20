@@ -13,6 +13,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from collections import defaultdict
 from pathlib import Path
+from urllib.parse import urlencode
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,6 +23,8 @@ MAX_COVER_BYTES = 8 * 1024 * 1024
 STATE = DATA / "plays.json"
 INDEX = DATA / "index.json"
 USERNAME = os.environ.get("LASTFM_USERNAME", "danielnbl")
+API_KEY = os.environ.get("LASTFM_API_KEY", "").strip()
+API_URL = "https://ws.audioscrobbler.com/2.0/"
 FEED_URL = f"https://lfm.xiffy.nl/{USERNAME}"
 TZ = ZoneInfo("America/Fortaleza")
 
@@ -139,6 +142,119 @@ def persist_cover(url, play_id):
         return ""
 
 
+def lastfm_api(method, **params):
+    """Call a public Last.fm API method using the configured application key."""
+    if not API_KEY:
+        return None
+    query = {"method": method, "user": USERNAME, "api_key": API_KEY, "format": "json"}
+    query.update({key: value for key, value in params.items() if value is not None})
+    request = urllib.request.Request(
+        f"{API_URL}?{urlencode(query)}",
+        headers={"User-Agent": "DanielMediaArchive/1.0 (+https://danielneves.com/media/)"},
+    )
+    with urllib.request.urlopen(request, timeout=45) as response:
+        payload = json.loads(response.read().decode("utf-8"))
+    if "error" in payload:
+        raise RuntimeError(f"Last.fm API error {payload.get('error')}: {payload.get('message')}")
+    return payload
+
+
+def album_image_url(artist, album):
+    """Look up canonical album artwork when the chart response has no image."""
+    try:
+        payload = lastfm_api("album.getInfo", artist=artist, album=album, autocorrect=1)
+        image_nodes = (payload or {}).get("album", {}).get("image", [])
+        if isinstance(image_nodes, dict):
+            image_nodes = [image_nodes]
+        for image_node in reversed(image_nodes):
+            url = image_node.get("#text") or image_node.get("url") or ""
+            if url.startswith(("https://", "http://")):
+                return url
+    except Exception as error:
+        print(f"WARNING: could not retrieve artwork for {artist} — {album}: {error}")
+    return ""
+
+
+def monthly_api_chart(year, month, existing_plays):
+    """Fetch a full calendar-month album chart from Last.fm, then retain its top three."""
+    first_day = dt.datetime(year, month, 1, 0, 0, 0, tzinfo=TZ)
+    last_day_number = calendar.monthrange(year, month)[1]
+    last_day = dt.datetime(year, month, last_day_number, 23, 59, 59, tzinfo=TZ)
+    try:
+        payload = lastfm_api(
+            "user.getWeeklyAlbumChart",
+            **{"from": int(first_day.timestamp()), "to": int(last_day.timestamp()), "limit": 1000},
+        )
+    except Exception as error:
+        print(f"WARNING: Last.fm monthly chart {year}-{month:02d} could not be fetched: {error}")
+        return None
+    if payload is None:
+        return None
+
+    chart = payload.get("weeklyalbumchart", {})
+    raw_albums = chart.get("album", [])
+    if isinstance(raw_albums, dict):
+        raw_albums = [raw_albums]
+
+    cover_lookup = {
+        (play["artist"].casefold(), play["album"].casefold()): play.get("image", "")
+        for play in existing_plays
+    }
+    albums = {}
+    for raw in raw_albums:
+        artist_value = raw.get("artist", "")
+        if isinstance(artist_value, dict):
+            artist = clean(artist_value.get("name") or artist_value.get("#text") or "")
+        else:
+            artist = clean(artist_value)
+        name = clean(raw.get("name", ""))
+        if not artist or not name:
+            continue
+        key = (artist.casefold(), name.casefold())
+        count = int(raw.get("playcount", 0) or 0)
+        item = albums.setdefault(key, {
+            "artist": artist, "name": name, "play_count": 0,
+            "url": raw.get("url", ""), "image": "",
+        })
+        item["play_count"] += count
+        image_nodes = raw.get("image", [])
+        if isinstance(image_nodes, dict):
+            image_nodes = [image_nodes]
+        for image_node in reversed(image_nodes):
+            candidate = image_node.get("#text") or image_node.get("url") or ""
+            if candidate.startswith(("https://", "http://")):
+                item["image"] = candidate
+                break
+        if not item["image"]:
+            item["image"] = cover_lookup.get(key, "")
+
+    ranking = sorted(
+        albums.values(),
+        key=lambda album: (-album["play_count"], album["artist"].casefold(), album["name"].casefold()),
+    )
+    if not ranking:
+        return None
+
+    ranking = ranking[:3]
+    for rank, album in enumerate(ranking, 1):
+        album["rank"] = rank
+        image_url = album["image"] or album_image_url(album["artist"], album["name"])
+        album["image"] = persist_cover(image_url, f"monthly-api|{year}-{month:02d}|{album['artist']}|{album['name']}")
+    month_key = f"{year}-{month:02d}"
+    return {
+        "username": USERNAME,
+        "year": year,
+        "month": month,
+        "timezone": "America/Fortaleza",
+        "generated_at": local_now().isoformat(),
+        "period": {"from": f"{month_key}-01", "to": f"{month_key}-{last_day_number:02d}"},
+        "source": "https://www.last.fm/api/show/user.getWeeklyAlbumChart",
+        "source_note": "Gráfico mensal oficial do Last.fm consultado por intervalo de datas; Top 3 ordenado pela quantidade de audições.",
+        "tracked_plays": sum(album["play_count"] for album in albums.values()),
+        "albums": ranking,
+    }
+
+
 def load_json(path, default):
     if path.exists():
         return json.loads(path.read_text(encoding="utf-8"))
@@ -202,7 +318,7 @@ def main():
                 album["image"] = play["image"]
             if play["played_at"] < album["first_played_at"]:
                 album["first_played_at"] = play["played_at"]
-        ranking = sorted(albums.values(), key=lambda album: (-album["play_count"], album["artist"].casefold(), album["name"].casefold()))[:5]
+        ranking = sorted(albums.values(), key=lambda album: (-album["play_count"], album["artist"].casefold(), album["name"].casefold()))[:3]
         for rank, album in enumerate(ranking, 1):
             album["rank"] = rank
             album["is_new_discovery"] = first_seen[(album["artist"].casefold(), album["name"].casefold())][:7] == month_key
@@ -222,6 +338,25 @@ def main():
         filename = f"{month_key}.json"
         (DATA / filename).write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         index.append({"month": month_key, "file": filename, "tracked_plays": len(plays), "album_count": len(ranking)})
+
+    if API_KEY:
+        print("Fetching 2026 monthly album charts from the official Last.fm API...")
+        for month_number in range(1, 13):
+            monthly = monthly_api_chart(2026, month_number, state["plays"])
+            if not monthly:
+                continue
+            month_key = f"2026-{month_number:02d}"
+            filename = f"{month_key}.json"
+            (DATA / filename).write_text(json.dumps(monthly, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+            index = [item for item in index if item["month"] != month_key]
+            index.append({
+                "month": month_key, "file": filename,
+                "tracked_plays": monthly["tracked_plays"], "album_count": len(monthly["albums"]),
+            })
+    else:
+        print("NOTE: LASTFM_API_KEY is not configured; historical monthly backfill is unavailable.")
+
+    index.sort(key=lambda item: item["month"])
 
     now = local_now()
     window_start = now - dt.timedelta(days=15)
