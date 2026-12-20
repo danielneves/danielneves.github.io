@@ -1,0 +1,40 @@
+{
+  "username": "danielnbl",
+  "year": 2026,
+  "month": 4,
+  "timezone": "America/Fortaleza",
+  "generated_at": "2026-12-20T00:49:00-03:00",
+  "period": {
+    "from": "2026-04-01",
+    "to": "2026-04-30"
+  },
+  "source": "Last.fm listening-history backup",
+  "source_note": "Ranking calculado a partir do backup de scrobbles; dezembro contém dados até 19/12/2026. Álbuns agrupados por artista + álbum.",
+  "tracked_plays": 842,
+  "albums": [
+    {
+      "artist": "RAYE",
+      "name": "THIS MUSIC MAY CONTAIN HOPE.",
+      "play_count": 74,
+      "image": "",
+      "url": "",
+      "rank": 1
+    },
+    {
+      "artist": "ROSALÍA",
+      "name": "LUX",
+      "play_count": 59,
+      "image": "",
+      "url": "",
+      "rank": 2
+    },
+    {
+      "artist": "ROSALÍA",
+      "name": "LUX (Complete Works)",
+      "play_count": 38,
+      "image": "",
+      "url": "",
+      "rank": 3
+    }
+  ]
+}
