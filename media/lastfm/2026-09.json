@@ -1,0 +1,40 @@
+{
+  "username": "danielnbl",
+  "year": 2026,
+  "month": 9,
+  "timezone": "America/Fortaleza",
+  "generated_at": "2026-12-20T00:49:00-03:00",
+  "period": {
+    "from": "2026-09-01",
+    "to": "2026-09-30"
+  },
+  "source": "Last.fm listening-history backup",
+  "source_note": "Ranking calculado a partir do backup de scrobbles; dezembro contém dados até 19/12/2026. Álbuns agrupados por artista + álbum.",
+  "tracked_plays": 1093,
+  "albums": [
+    {
+      "artist": "Jorja Smith",
+      "name": "What Are the Odds",
+      "play_count": 145,
+      "image": "",
+      "url": "",
+      "rank": 1
+    },
+    {
+      "artist": "Totô de Babalong",
+      "name": "Deusimar",
+      "play_count": 100,
+      "image": "",
+      "url": "",
+      "rank": 2
+    },
+    {
+      "artist": "Ariana Grande",
+      "name": "petal",
+      "play_count": 92,
+      "image": "",
+      "url": "",
+      "rank": 3
+    }
+  ]
+}
