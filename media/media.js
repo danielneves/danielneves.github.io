@@ -216,14 +216,18 @@
     }
 
     const gameEntries = entries.filter(entry => entry.category === "Games" && entry.gameStatus === "Jogando");
-    const gameNames = gameEntries.map(entry =>
-      entry.platform ? `${entry.title} (${entry.platform})` : entry.title
-    );
-    $("hero-games").textContent = gameNames.length > 1
+    const gameNames = gameEntries.map(entry => {
+      const title = escapeHtml(entry.title);
+      if (!entry.platform) return title;
+      const platform = escapeHtml(entry.platform);
+      return `<span class="hero-game">${title}<span class="platform-info" tabindex="0" role="note" aria-label="Plataforma: ${platform}"><span aria-hidden="true">i</span><span class="platform-tooltip" role="tooltip">${platform}</span></span></span>`;
+    });
+    const heroGames = gameNames.length > 1
       ? `${gameNames.slice(0, -1).join(", ")} e ${gameNames[gameNames.length - 1]}`
       : (gameNames[0] || "novos jogos");
+    $("hero-games").innerHTML = heroGames;
 
-    const currentBook = entries.find(entry => entry.category === "Books" && entry.readingStatus === "Lendo");
+        const currentBook = entries.find(entry => entry.category === "Books" && entry.readingStatus === "Lendo");
     $("hero-reading").textContent = currentBook
       ? `${currentBook.title}, de ${currentBook.author}`
       : "atualmente";
@@ -244,7 +248,7 @@
       const response = await fetch("./lastfm/" + month.file, { cache: "no-cache" });
       if (!response.ok) continue;
       const snapshot = await response.json();
-      for (const album of snapshot.albums || []) {
+      for (const album of (snapshot.albums || []).slice(0, 3)) {
         entries.push({
           id: "lastfm-" + month.month + "-" + album.rank + "-" + album.artist + "-" + album.name,
           title: album.name, artist: album.artist, category: "Music", year: snapshot.year,
@@ -295,7 +299,7 @@
   }
 
   function musicPlaceholderMarkup() {
-    const rows = Array.from({ length: 5 }, (_, index) => {
+    const rows = Array.from({ length: 3 }, (_, index) => {
       const rank = String(index + 1).padStart(2, "0");
       return `
         <article class="media-row music-row album-placeholder" aria-hidden="true" style="--row-index:${index}">
@@ -313,10 +317,10 @@
       <section class="month-category music-category music-placeholder" aria-label="Música">
         <h3 class="category-heading">
           <span>Música</span>
-          <span>05</span>
+          <span>03</span>
           <a class="music-source" href="https://www.last.fm/user/danielnbl" target="_blank" rel="noopener noreferrer">LAST.FM ↗</a>
         </h3>
-        <p class="music-caption">TOP 5 · ÁLBUNS MAIS OUVIDOS NO MÊS</p>
+        <p class="music-caption">TOP 3 · ÁLBUNS MAIS OUVIDOS NO MÊS</p>
         ${rows}
       </section>`;
   }
@@ -400,7 +404,7 @@
               <span>${String(categoryEntries.length).padStart(2, "0")}</span>
               ${musicCategory ? '<a class="music-source" href="https://www.last.fm/user/danielnbl" target="_blank" rel="noopener noreferrer">LAST.FM ↗</a>' : ""}
             </h3>
-            ${musicCategory ? '<p class="music-caption">TOP 5 · ÁLBUNS MAIS OUVIDOS NO MÊS</p>' : ""}
+            ${musicCategory ? '<p class="music-caption">TOP 3 · ÁLBUNS MAIS OUVIDOS NO MÊS</p>' : ""}
             ${categoryEntries.map((entry, index) => {
               const [year, monthNumber, day] = entry.date.split(".").map(Number);
               const displayDate = dateFormatter.format(new Date(year, monthNumber - 1, day)).replace(".", "").toUpperCase();
@@ -419,10 +423,13 @@
                 <article class="media-row${coverMarkup ? "" : " no-cover"}${isAlbum ? " music-row" : ""}" style="--row-index:${index}">
                   ${coverMarkup}
                   <div class="media-copy">
-                    <h2 class="media-title">${entry.url ? `<a href="${escapeHtml(entry.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(entry.title)}</a>` : escapeHtml(entry.title)}</h2>
+                    <h2 class="media-title">
+                      ${entry.url ? `<a href="${escapeHtml(entry.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(entry.title)}</a>` : escapeHtml(entry.title)}
+                      ${entry.gameStatus && entry.platform ? `<span class="platform-info" tabindex="0" role="note" aria-label="Plataforma: ${escapeHtml(entry.platform)}"><span aria-hidden="true">i</span><span class="platform-tooltip" role="tooltip">${escapeHtml(entry.platform)}</span></span>` : ""}
+                    </h2>
                     ${entry.artist ? `<p class="media-artist">${escapeHtml(entry.artist)}</p>` : ""}
                     ${entry.author ? `<p class="media-author">${escapeHtml(entry.author)}</p>` : ""}
-                    ${entry.platform ? `<p class="media-platform">${escapeHtml(entry.platform)}</p>` : ""}
+                    ${entry.platform && !entry.gameStatus ? `<p class="media-platform">${escapeHtml(entry.platform)}</p>` : ""}
                     ${entry.playCount ? `<p class="media-play-count">${entry.playCount} reproduções no mês</p>` : `<div class="media-rating" aria-label="${entry.rating ? entry.rating + ' de 5 estrelas' : 'Sem avaliação'}">${stars(entry.rating)}</div>`}
                     <p class="media-date${entry.gameStatus || entry.readingStatus ? " media-status" : ""}">${entry.gameStatus ? escapeHtml(entry.gameStatus.toUpperCase()) : (entry.readingStatus ? escapeHtml(entry.readingStatus.toUpperCase()) : displayDate)}</p>
                   </div>
