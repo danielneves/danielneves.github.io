@@ -105,26 +105,24 @@
   }
 
   async function loadLetterboxd2025() {
-    const response = await fetch("./letterboxd-2025.json.gz.b64", { cache: "no-cache" });
+    const response = await fetch("./letterboxd-2025.json", { cache: "no-cache" });
     if (!response.ok) throw new Error("Could not load the 2025 Letterboxd archive.");
-    const encoded = (await response.text()).trim();
-    const binary = Uint8Array.from(atob(encoded), char => char.charCodeAt(0));
-    if (!("DecompressionStream" in window)) throw new Error("This browser does not support compressed archive loading.");
-    const stream = new Blob([binary]).stream().pipeThrough(new DecompressionStream("gzip"));
-    const rows = await new Response(stream).json();
-    for (const [slug, title, releaseYear, date, rating, comment, rewatch] of rows) {
+    const archive = await response.json();
+    for (const item of archive.entries || []) {
+      const slug = item.url.split("/").pop();
       entries.push({
-        id: `lb-${slug}-${date.replaceAll(".", "")}`,
-        title,
+        id: `lb-${slug}-${item.watched_at.replaceAll("-", "")}`,
+        title: item.title,
         category: "Movies",
-        year: Number(date.slice(0, 4)),
-        releaseYear,
-        date,
-        rating,
-        comment: comment || "",
-        source: comment ? "RESENHA PESSOAL · LETTERBOXD" : "DIÁRIO · LETTERBOXD",
-        rewatch: Boolean(rewatch),
-        url: `https://boxd.it/${slug}`
+        year: Number(item.watched_at.slice(0, 4)),
+        releaseYear: item.release_year,
+        date: item.watched_at.replaceAll("-", "."),
+        rating: item.rating,
+        comment: "",
+        source: "DIÁRIO · LETTERBOXD",
+        rewatch: Boolean(item.rewatch),
+        tags: item.tags || [],
+        url: item.url
       });
     }
     entries.sort((left, right) => right.date.localeCompare(left.date));
