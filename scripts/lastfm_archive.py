@@ -309,16 +309,18 @@ def main():
     for month_key, plays in sorted(by_month.items()):
         filename = f"{month_key}.json"
         snapshot_path = DATA / filename
-        if month_key != current_month:
-            if snapshot_path.exists():
-                existing = load_json(snapshot_path, {})
+        if snapshot_path.exists():
+            existing = load_json(snapshot_path, {})
+            # A complete backup snapshot is authoritative, including for the
+            # currently open month. Keep it static until a newer backup is imported.
+            if month_key != current_month or existing.get("source") == "Last.fm listening-history backup":
                 index.append({
                     "month": month_key,
                     "file": filename,
                     "tracked_plays": existing.get("tracked_plays", 0),
                     "album_count": len(existing.get("albums", [])),
                 })
-            continue
+                continue
 
         albums = {}
         for play in plays:
