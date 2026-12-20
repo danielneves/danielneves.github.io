@@ -764,3 +764,24 @@ h1 em { display: inline-block; animation: hero-reveal .85s .2s cubic-bezier(.2,.
   .media-credits { text-align: left; }
   .media-credits small { max-width: 290px; }
 }
+
+/* QA-checked emphasis: archive rows default to grayscale and recover color on hover/focus. */
+#archive-list .media-row {
+  filter: grayscale(1) !important;
+  opacity: .82 !important;
+  transition: filter .48s ease, opacity .48s ease;
+}
+#archive-list .media-row:hover,
+#archive-list .media-row:focus-within {
+  filter: grayscale(0) !important;
+  opacity: 1 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #archive-list .media-row,
+  #archive-list .media-row:hover,
+  #archive-list .media-row:focus-within {
+    filter: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+}
