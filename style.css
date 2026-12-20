@@ -59,17 +59,25 @@ button:focus-visible, a:focus-visible {
 
 .page-shell { width: 100%; overflow: clip; }
 .site-header {
-  min-height: 85px;
-  padding: 0 var(--page-gutter);
+  min-height: 92px;
+  padding: 0 clamp(28px, 5vw, 76px);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
   border-bottom: 1px solid var(--line);
-  position: relative;
-  z-index: 10;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(12, 14, 15, .94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
 .site-mark {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity .25s ease, transform .25s ease, visibility .25s ease;
   color: var(--text);
   font-size: 11px;
   font-weight: 500;
@@ -77,8 +85,9 @@ button:focus-visible, a:focus-visible {
   text-decoration: none;
   white-space: nowrap;
 }
-.site-mark span { color: var(--teal); padding: 0 5px; }
-.main-nav { display: flex; align-items: center; gap: 24px; }
+.site-mark span { color: var(--teal); padding: 0 7px; }
+body.has-scrolled .site-mark { opacity: 1; visibility: visible; transform: translateY(0); }
+.main-nav { display: flex; align-items: center; gap: clamp(24px, 3vw, 44px); }
 .main-nav a, .mobile-nav a {
   color: var(--text-soft);
   font-size: 14px;
@@ -176,10 +185,10 @@ button:focus-visible, a:focus-visible {
 .collaboration-cta > span { color: var(--text-soft); font-size: 14px; }
 
 .content-section {
-  padding: 40px var(--page-gutter);
+  padding: clamp(52px, 6vw, 84px) var(--page-gutter);
   border-top: 1px solid var(--line);
 }
-.section-heading { margin-bottom: 26px; }
+.section-heading { margin-bottom: clamp(28px, 3.5vw, 44px); }
 .eyebrow {
   margin: 0 0 8px;
   color: var(--teal);
@@ -665,4 +674,41 @@ button:focus-visible, a:focus-visible {
     transition-duration: .01ms !important;
   }
   .js-reveal { opacity: 1; transform: none; }
+}
+
+/* Talk/event photography and accessible image presentation */
+.talk-preview { isolation: isolate; }
+.talk-preview-image {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 38%;
+  opacity: .72;
+}
+.talk-preview::after {
+  content: "";
+  position: absolute;
+  inset: 35% 0 0;
+  z-index: -1;
+  background: linear-gradient(180deg, transparent, rgba(8, 12, 15, .92));
+}
+.talk-preview .preview-label,
+.talk-preview > p,
+.talk-preview > span:last-child { z-index: 1; }
+.talk-preview .preview-label { padding: 5px 8px; background: rgba(8, 12, 15, .72); }
+.talk-preview > p { max-width: 90%; text-shadow: 0 2px 14px rgba(0,0,0,.75); }
+.talk-preview > span:last-child { padding: 3px 7px; background: rgba(8, 12, 15, .72); }
+@media (max-width: 640px) {
+  .site-header { min-height: 72px; padding: 0 24px; gap: 16px; }
+  .site-mark { max-width: 58%; white-space: normal; font-size: 9px; line-height: 1.4; }
+  .main-nav { gap: 18px; }
+  .content-section { padding: 46px 24px; }
+  .section-heading { margin-bottom: 26px; }
+  .talk-preview { min-height: 260px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-mark { transition: none; }
 }
