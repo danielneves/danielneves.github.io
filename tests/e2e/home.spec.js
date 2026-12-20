@@ -35,6 +35,37 @@ test.describe("homepage", () => {
     await expect(page.locator("#talk-preview-meta")).toHaveText("04 NOV 2026 · UNIFOR");
   });
 
+  test("experience content previews on hover, pins on click, and unlocks when leaving the list", async ({ page }) => {
+    await page.goto("/");
+    const list = page.locator(".experience-list");
+    const adplist = page.locator('[data-experience="adplist"]');
+    await adplist.hover();
+    await expect(page.locator("#experience-detail-title")).toHaveText("ADPList");
+    await expect(adplist).toHaveAttribute("aria-pressed", "false");
+    await adplist.click();
+    await expect(adplist).toHaveAttribute("aria-pressed", "true");
+    await list.locator('[data-experience="dragao"]').hover();
+    await expect(page.locator("#experience-detail-title")).toHaveText("ADPList");
+    await page.locator(".experience-detail").hover();
+    await expect(page.locator("#experience-detail-title")).toHaveText("Instituto Atlântico");
+    await expect(adplist).toHaveAttribute("aria-pressed", "false");
+  });
+
+  test("talk content previews on hover, pins on click, and unlocks when leaving the list", async ({ page }) => {
+    await page.goto("/");
+    const ninna = page.locator('[data-talk="ninna"]');
+    await ninna.hover();
+    await expect(page.locator("#talk-preview-title")).toHaveText("A Relação entre Design e Produto");
+    await expect(ninna).toHaveAttribute("aria-pressed", "false");
+    await ninna.click();
+    await expect(ninna).toHaveAttribute("aria-pressed", "true");
+    await page.locator('[data-talk="unifor"]').hover();
+    await expect(page.locator("#talk-preview-title")).toHaveText("A Relação entre Design e Produto");
+    await page.locator(".talk-preview").hover();
+    await expect(page.locator("#talk-preview-title")).toHaveText("Sobre [Viver] de Design no Ceará");
+    await expect(ninna).toHaveAttribute("aria-pressed", "false");
+  });
+
   test("mobile navigation opens and closes", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/");
