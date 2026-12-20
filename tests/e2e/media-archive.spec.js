@@ -55,14 +55,11 @@ test("archive rows animate from grayscale to color on hover", async ({ page }) =
   await page.goto("/media/");
   const row = page.locator("#archive-list .media-row").first();
   await expect(row).toBeVisible();
-  const normalFilter = await row.evaluate((element) => getComputedStyle(element).filter);
+  await expect.poll(() => row.evaluate((element) => getComputedStyle(element).getPropertyValue("filter"))).toContain("grayscale(1)");
   await row.hover();
-  const hoverFilter = await row.evaluate((element) => getComputedStyle(element).filter);
-  expect(normalFilter).toContain("grayscale");
-  expect(hoverFilter).not.toBe(normalFilter);
-  expect(hoverFilter).toContain("grayscale(0)");
+  await expect.poll(() => row.evaluate((element) => getComputedStyle(element).getPropertyValue("filter"))).toContain("grayscale(0)");
 });
-
+ 
 test("mobile layout does not overflow horizontally", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/media/");
