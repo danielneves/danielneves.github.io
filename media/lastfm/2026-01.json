@@ -1,0 +1,40 @@
+{
+  "username": "danielnbl",
+  "year": 2026,
+  "month": 1,
+  "timezone": "America/Fortaleza",
+  "generated_at": "2026-12-20T00:49:00-03:00",
+  "period": {
+    "from": "2026-01-01",
+    "to": "2026-01-31"
+  },
+  "source": "Last.fm listening-history backup",
+  "source_note": "Ranking calculado a partir do backup de scrobbles; dezembro contém dados até 19/12/2026. Álbuns agrupados por artista + álbum.",
+  "tracked_plays": 740,
+  "albums": [
+    {
+      "artist": "PEDRO SAMPAIO",
+      "name": "SEQUÊNCIAS #1",
+      "play_count": 41,
+      "image": "",
+      "url": "",
+      "rank": 1
+    },
+    {
+      "artist": "Gaby Amarantos",
+      "name": "Rock Doido",
+      "play_count": 39,
+      "image": "",
+      "url": "",
+      "rank": 2
+    },
+    {
+      "artist": "ROSALÍA",
+      "name": "LUX",
+      "play_count": 24,
+      "image": "",
+      "url": "",
+      "rank": 3
+    }
+  ]
+}
