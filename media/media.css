@@ -589,3 +589,9 @@ h1 em { display: inline-block; animation: hero-reveal .85s .2s cubic-bezier(.2,.
   .archive-toolbar { margin-top: 26px; min-height: 102px; }
   .toolbar-actions { gap: 13px; }
 }
+
+.media-author {
+  margin: -3px 0 5px;
+  color: var(--muted);
+  font: 11px/1.35 var(--sans);
+}
