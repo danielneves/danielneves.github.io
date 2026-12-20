@@ -24,6 +24,7 @@ STATE = DATA / "plays.json"
 INDEX = DATA / "index.json"
 USERNAME = os.environ.get("LASTFM_USERNAME", "danielnbl")
 API_KEY = os.environ.get("LASTFM_API_KEY", "").strip()
+BACKFILL_2026 = os.environ.get("LASTFM_BACKFILL_2026", "0") == "1"
 API_URL = "https://ws.audioscrobbler.com/2.0/"
 FEED_URL = f"https://lfm.xiffy.nl/{USERNAME}"
 TZ = ZoneInfo("America/Fortaleza")
@@ -293,6 +294,8 @@ def main():
     DATA.mkdir(parents=True, exist_ok=True)
     STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
+    now = local_now()
+    current_month = now.strftime("%Y-%m")
     by_month = defaultdict(list)
     first_seen = {}
     for play in state["plays"]:
@@ -301,8 +304,22 @@ def main():
         moment = dt.datetime.fromisoformat(play["played_at"]).astimezone(TZ)
         by_month[moment.strftime("%Y-%m")].append(play)
 
+    # Update the active month only. A closed month is immutable once its JSON exists.
     index = []
     for month_key, plays in sorted(by_month.items()):
+        filename = f"{month_key}.json"
+        snapshot_path = DATA / filename
+        if month_key != current_month:
+            if snapshot_path.exists():
+                existing = load_json(snapshot_path, {})
+                index.append({
+                    "month": month_key,
+                    "file": filename,
+                    "tracked_plays": existing.get("tracked_plays", 0),
+                    "album_count": len(existing.get("albums", [])),
+                })
+            continue
+
         albums = {}
         for play in plays:
             key = (play["artist"].casefold(), play["album"].casefold())
@@ -318,7 +335,10 @@ def main():
                 album["image"] = play["image"]
             if play["played_at"] < album["first_played_at"]:
                 album["first_played_at"] = play["played_at"]
-        ranking = sorted(albums.values(), key=lambda album: (-album["play_count"], album["artist"].casefold(), album["name"].casefold()))[:3]
+        ranking = sorted(
+            albums.values(),
+            key=lambda album: (-album["play_count"], album["artist"].casefold(), album["name"].casefold())
+        )[:3]
         for rank, album in enumerate(ranking, 1):
             album["rank"] = rank
             album["is_new_discovery"] = first_seen[(album["artist"].casefold(), album["name"].casefold())][:7] == month_key
@@ -328,37 +348,47 @@ def main():
             "year": year,
             "month": month,
             "timezone": "America/Fortaleza",
-            "generated_at": local_now().isoformat(),
+            "generated_at": now.isoformat(),
             "period": {"from": f"{month_key}-01", "to": f"{month_key}-{calendar.monthrange(year, month)[1]:02d}"},
             "source": FEED_URL,
-            "source_note": "Coleta incremental do RSS; somente audições capturadas pelo monitoramento entram na contagem.",
+            "source_note": "Snapshot do mês vigente, calculado a partir das audições capturadas no arquivo local. Ao fechar o mês, o JSON torna-se estático.",
             "tracked_plays": len(plays),
             "albums": ranking,
         }
-        filename = f"{month_key}.json"
-        (DATA / filename).write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        index.append({"month": month_key, "file": filename, "tracked_plays": len(plays), "album_count": len(ranking)})
+        snapshot_path.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    if API_KEY:
-        print("Fetching 2026 monthly album charts from the official Last.fm API...")
-        for month_number in range(1, 13):
-            monthly = monthly_api_chart(2026, month_number, state["plays"])
-            if not monthly:
-                continue
-            month_key = f"2026-{month_number:02d}"
-            filename = f"{month_key}.json"
-            (DATA / filename).write_text(json.dumps(monthly, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
-            index = [item for item in index if item["month"] != month_key]
-            index.append({
-                "month": month_key, "file": filename,
-                "tracked_plays": monthly["tracked_plays"], "album_count": len(monthly["albums"]),
-            })
-    else:
-        print("NOTE: LASTFM_API_KEY is not configured; historical monthly backfill is unavailable.")
+    # Optional one-time backfill. Existing closed months are never fetched or overwritten again.
+    if BACKFILL_2026:
+        if not API_KEY:
+            print("BACKFILL_2026 requested but LASTFM_API_KEY is missing; no historical charts were fetched.")
+        else:
+            print("Backfilling missing 2026 monthly charts from Last.fm API. Existing closed-month files are immutable.")
+            for month_number in range(1, 13):
+                month_key = f"2026-{month_number:02d}"
+                snapshot_path = DATA / f"{month_key}.json"
+                if month_key != current_month and snapshot_path.exists():
+                    print(f"Skipping archived month {month_key}: local snapshot already exists.")
+                    continue
+                monthly = monthly_api_chart(2026, month_number, state["plays"])
+                if not monthly:
+                    continue
+                snapshot_path.write_text(
+                    json.dumps(monthly, ensure_ascii=False, indent=2) + "\n",
+                    encoding="utf-8",
+                )
 
-    index.sort(key=lambda item: item["month"])
+    # Index every local month file, including static imports from a future backup.
+    index = []
+    for snapshot_path in sorted(DATA.glob("[0-9][0-9][0-9][0-9]-[0-9][0-9].json")):
+        month_key = snapshot_path.stem
+        snapshot = load_json(snapshot_path, {})
+        index.append({
+            "month": month_key,
+            "file": snapshot_path.name,
+            "tracked_plays": snapshot.get("tracked_plays", 0),
+            "album_count": len(snapshot.get("albums", [])),
+        })
 
-    now = local_now()
     window_start = now - dt.timedelta(days=15)
     artist_counts = {}
     for play in state["plays"]:
@@ -378,7 +408,7 @@ def main():
             "from": window_start.isoformat(),
             "to": now.isoformat(),
             "window_days": 15,
-            "source_note": "Calculated from plays captured in the local archive."
+            "source_note": "Calculated from plays captured in the local append-only archive."
         })
 
     INDEX.write_text(json.dumps({
@@ -388,6 +418,7 @@ def main():
         "months": index
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Feed items parsed: {len(items)}; new plays: {added}; total stored: {len(state['plays'])}")
+    print(f"Active month updated: {current_month}; archived months kept static: {len(index) - (1 if current_month in [i['month'] for i in index] else 0)}")
     if top_artist:
         print(f"Top artist in tracked 15-day window: {top_artist['name']} ({top_artist['play_count']} plays)")
 
