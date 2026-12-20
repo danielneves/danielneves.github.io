@@ -245,8 +245,8 @@ def main():
     written = []
     for month_key, month_plays in sorted(by_month.items()):
         destination = DATA / f"{month_key}.json"
-        if month_key != current_month and destination.exists():
-            continue
+        # A full backup is authoritative: allow this explicit one-time import to
+        # replace partial RSS snapshots, then the scheduled collector freezes them.
         snapshot = month_snapshot(month_key, month_plays, now)
         destination.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         written.append(month_key)
