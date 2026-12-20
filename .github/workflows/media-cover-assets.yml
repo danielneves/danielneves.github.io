@@ -37,18 +37,13 @@ jobs:
           python -m py_compile scripts/lastfm_archive.py scripts/sync_media_covers.py
       - name: Download covers into the repository
         run: python scripts/sync_media_covers.py
-      - name: Collect initial Last.fm history and save RSS artwork
-        continue-on-error: true
-        env:
-          LASTFM_USERNAME: danielnbl
-        run: python scripts/lastfm_archive.py
       - name: Commit local media and Last.fm files
         run: |
           if [[ -n "$(git status --porcelain media/assets/covers media/lastfm)" ]]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add media/assets/covers media/lastfm
-            git commit -m "Store media artwork and initial Last.fm snapshot"
+            git commit -m "Store local media cover artwork"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           else
             echo "All media assets and snapshots are already stored."
