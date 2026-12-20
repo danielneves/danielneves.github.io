@@ -258,7 +258,7 @@
     entries.sort((left, right) => right.date.localeCompare(left.date));
     years = [...new Set(entries.map(entry => entry.year))].sort((left, right) => right-left);
     activeYear = years.includes(2026) ? 2026 : years[0];
-    renderYears(); renderFilters(); renderEntries();
+    renderYears();  renderEntries();
   }
 
   let activeCategory = "All";
@@ -423,7 +423,7 @@
                     ${entry.artist ? `<p class="media-artist">${escapeHtml(entry.artist)}</p>` : ""}
                     ${entry.author ? `<p class="media-author">${escapeHtml(entry.author)}</p>` : ""}
                     ${entry.platform ? `<p class="media-platform">${escapeHtml(entry.platform)}</p>` : ""}
-                    ${entry.playCount ? `<p class="media-play-count">${entry.playCount} reproduções no mês${entry.isNewDiscovery ? ' <span class="discovery-note">· nova descoberta registrada</span>' : ""}</p>` : `<div class="media-rating" aria-label="${entry.rating ? entry.rating + ' de 5 estrelas' : 'Sem avaliação'}">${stars(entry.rating)}</div>`}
+                    ${entry.playCount ? `<p class="media-play-count">${entry.playCount} reproduções no mês</p>` : `<div class="media-rating" aria-label="${entry.rating ? entry.rating + ' de 5 estrelas' : 'Sem avaliação'}">${stars(entry.rating)}</div>`}
                     <p class="media-date${entry.gameStatus || entry.readingStatus ? " media-status" : ""}">${entry.gameStatus ? escapeHtml(entry.gameStatus.toUpperCase()) : (entry.readingStatus ? escapeHtml(entry.readingStatus.toUpperCase()) : displayDate)}</p>
                   </div>
                   <div class="media-actions">
