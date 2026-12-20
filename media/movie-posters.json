@@ -1,0 +1,8 @@
+{
+  "provider": "The Movie Database (TMDb)",
+  "image_policy": "Textless portrait posters first; photographic backdrop crop as fallback. Local copies are immutable after download.",
+  "updated_at": null,
+  "checked_unique_films": 0,
+  "posters": {},
+  "unmatched": []
+}
