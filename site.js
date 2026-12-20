@@ -28,10 +28,11 @@
   };
 
   const talkData = {
-    kuya: { title: "Sobre [Viver] de Design no Ceará", meta: "25 SET 2026 · KUYA" },
-    ninna: { title: "A Relação entre Design e Produto", meta: "29 SET 2026 · NINNA HUB" },
-    unifor: { title: "O Design que Ninguém Vê", meta: "04 NOV 2026 · UNIFOR" },
-    unifanor: { title: "UX, IA e Tecnologia", meta: "06 NOV 2026 · UNIFANOR" }
+    kuya: { title: "Sobre [Viver] de Design no Ceará", meta: "25 SET 2026 · KUYA", image: "/assets/sobre-viver-de-design-kuya.webp", alt: "Daniel Neves participa do debate Sobre Viver de Design no Ceará, no KUYA — Centro de Design do Ceará." },
+    ninna: { title: "A Relação entre Design e Produto", meta: "29 SET 2026 · NINNA HUB", image: "/assets/fishbowl-design-e-produto-ninna-hub.webp", alt: "Daniel Neves participa de um Fishbowl sobre a relação entre Design e Produto no Ninna Hub." },
+    unifor: { title: "O Design que Ninguém Vê", meta: "04 NOV 2026 · UNIFOR", image: "/assets/oficina-o-design-que-ninguem-ve-unifor.webp", alt: "Daniel Neves com participantes da oficina O Design que Ninguém Vê, na Unifor." },
+    unifanor: { title: "UX, IA e Tecnologia", meta: "06 NOV 2026 · UNIFANOR" },
+    videocast: { title: "Participação em videocast", meta: "VIDEOCAST", image: "/assets/videocast-design-estudio.webp", alt: "Daniel Neves participa de um videocast em estúdio, sentado à mesa com duas apresentadoras e microfones." }
   };
 
   function selectExperience(button) {
@@ -71,8 +72,18 @@
     });
     const title = document.getElementById("talk-preview-title");
     const meta = document.getElementById("talk-preview-meta");
+    const image = document.getElementById("talk-preview-image");
     if (title) title.textContent = data.title;
     if (meta) meta.textContent = data.meta;
+    if (image && data.image) {
+      image.src = data.image;
+      image.alt = data.alt || data.title;
+      image.hidden = false;
+    } else if (image) {
+      image.hidden = true;
+      image.removeAttribute("src");
+      image.alt = "";
+    }
   }
 
   document.querySelectorAll(".experience-item").forEach((button) => {
@@ -83,6 +94,12 @@
     button.addEventListener("click", () => selectTalk(button));
     button.addEventListener("focus", () => selectTalk(button));
   });
+
+  const updateScrolledState = () => {
+    document.body.classList.toggle("has-scrolled", window.scrollY > 48);
+  };
+  updateScrolledState();
+  window.addEventListener("scroll", updateScrolledState, { passive: true });
 
   const menuButton = document.querySelector(".menu-toggle");
   const mobileNav = document.getElementById("mobile-nav");
