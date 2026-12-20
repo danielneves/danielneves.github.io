@@ -91,7 +91,8 @@ def rows_from_archive() -> list[tuple[str, int | None]]:
             if len(row) >= 4:
                 add(row[2], row[3])
 
-    # Prioritize the newest diary year so a long first run fills the current year first.\n    return sorted(movies.values(), key=lambda item: (-(item[1] or 0), normalize(item[0])))
+    # Prioritize the newest diary year so a long first run fills the current year first.
+    return sorted(movies.values(), key=lambda item: (-(item[1] or 0), normalize(item[0])))
 
 
 def request_json(url: str, retries: int = 5) -> dict:
@@ -267,7 +268,7 @@ def main() -> None:
     if not TOKEN:
         if not MANIFEST.exists():
             MANIFEST.write_text(
-                json.dumps({"provider": "The Movie Database (TMDb)", "posters": {}, "unmatched": []}, indent=2) + "\\n",
+                json.dumps({"provider": "The Movie Database (TMDb)", "posters": {}, "unmatched": []}, indent=2) + "\n",
                 encoding="utf-8",
             )
         print("TMDB_API_TOKEN is not configured. Existing local movie posters remain unchanged; new downloads are skipped.")
