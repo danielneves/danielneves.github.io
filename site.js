@@ -34,13 +34,13 @@
     unifanor: { title: "UX, IA e Tecnologia", meta: "06 NOV 2026 · UNIFANOR" }
   };
 
-  function selectExperience(button) {
+  function renderExperience(button, pinned = false) {
     const data = experienceData[button.dataset.experience];
     if (!data) return;
     document.querySelectorAll(".experience-item").forEach((item) => {
       const active = item === button;
       item.classList.toggle("is-active", active);
-      item.setAttribute("aria-pressed", String(active));
+      item.setAttribute("aria-pressed", String(active && pinned));
     });
     const title = document.getElementById("experience-detail-title");
     const role = document.getElementById("experience-detail-role");
@@ -53,21 +53,15 @@
       p.textContent = paragraph;
       return p;
     }));
-    const panel = document.querySelector(".experience-detail");
-    if (panel) {
-      panel.style.animation = "none";
-      void panel.offsetWidth;
-      panel.style.animation = "";
-    }
   }
 
-  function selectTalk(button) {
+  function renderTalk(button, pinned = false) {
     const data = talkData[button.dataset.talk];
     if (!data) return;
     document.querySelectorAll(".talk-item").forEach((item) => {
       const active = item === button;
       item.classList.toggle("is-active", active);
-      item.setAttribute("aria-pressed", String(active));
+      item.setAttribute("aria-pressed", String(active && pinned));
     });
     const title = document.getElementById("talk-preview-title");
     const meta = document.getElementById("talk-preview-meta");
@@ -75,13 +69,59 @@
     if (meta) meta.textContent = data.meta;
   }
 
+  const experienceList = document.querySelector(".experience-list");
+  const talkList = document.querySelector(".talk-list");
+  const defaultExperience = document.querySelector('.experience-item[data-experience="atlantico"]');
+  const defaultTalk = document.querySelector('.talk-item[data-talk="kuya"]');
+  let pinnedExperience = false;
+  let pinnedTalk = false;
+
   document.querySelectorAll(".experience-item").forEach((button) => {
-    button.addEventListener("click", () => selectExperience(button));
-    button.addEventListener("focus", () => selectExperience(button));
+    button.addEventListener("pointerenter", () => {
+      if (!pinnedExperience) renderExperience(button);
+    });
+    button.addEventListener("focus", () => {
+      if (!pinnedExperience) renderExperience(button);
+    });
+    button.addEventListener("click", () => {
+      pinnedExperience = true;
+      renderExperience(button, true);
+    });
   });
+
   document.querySelectorAll(".talk-item").forEach((button) => {
-    button.addEventListener("click", () => selectTalk(button));
-    button.addEventListener("focus", () => selectTalk(button));
+    button.addEventListener("pointerenter", () => {
+      if (!pinnedTalk) renderTalk(button);
+    });
+    button.addEventListener("focus", () => {
+      if (!pinnedTalk) renderTalk(button);
+    });
+    button.addEventListener("click", () => {
+      pinnedTalk = true;
+      renderTalk(button, true);
+    });
+  });
+
+  // Leaving the whole list releases the click lock and restores its default item.
+  experienceList?.addEventListener("pointerleave", () => {
+    pinnedExperience = false;
+    if (defaultExperience) renderExperience(defaultExperience);
+  });
+  talkList?.addEventListener("pointerleave", () => {
+    pinnedTalk = false;
+    if (defaultTalk) renderTalk(defaultTalk);
+  });
+
+  // Keyboard users get the same preview behavior; leaving the list releases the lock.
+  experienceList?.addEventListener("focusout", (event) => {
+    if (experienceList.contains(event.relatedTarget)) return;
+    pinnedExperience = false;
+    if (defaultExperience) renderExperience(defaultExperience);
+  });
+  talkList?.addEventListener("focusout", (event) => {
+    if (talkList.contains(event.relatedTarget)) return;
+    pinnedTalk = false;
+    if (defaultTalk) renderTalk(defaultTalk);
   });
 
   const updateScrolledState = () => {
