@@ -923,3 +923,8 @@ h1 em { display: inline-block; animation: hero-reveal .85s .2s cubic-bezier(.2,.
   .media-date-side { font-size: 8px; }
 }
 
+/* Figma palette */
+:root {
+  --accent: #6dd2c5;
+  --accent-rgb: 109, 210, 197;
+}
