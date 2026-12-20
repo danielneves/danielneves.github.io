@@ -4,6 +4,12 @@ on:
   schedule:
     - cron: "0 12 * * 1" # Mondays at 09:00 in America/Fortaleza
   workflow_dispatch:
+    inputs:
+      backfill_2026:
+        description: "Fetch missing monthly Top 3 snapshots for 2026 (requires Last.fm Pro API key)"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -27,6 +33,7 @@ jobs:
         env:
           LASTFM_USERNAME: danielnbl
           LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
+          LASTFM_BACKFILL_2026: ${{ inputs.backfill_2026 || false }}
       - name: Commit archive when changed
         run: |
           if [[ -n "$(git status --porcelain)" ]]; then
