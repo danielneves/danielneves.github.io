@@ -64,3 +64,21 @@ test("archive sources fail independently instead of replacing the whole page wit
   assert.doesNotMatch(source, /Não foi possível carregar o arquivo/);
   assert.doesNotMatch(source, /DecompressionStream/);
 });
+
+test("2026 Last.fm archive contains three ranked albums for all twelve months", () => {
+  const index = read("lastfm/index.json");
+  assert.equal(index.months.length, 12);
+  let trackedPlays = 0;
+  for (let month = 1; month <= 12; month++) {
+    const file = `2026-${String(month).padStart(2, "0")}.json`;
+    const snapshot = read(path.join("lastfm", file));
+    assert.equal(snapshot.year, 2026);
+    assert.equal(snapshot.month, month);
+    assert.equal(snapshot.timezone, "America/Fortaleza");
+    assert.equal(snapshot.albums.length, 3);
+    assert.deepEqual(snapshot.albums.map((album) => album.rank), [1, 2, 3]);
+    assert.ok(snapshot.albums.every((album) => album.artist && album.name && album.play_count > 0));
+    trackedPlays += snapshot.tracked_plays;
+  }
+  assert.equal(trackedPlays, 9489);
+});
