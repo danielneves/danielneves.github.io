@@ -139,7 +139,7 @@ button:focus-visible, a:focus-visible {
   display: flex;
   justify-content: flex-start;
   align-items: flex-start;
-  padding-top: 220px;
+  padding-top: 172px;
 }
 .hero-aside p {
   max-width: 330px;
