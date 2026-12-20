@@ -1,0 +1,32 @@
+{
+  "covers": [
+    {
+      "id": "ocarina-of-time",
+      "file": "ocarina-of-time.png",
+      "url": "https://cdn2.steamgriddb.com/grid/b8e48146d3d3ee562fcee8ddcabe0c00.png",
+      "source": "https://www.steamgriddb.com/grid/768027",
+      "title": "The Legend of Zelda: Ocarina of Time"
+    },
+    {
+      "id": "grand-theft-auto-vi-ps5",
+      "file": "grand-theft-auto-vi-ps5.jpg",
+      "url": "https://bbpcdn.pstatic.gr/bpimg29/2m820R/1SOmGa_SX1024Y1024/1726058558/grand-theft-auto-vi-ps5.jpg",
+      "source": "https://www.bestprice.gr/cat/8273/ps5-games/f/1_2808_1448_84436/rockstar-games-2026.html",
+      "title": "Grand Theft Auto VI · PlayStation 5"
+    },
+    {
+      "id": "metaphor-refantazio-switch2",
+      "file": "metaphor-refantazio-switch2.jpg",
+      "url": "https://hobby-genki.com/499493-large_default/nintendo-switch-2-metaphor-refantazio-famitsu-dx-pack-multi-language.jpg",
+      "source": "https://hobby-genki.com/en/atlus/90748-nintendo-switch-2-metaphor-refantazio-famitsu-dx-pack-multi-language.html",
+      "title": "Metaphor: ReFantazio · Nintendo Switch 2"
+    },
+    {
+      "id": "hades-ii-switch2",
+      "file": "hades-ii-switch2.jpg",
+      "url": "https://8-bits.cl/cdn/shop/files/hadesiiswitch.jpg?v=1762887778&width=1445",
+      "source": "https://8-bits.cl/products/hades-ii-nintendo-switch-2",
+      "title": "Hades II · Nintendo Switch 2"
+    }
+  ]
+}
