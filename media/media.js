@@ -66,7 +66,7 @@
       url: "https://www.companhiadasletras.com.br/9788535946000-crime-no-copan/p"
     }
   ];
-  const categories = ["All", "Games", "Movies", "Series", "Books", "Music", "Other"];
+  const categories = ["All", "Books", "Movies", "Games", "Series", "Music", "Other"];
   const categoryLabels = { All: "Tudo", Games: "Jogos", Movies: "Filmes", Series: "Séries", Books: "Livros", Music: "Música", Other: "Outros" };
   const monthFormatter = new Intl.DateTimeFormat("pt-BR", { month: "long" });
   const dateFormatter = new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "short" });
@@ -74,13 +74,11 @@
   let activeYear = years.includes(2026) ? 2026 : (years[0] || new Date().getFullYear());
 
   async function loadLetterboxd2026() {
-    const response = await fetch("./letterboxd-2026.json.gz.b64", { cache: "no-cache" });
-    if (!response.ok) throw new Error("Could not load the Letterboxd archive.");
-    const encoded = (await response.text()).trim();
-    const binary = Uint8Array.from(atob(encoded), char => char.charCodeAt(0));
-    if (!("DecompressionStream" in window)) throw new Error("This browser does not support compressed archive loading.");
-    const stream = new Blob([binary]).stream().pipeThrough(new DecompressionStream("gzip"));
-    const rows = await new Response(stream).json();
+    const response = await fetch("./letterboxd-2026.json", { cache: "no-cache" });
+    if (!response.ok) throw new Error(`Letterboxd 2026 JSON returned HTTP ${response.status}`);
+    const rows = await response.json();
+    if (!Array.isArray(rows)) throw new Error("Letterboxd 2026 JSON has an unexpected format.");
+
     for (const [slug, title, releaseYear, date, rating, comment, rewatch] of rows) {
       entries.push({
         id: `lb-${slug}-${date.replaceAll(".", "")}`,
@@ -97,7 +95,7 @@
       });
     }
     entries.sort((left, right) => right.date.localeCompare(left.date));
-    years = [...new Set(entries.map(entry => entry.year))].sort((left, right) => right-left);
+    years = [...new Set(entries.map(entry => entry.year))].sort((a,b) => b-a);
     activeYear = years.includes(2026) ? 2026 : years[0];
     renderYears();
     renderEntries();
@@ -164,19 +162,16 @@
   }
 
   async function loadLetterboxdYearsBefore2020() {
-    const response = await fetch("./letterboxd-2012-2019.json.gz.b64", { cache: "no-cache" });
-    if (!response.ok) throw new Error("Could not load the 2012–2019 Letterboxd archive.");
-    const encoded = (await response.text()).trim();
-    const binary = Uint8Array.from(atob(encoded), char => char.charCodeAt(0));
-    if (!("DecompressionStream" in window)) throw new Error("This browser does not support compressed archive loading.");
-    const stream = new Blob([binary]).stream().pipeThrough(new DecompressionStream("gzip"));
-    const archive = await new Response(stream).json();
+    const response = await fetch("./letterboxd-2012-2019.json", { cache: "no-cache" });
+    if (!response.ok) throw new Error(`Letterboxd 2012–2019 JSON returned HTTP ${response.status}`);
+    const archive = await response.json();
+    if (!Array.isArray(archive.archives)) throw new Error("Pre-2020 Letterboxd archive has an unexpected format.");
 
-    for (const yearArchive of archive.archives || []) {
+    for (const yearArchive of archive.archives) {
       for (const [watchedAt, loggedAt, title, releaseYear, rating, rewatch, tags, url] of yearArchive.entries || []) {
         const slug = url.split("/").pop();
         entries.push({
-          id: "lb-" + slug + "-" + watchedAt.replaceAll("-", ""),
+          id: `lb-${slug}-${watchedAt.replaceAll("-", "")}`,
           title,
           category: "Movies",
           year: Number(watchedAt.slice(0, 4)),
@@ -192,11 +187,37 @@
         });
       }
     }
-
     entries.sort((left, right) => right.date.localeCompare(left.date));
-    years = [...new Set(entries.map(entry => entry.year))].sort((left, right) => right - left);
+    years = [...new Set(entries.map(entry => entry.year))].sort((a,b) => b-a);
     renderYears();
     renderEntries();
+  }
+
+  function normalizedMovieTitle(value) {
+    return String(value || "")
+      .normalize("NFKD")
+      .replace(/[\\u0300-\\u036f]/g, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, " ")
+      .trim();
+  }
+
+  async function loadMoviePosters() {
+    const response = await fetch("./movie-posters.json", { cache: "no-cache" });
+    if (!response.ok) return;
+    const manifest = await response.json();
+    let updated = 0;
+    for (const entry of entries) {
+      if (entry.category !== "Movies" || !entry.releaseYear) continue;
+      const key = normalizedMovieTitle(entry.title) + "|" + Number(entry.releaseYear || 0);
+      const poster = manifest.posters?.[key];
+      if (poster?.file) {
+        entry.coverImage = poster.file;
+        updated++;
+      }
+    }
+    if (updated) renderEntries();
+    console.info(`TMDb textless movie artwork attached to ${updated} diary entries.`);
   }
 
   function updateHeroHighlights(lastfmIndex = null) {
@@ -544,10 +565,29 @@
     }
   });
 
-  loadLetterboxd2026().then(() => loadLetterboxd2025()).then(() => loadLetterboxdYear(2024)).then(() => loadLetterboxdYear(2023)).then(() => loadLetterboxdYear(2022)).then(() => loadLetterboxdYear(2021)).then(() => loadLetterboxdYear(2020)).then(() => loadLetterboxdYearsBefore2020()).then(() => loadLastFm()).catch(error => {
-    console.error(error);
-    empty.hidden = false;
-    empty.querySelector("p").textContent = "Não foi possível carregar o arquivo.";
-    empty.querySelector("span:last-child").textContent = "Atualize a página e tente novamente.";
-  });
+  async function loadSafely(label, loader) {
+    try {
+      await loader();
+    } catch (error) {
+      console.error(`[media] ${label} could not be loaded:`, error);
+    }
+  }
+
+  (async () => {
+    await loadSafely("Letterboxd 2026", loadLetterboxd2026);
+    await loadSafely("Letterboxd 2025", loadLetterboxd2025);
+    for (const year of [2024, 2023, 2022, 2021, 2020]) {
+      await loadSafely(`Letterboxd ${year}`, () => loadLetterboxdYear(year));
+    }
+    await loadSafely("Letterboxd 2012–2019", loadLetterboxdYearsBefore2020);
+    await loadSafely("Last.fm", loadLastFm);
+    await loadSafely("TMDb movie posters", loadMoviePosters);
+
+    years = [...new Set(entries.map(entry => entry.year))].sort((a, b) => b - a);
+    if (!years.includes(activeYear)) activeYear = years[0] || new Date().getFullYear();
+    renderYears();
+    renderEntries();
+    updateHeroHighlights();
+  })();
+
 })();
