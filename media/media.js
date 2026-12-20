@@ -133,6 +133,39 @@
     renderEntries();
   }
 
+
+  async function loadLetterboxdYear(year) {
+    const response = await fetch(`./letterboxd-${year}.json`, { cache: "no-cache" });
+    if (!response.ok) throw new Error(`Could not load the ${year} Letterboxd archive.`);
+    const archive = await response.json();
+
+    for (const [watchedAt, loggedAt, title, releaseYear, rating, rewatch, tags, url] of archive.entries || []) {
+      const slug = url.split("/").pop();
+      entries.push({
+        id: `lb-${slug}-${watchedAt.replaceAll("-", "")}`,
+        title,
+        category: "Movies",
+        year: Number(watchedAt.slice(0, 4)),
+        releaseYear,
+        date: watchedAt.replaceAll("-", "."),
+        loggedAt,
+        rating,
+        comment: "",
+        source: "DIÁRIO · LETTERBOXD",
+        rewatch: Boolean(rewatch),
+        tags: tags || [],
+        url
+      });
+    }
+
+    entries.sort((left, right) => right.date.localeCompare(left.date));
+    years = [...new Set(entries.map(entry => entry.year))].sort((left, right) => right-left);
+    updateHeroHighlights();
+    renderYears();
+    renderFilters();
+    renderEntries();
+  }
+
   function updateHeroHighlights(lastfmIndex = null) {
     const latestFilm = entries
       .filter(entry => entry.category === "Movies" && Number(entry.rating) >= 4.5)
@@ -527,7 +560,7 @@
     }
   });
 
-  loadLetterboxd2026().then(() => loadLetterboxd2025()).then(() => loadLastFm()).catch(error => {
+  loadLetterboxd2026().then(() => loadLetterboxd2025()).then(() => loadLetterboxdYear(2024)).then(() => loadLetterboxdYear(2023)).then(() => loadLastFm()).catch(error => {
     console.error(error);
     count.textContent = "ARCHIVE UNAVAILABLE";
     empty.hidden = false;
