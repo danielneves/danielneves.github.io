@@ -3,7 +3,8 @@
 
 The importer is intentionally offline: it does not call Last.fm's API. It normalizes
 scrobbles from the supplied backup, merges them into plays.json and creates the
-monthly Top 3 snapshots once. Closed months are never overwritten.
+monthly Top 3 snapshots once. It may replace a partial RSS snapshot with the complete
+backup; after import, the weekly collector keeps closed months static.
 """
 from __future__ import annotations
 
