@@ -65,8 +65,8 @@ def rows_from_archive() -> list[tuple[str, int | None]]:
             release_year = None
         movies.setdefault(poster_key(str(title), release_year), (str(title).strip(), release_year))
 
-    # Years with compact eight-field records.
-    for year in range(2020, 2025):
+    # Years 2012–2024 use compact eight-field records.
+    for year in range(2012, 2025):
         archive = read_json(MEDIA / f"letterboxd-{year}.json")
         for row in archive.get("entries", []):
             # watched_at, logged_at, title, release_year, rating, rewatch, tags, url
@@ -84,12 +84,6 @@ def rows_from_archive() -> list[tuple[str, int | None]]:
         # slug, title, release_year, watched_at, rating, comment, rewatch
         if len(row) >= 3:
             add(row[1], row[2])
-
-    old_archive = read_json(MEDIA / "letterboxd-2012-2019.json")
-    for year_archive in old_archive.get("archives", []):
-        for row in year_archive.get("entries", []):
-            if len(row) >= 4:
-                add(row[2], row[3])
 
     return sorted(movies.values(), key=lambda item: ((item[1] or 0), normalize(item[0])))
 
