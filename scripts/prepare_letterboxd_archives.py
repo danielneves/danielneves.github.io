@@ -20,6 +20,8 @@ def main() -> None:
         compressed = MEDIA / compressed_name
         output = MEDIA / plain_name
         encoded = compressed.read_text(encoding="ascii").strip()
+        # Base64 exports sometimes omit the final padding characters.
+        encoded += "=" * (-len(encoded) % 4)
         raw = gzip.decompress(base64.b64decode(encoded, validate=True))
         data = json.loads(raw.decode("utf-8"))
 
