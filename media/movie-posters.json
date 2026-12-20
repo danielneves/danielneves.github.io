@@ -1,0 +1,10 @@
+{
+  "provider": "The Movie Database (TMDb)",
+  "status": "awaiting_api_token",
+  "updated_at": null,
+  "image_policy": "Prefer textless portrait artwork (iso_639_1=null); use a photographic backdrop crop only when no textless portrait exists.",
+  "posters": {},
+  "unmatched": [],
+  "checked_unique_films": 0,
+  "attribution": "This product uses the TMDB API but is not endorsed or certified by TMDB."
+}
