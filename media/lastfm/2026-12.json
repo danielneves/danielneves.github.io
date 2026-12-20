@@ -1,0 +1,66 @@
+{
+  "username": "danielnbl",
+  "year": 2026,
+  "month": 12,
+  "timezone": "America/Fortaleza",
+  "generated_at": "2026-12-19T21:50:06.013006-03:00",
+  "period": {
+    "from": "2026-12-01",
+    "to": "2026-12-31"
+  },
+  "source": "https://lfm.xiffy.nl/danielnbl",
+  "source_note": "Coleta incremental do RSS; somente audições capturadas pelo monitoramento entram na contagem.",
+  "tracked_plays": 49,
+  "albums": [
+    {
+      "artist": "Ariana Grande",
+      "name": "petal",
+      "play_count": 25,
+      "image": "./assets/covers/lastfm/49a6c320d6143fdab0e6.png",
+      "url": "https://www.last.fm/music/Ariana+Grande/_/kiss+me",
+      "first_played_at": "2026-12-19T10:32:00-03:00",
+      "rank": 1,
+      "is_new_discovery": true
+    },
+    {
+      "artist": "Gloria Groove",
+      "name": "FUTURO FLUXO",
+      "play_count": 9,
+      "image": "./assets/covers/lastfm/1b198a67adc98e0191d3.jpg",
+      "url": "https://www.last.fm/music/Gloria+Groove/_/AO+SOM+DO+TUIM",
+      "first_played_at": "2026-12-18T22:21:00-03:00",
+      "rank": 2,
+      "is_new_discovery": true
+    },
+    {
+      "artist": "Pabllo Vittar",
+      "name": "LOST IN LUST",
+      "play_count": 2,
+      "image": "./assets/covers/lastfm/1de868b73acef34372f3.jpg",
+      "url": "https://www.last.fm/music/Pabllo+Vittar/_/BETTER+THAN+A+FEELING",
+      "first_played_at": "2026-12-19T15:57:00-03:00",
+      "rank": 3,
+      "is_new_discovery": true
+    },
+    {
+      "artist": "ADÉLA",
+      "name": "PRIMA",
+      "play_count": 1,
+      "image": "./assets/covers/lastfm/71a15e0bf592b8d7de13.jpg",
+      "url": "https://www.last.fm/music/AD%C3%89LA/_/Nicole+Kidman",
+      "first_played_at": "2026-12-18T23:04:00-03:00",
+      "rank": 4,
+      "is_new_discovery": true
+    },
+    {
+      "artist": "Anitta",
+      "name": "EQUILIBRIVM",
+      "play_count": 1,
+      "image": "./assets/covers/lastfm/205badda4d69ff60a51a.jpg",
+      "url": "https://www.last.fm/music/Anitta/_/Choka+Choka",
+      "first_played_at": "2026-12-19T16:11:00-03:00",
+      "rank": 5,
+      "is_new_discovery": true
+    }
+  ]
+}

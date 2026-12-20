@@ -1,5 +1,447 @@
 {
   "username": "danielnbl",
   "timezone": "America/Fortaleza",
-  "plays": []
+  "plays": [
+    {
+      "id": "2026-12-18T22:21:00-03:00|https://www.last.fm/music/Gloria+Groove/_/AO+SOM+DO+TUIM",
+      "played_at": "2026-12-18T22:21:00-03:00",
+      "artist": "Gloria Groove",
+      "track": "AO SOM DO TUIM",
+      "album": "FUTURO FLUXO",
+      "url": "https://www.last.fm/music/Gloria+Groove/_/AO+SOM+DO+TUIM",
+      "image": "./assets/covers/lastfm/1b198a67adc98e0191d3.jpg"
+    },
+    {
+      "id": "2026-12-18T22:24:00-03:00|https://www.last.fm/music/Gloria+Groove/_/BEAT+MEGATR%C3%94NICO",
+      "played_at": "2026-12-18T22:24:00-03:00",
+      "artist": "Gloria Groove",
+      "track": "BEAT MEGATRÔNICO",
+      "album": "FUTURO FLUXO",
+      "url": "https://www.last.fm/music/Gloria+Groove/_/BEAT+MEGATR%C3%94NICO",
+      "image": "./assets/covers/lastfm/e076f8f90abbe92c6b0d.jpg"
+    },
+    {
+      "id": "2026-12-18T22:26:00-03:00|https://www.last.fm/music/Gloria+Groove/_/BARULHADA",
+      "played_at": "2026-12-18T22:26:00-03:00",
+      "artist": "Gloria Groove",
+      "track": "BARULHADA",
+      "album": "FUTURO FLUXO",
+      "url": "https://www.last.fm/music/Gloria+Groove/_/BARULHADA",
+      "image": "./assets/covers/lastfm/1b4bdb92e897da924ea3.jpg"
+    },
+    {
+      "id": "2026-12-18T22:29:00-03:00|https://www.last.fm/music/Gloria+Groove/_/AQUECIMENTO+SILVETTY",
+      "played_at": "2026-12-18T22:29:00-03:00",
+      "artist": "Gloria Groove",
+      "track": "AQUECIMENTO SILVETTY",
+      "album": "FUTURO FLUXO",
+      "url": "https://www.last.fm/music/Gloria+Groove/_/AQUECIMENTO+SILVETTY",
+      "image": "./assets/covers/lastfm/30b4777c7c78cb2d77c2.jpg"
+    },
+    {
+      "id": "2026-12-18T22:30:00-03:00|https://www.last.fm/music/Gloria+Groove/_/Bruxaria+3000",
+      "played_at": "2026-12-18T22:30:00-03:00",
+      "artist": "Gloria Groove",
+      "track": "Bruxaria 3000",
+      "album": "FUTURO FLUXO",
+      "url": "https://www.last.fm/music/Gloria+Groove/_/Bruxaria+3000",
+      "image": "./assets/covers/lastfm/7cb2536172cf5231cb5b.jpg"
+    },
+    {
+      "id": "2026-12-18T22:33:00-03:00|https://www.last.fm/music/Gloria+Groove/_/DA+BRABA",
+      "played_at": "2026-12-18T22:33:00-03:00",
+      "artist": "Gloria Groove",
+      "track": "DA BRABA",
+      "album": "FUTURO FLUXO",
+      "url": "https://www.last.fm/music/Gloria+Groove/_/DA+BRABA",
+      "image": "./assets/covers/lastfm/8f1212996e9525223f52.jpg"
+    },
+    {
+      "id": "2026-12-18T22:36:00-03:00|https://www.last.fm/music/Gloria+Groove/_/ENTRA+NA+NAVE",
+      "played_at": "2026-12-18T22:36:00-03:00",
+      "artist": "Gloria Groove",
+      "track": "ENTRA NA NAVE",
+      "album": "FUTURO FLUXO",
+      "url": "https://www.last.fm/music/Gloria+Groove/_/ENTRA+NA+NAVE",
+      "image": "./assets/covers/lastfm/c86f67e1102ec5739ca0.jpg"
+    },
+    {
+      "id": "2026-12-18T22:37:00-03:00|https://www.last.fm/music/Gloria+Groove/_/PROIBIDONA",
+      "played_at": "2026-12-18T22:37:00-03:00",
+      "artist": "Gloria Groove",
+      "track": "PROIBIDONA",
+      "album": "FUTURO FLUXO",
+      "url": "https://www.last.fm/music/Gloria+Groove/_/PROIBIDONA",
+      "image": "./assets/covers/lastfm/030c5d4e4a3d04d26354.jpg"
+    },
+    {
+      "id": "2026-12-18T22:39:00-03:00|https://www.last.fm/music/Gloria+Groove/_/RAIO+LASER",
+      "played_at": "2026-12-18T22:39:00-03:00",
+      "artist": "Gloria Groove",
+      "track": "RAIO LASER",
+      "album": "FUTURO FLUXO",
+      "url": "https://www.last.fm/music/Gloria+Groove/_/RAIO+LASER",
+      "image": "./assets/covers/lastfm/665cd80b0243c3da02c5.jpg"
+    },
+    {
+      "id": "2026-12-18T23:01:00-03:00|https://www.last.fm/music/Tate+McRae/_/Housewife",
+      "played_at": "2026-12-18T23:01:00-03:00",
+      "artist": "Tate McRae",
+      "track": "Housewife",
+      "album": "Housewife",
+      "url": "https://www.last.fm/music/Tate+McRae/_/Housewife",
+      "image": "./assets/covers/lastfm/8b265beb8ee8e6a24156.jpg"
+    },
+    {
+      "id": "2026-12-18T23:04:00-03:00|https://www.last.fm/music/AD%C3%89LA/_/Nicole+Kidman",
+      "played_at": "2026-12-18T23:04:00-03:00",
+      "artist": "ADÉLA",
+      "track": "Nicole Kidman",
+      "album": "PRIMA",
+      "url": "https://www.last.fm/music/AD%C3%89LA/_/Nicole+Kidman",
+      "image": "./assets/covers/lastfm/71a15e0bf592b8d7de13.jpg"
+    },
+    {
+      "id": "2026-12-19T10:32:00-03:00|https://www.last.fm/music/Ariana+Grande/_/kiss+me",
+      "played_at": "2026-12-19T10:32:00-03:00",
+      "artist": "Ariana Grande",
+      "track": "kiss me",
+      "album": "petal",
+      "url": "https://www.last.fm/music/Ariana+Grande/_/kiss+me",
+      "image": "./assets/covers/lastfm/49a6c320d6143fdab0e6.png"
+    },
+    {
+      "id": "2026-12-19T10:37:00-03:00|https://www.last.fm/music/Ariana+Grande/_/hate+that+i+made+you+love+me",
+      "played_at": "2026-12-19T10:37:00-03:00",
+      "artist": "Ariana Grande",
+      "track": "hate that i made you love me",
+      "album": "petal",
+      "url": "https://www.last.fm/music/Ariana+Grande/_/hate+that+i+made+you+love+me",
+      "image": "./assets/covers/lastfm/a2f7816a3ee7bbc4d25f.png"
+    },
+    {
+      "id": "2026-12-19T10:40:00-03:00|https://www.last.fm/music/Ariana+Grande/_/petal",
+      "played_at": "2026-12-19T10:40:00-03:00",
+      "artist": "Ariana Grande",
+      "track": "petal",
+      "album": "petal",
+      "url": "https://www.last.fm/music/Ariana+Grande/_/petal",
+      "image": "./assets/covers/lastfm/7b10aa15a1d3a20375af.png"
+    },
+    {
+      "id": "2026-12-19T10:44:00-03:00|https://www.last.fm/music/Ariana+Grande/_/stay",
+      "played_at": "2026-12-19T10:44:00-03:00",
+      "artist": "Ariana Grande",
+      "track": "stay",
+      "album": "petal",
+      "url": "https://www.last.fm/music/Ariana+Grande/_/stay",
+      "image": "./assets/covers/lastfm/3282d677134cf5ee0efc.png"
+    },
+    {
+      "id": "2026-12-19T10:49:00-03:00|https://www.last.fm/music/Ariana+Grande/_/oh+well",
+      "played_at": "2026-12-19T10:49:00-03:00",
+      "artist": "Ariana Grande",
+      "track": "oh well",
+      "album": "petal",
+      "url": "https://www.last.fm/music/Ariana+Grande/_/oh+well",
+      "image": "./assets/covers/lastfm/ff69e7a36e57619fac1c.png"
+    },
+    {
+      "id": "2026-12-19T10:52:00-03:00|https://www.last.fm/music/Ariana+Grande/_/big+feelings",
+      "played_at": "2026-12-19T10:52:00-03:00",
+      "artist": "Ariana Grande",
+      "track": "big feelings",
+      "album": "petal",
+      "url": "https://www.last.fm/music/Ariana+Grande/_/big+feelings",
+      "image": "./assets/covers/lastfm/6ba3234d25aca633ad39.png"
+    },
+    {
+      "id": "2026-12-19T10:56:00-03:00|https://www.last.fm/music/Ariana+Grande/_/freak",
+      "played_at": "2026-12-19T10:56:00-03:00",
+      "artist": "Ariana Grande",
+      "track": "freak",
+      "album": "petal",
+      "url": "https://www.last.fm/music/Ariana+Grande/_/freak",
+      "image": "./assets/covers/lastfm/c1f4bdc2d7646d49f0c8.png"
+    },
+    {
+      "id": "2026-12-19T10:59:00-03:00|https://www.last.fm/music/Ariana+Grande/_/warning+signs+(interlude)",
+      "played_at": "2026-12-19T10:59:00-03:00",
+      "artist": "Ariana Grande",
+      "track": "warning signs (interlude)",
+      "album": "petal",
+      "url": "https://www.last.fm/music/Ariana+Grande/_/warning+signs+(interlude)",
+      "image": "./assets/covers/lastfm/7e568c4b9522d6a4718c.png"
+    },
+    {
+      "id": "2026-12-19T11:00:00-03:00|https://www.last.fm/music/Ariana+Grande/_/like+i+do",
+      "played_at": "2026-12-19T11:00:00-03:00",
+      "artist": "Ariana Grande",
+      "track": "like i do",
+      "album": "petal",
+      "url": "https://www.last.fm/music/Ariana+Grande/_/like+i+do",
+      "image": "./assets/covers/lastfm/2cfe08cdc91da84e7155.png"
+    },
+    {
+      "id": "2026-12-19T11:07:00-03:00|https://www.last.fm/music/Ariana+Grande/_/never+get+over+me",
+      "played_at": "2026-12-19T11:07:00-03:00",
+      "artist": "Ariana Grande",
+      "track": "never get over me",
+      "album": "petal",
+      "url": "https://www.last.fm/music/Ariana+Grande/_/never+get+over+me",
+      "image": "./assets/covers/lastfm/ebb38c0f05ccd9f73b4e.png"
+    },
+    {
+      "id": "2026-12-19T11:11:00-03:00|https://www.last.fm/music/Ariana+Grande/_/bad+thing+(bunny+hop)",
+      "played_at": "2026-12-19T11:11:00-03:00",
+      "artist": "Ariana Grande",
+      "track": "bad thing (bunny hop)",
+      "album": "petal",
+      "url": "https://www.last.fm/music/Ariana+Grande/_/bad+thing+(bunny+hop)",
+      "image": "./assets/covers/lastfm/91cac4a5a43724da19ae.png"
+    },
+    {
+      "id": "2026-12-19T11:17:00-03:00|https://www.last.fm/music/Ariana+Grande/_/nowhere,+nobody",
+      "played_at": "2026-12-19T11:17:00-03:00",
+      "artist": "Ariana Grande",
+      "track": "nowhere, nobody",
+      "album": "petal",
+      "url": "https://www.last.fm/music/Ariana+Grande/_/nowhere,+nobody",
+      "image": "./assets/covers/lastfm/ff9fa83d0158d65fcd50.png"
+    },
+    {
+      "id": "2026-12-19T11:59:00-03:00|https://www.last.fm/music/Ariana+Grande/_/kiss+me",
+      "played_at": "2026-12-19T11:59:00-03:00",
+      "artist": "Ariana Grande",
+      "track": "kiss me",
+      "album": "petal",
+      "url": "https://www.last.fm/music/Ariana+Grande/_/kiss+me",
+      "image": "./assets/covers/lastfm/8b882b8b4102825affdb.png"
+    },
+    {
+      "id": "2026-12-19T12:03:00-03:00|https://www.last.fm/music/Ariana+Grande/_/hate+that+i+made+you+love+me",
+      "played_at": "2026-12-19T12:03:00-03:00",
+      "artist": "Ariana Grande",
+      "track": "hate that i made you love me",
+      "album": "petal",
+      "url": "https://www.last.fm/music/Ariana+Grande/_/hate+that+i+made+you+love+me",
+      "image": "./assets/covers/lastfm/eaa905fd596b9d337580.png"
+    },
+    {
+      "id": "2026-12-19T12:06:00-03:00|https://www.last.fm/music/Ariana+Grande/_/petal",
+      "played_at": "2026-12-19T12:06:00-03:00",
+      "artist": "Ariana Grande",
+      "track": "petal",
+      "album": "petal",
+      "url": "https://www.last.fm/music/Ariana+Grande/_/petal",
+      "image": "./assets/covers/lastfm/6f53704b33b67f6c73ba.png"
+    },
+    {
+      "id": "2026-12-19T12:14:00-03:00|https://www.last.fm/music/Ariana+Grande/_/stay",
+      "played_at": "2026-12-19T12:14:00-03:00",
+      "artist": "Ariana Grande",
+      "track": "stay",
+      "album": "petal",
+      "url": "https://www.last.fm/music/Ariana+Grande/_/stay",
+      "image": "./assets/covers/lastfm/330b88d9c0e1cc52c011.png"
+    },
+    {
+      "id": "2026-12-19T12:18:00-03:00|https://www.last.fm/music/Ariana+Grande/_/oh+well",
+      "played_at": "2026-12-19T12:18:00-03:00",
+      "artist": "Ariana Grande",
+      "track": "oh well",
+      "album": "petal",
+      "url": "https://www.last.fm/music/Ariana+Grande/_/oh+well",
+      "image": "./assets/covers/lastfm/2404a5dad9759a803791.png"
+    },
+    {
+      "id": "2026-12-19T12:21:00-03:00|https://www.last.fm/music/Ariana+Grande/_/big+feelings",
+      "played_at": "2026-12-19T12:21:00-03:00",
+      "artist": "Ariana Grande",
+      "track": "big feelings",
+      "album": "petal",
+      "url": "https://www.last.fm/music/Ariana+Grande/_/big+feelings",
+      "image": "./assets/covers/lastfm/3ed080134513a81c7d04.png"
+    },
+    {
+      "id": "2026-12-19T12:24:00-03:00|https://www.last.fm/music/Ariana+Grande/_/freak",
+      "played_at": "2026-12-19T12:24:00-03:00",
+      "artist": "Ariana Grande",
+      "track": "freak",
+      "album": "petal",
+      "url": "https://www.last.fm/music/Ariana+Grande/_/freak",
+      "image": "./assets/covers/lastfm/3ba2f3a0f5a3deee51a2.png"
+    },
+    {
+      "id": "2026-12-19T12:44:00-03:00|https://www.last.fm/music/Ariana+Grande/_/warning+signs+(interlude)",
+      "played_at": "2026-12-19T12:44:00-03:00",
+      "artist": "Ariana Grande",
+      "track": "warning signs (interlude)",
+      "album": "petal",
+      "url": "https://www.last.fm/music/Ariana+Grande/_/warning+signs+(interlude)",
+      "image": "./assets/covers/lastfm/52abfed29eeab335ea72.png"
+    },
+    {
+      "id": "2026-12-19T12:45:00-03:00|https://www.last.fm/music/Ariana+Grande/_/like+i+do",
+      "played_at": "2026-12-19T12:45:00-03:00",
+      "artist": "Ariana Grande",
+      "track": "like i do",
+      "album": "petal",
+      "url": "https://www.last.fm/music/Ariana+Grande/_/like+i+do",
+      "image": "./assets/covers/lastfm/c12bee884939fcd09631.png"
+    },
+    {
+      "id": "2026-12-19T12:48:00-03:00|https://www.last.fm/music/Ariana+Grande/_/never+get+over+me",
+      "played_at": "2026-12-19T12:48:00-03:00",
+      "artist": "Ariana Grande",
+      "track": "never get over me",
+      "album": "petal",
+      "url": "https://www.last.fm/music/Ariana+Grande/_/never+get+over+me",
+      "image": "./assets/covers/lastfm/f9e701cb56e01ab89921.png"
+    },
+    {
+      "id": "2026-12-19T12:51:00-03:00|https://www.last.fm/music/Ariana+Grande/_/bad+thing+(bunny+hop)",
+      "played_at": "2026-12-19T12:51:00-03:00",
+      "artist": "Ariana Grande",
+      "track": "bad thing (bunny hop)",
+      "album": "petal",
+      "url": "https://www.last.fm/music/Ariana+Grande/_/bad+thing+(bunny+hop)",
+      "image": "./assets/covers/lastfm/869c3f0b2f22459683e7.png"
+    },
+    {
+      "id": "2026-12-19T15:45:00-03:00|https://www.last.fm/music/Urias/_/Paci%C3%AAncia",
+      "played_at": "2026-12-19T15:45:00-03:00",
+      "artist": "Urias",
+      "track": "Paciência",
+      "album": "CARRANCA",
+      "url": "https://www.last.fm/music/Urias/_/Paci%C3%AAncia",
+      "image": "./assets/covers/lastfm/a75a95c6579232141152.jpg"
+    },
+    {
+      "id": "2026-12-19T15:54:00-03:00|https://www.last.fm/music/Anitta/_/Touch+&+Go+(From+GTAVI:+The+Album)",
+      "played_at": "2026-12-19T15:54:00-03:00",
+      "artist": "Anitta",
+      "track": "Touch & Go (From GTAVI: The Album)",
+      "album": "Touch & Go (from GTAVI: The Album)",
+      "url": "https://www.last.fm/music/Anitta/_/Touch+&+Go+(From+GTAVI:+The+Album)",
+      "image": "./assets/covers/lastfm/09697577d9d569c3e40e.png"
+    },
+    {
+      "id": "2026-12-19T15:57:00-03:00|https://www.last.fm/music/Pabllo+Vittar/_/BETTER+THAN+A+FEELING",
+      "played_at": "2026-12-19T15:57:00-03:00",
+      "artist": "Pabllo Vittar",
+      "track": "BETTER THAN A FEELING",
+      "album": "LOST IN LUST",
+      "url": "https://www.last.fm/music/Pabllo+Vittar/_/BETTER+THAN+A+FEELING",
+      "image": "./assets/covers/lastfm/1de868b73acef34372f3.jpg"
+    },
+    {
+      "id": "2026-12-19T16:01:00-03:00|https://www.last.fm/music/Lu%C3%ADsa+Sonza/_/MODO+TURBO",
+      "played_at": "2026-12-19T16:01:00-03:00",
+      "artist": "Luísa Sonza",
+      "track": "MODO TURBO",
+      "album": "DOCE 22",
+      "url": "https://www.last.fm/music/Lu%C3%ADsa+Sonza/_/MODO+TURBO",
+      "image": "./assets/covers/lastfm/f7e246971a5b1e8bbb9b.jpg"
+    },
+    {
+      "id": "2026-12-19T16:04:00-03:00|https://www.last.fm/music/Gloria+Groove/_/FOGO+NO+BARRACO+-+AO+VIVO",
+      "played_at": "2026-12-19T16:04:00-03:00",
+      "artist": "Gloria Groove",
+      "track": "FOGO NO BARRACO - AO VIVO",
+      "album": "Lady Leste (Ao Vivo)",
+      "url": "https://www.last.fm/music/Gloria+Groove/_/FOGO+NO+BARRACO+-+AO+VIVO",
+      "image": "./assets/covers/lastfm/240d9a29037c68c32374.jpg"
+    },
+    {
+      "id": "2026-12-19T16:06:00-03:00|https://www.last.fm/music/Vita/_/20K",
+      "played_at": "2026-12-19T16:06:00-03:00",
+      "artist": "Vita",
+      "track": "20K",
+      "album": "VITA'S HOUSE",
+      "url": "https://www.last.fm/music/Vita/_/20K",
+      "image": "./assets/covers/lastfm/b506d1d036aa138b9007.jpg"
+    },
+    {
+      "id": "2026-12-19T16:08:00-03:00|https://www.last.fm/music/Urias/_/Diaba",
+      "played_at": "2026-12-19T16:08:00-03:00",
+      "artist": "Urias",
+      "track": "Diaba",
+      "album": "Diaba",
+      "url": "https://www.last.fm/music/Urias/_/Diaba",
+      "image": "./assets/covers/lastfm/db260424c29b1a459862.jpg"
+    },
+    {
+      "id": "2026-12-19T16:11:00-03:00|https://www.last.fm/music/Anitta/_/Choka+Choka",
+      "played_at": "2026-12-19T16:11:00-03:00",
+      "artist": "Anitta",
+      "track": "Choka Choka",
+      "album": "EQUILIBRIVM",
+      "url": "https://www.last.fm/music/Anitta/_/Choka+Choka",
+      "image": "./assets/covers/lastfm/205badda4d69ff60a51a.jpg"
+    },
+    {
+      "id": "2026-12-19T16:19:00-03:00|https://www.last.fm/music/Pabllo+Vittar/_/CARNAVAL",
+      "played_at": "2026-12-19T16:19:00-03:00",
+      "artist": "Pabllo Vittar",
+      "track": "CARNAVAL",
+      "album": "LOST IN LUST",
+      "url": "https://www.last.fm/music/Pabllo+Vittar/_/CARNAVAL",
+      "image": "./assets/covers/lastfm/3ce17411fe0dceff51a4.jpg"
+    },
+    {
+      "id": "2026-12-19T18:09:00-03:00|https://www.last.fm/music/Ariana+Grande/_/hate+that+i+made+you+love+me",
+      "played_at": "2026-12-19T18:09:00-03:00",
+      "artist": "Ariana Grande",
+      "track": "hate that i made you love me",
+      "album": "petal",
+      "url": "https://www.last.fm/music/Ariana+Grande/_/hate+that+i+made+you+love+me",
+      "image": "./assets/covers/lastfm/01e07febe6f555091bd7.png"
+    },
+    {
+      "id": "2026-12-19T18:12:00-03:00|https://www.last.fm/music/Liniker/_/CHARME",
+      "played_at": "2026-12-19T18:12:00-03:00",
+      "artist": "Liniker",
+      "track": "CHARME",
+      "album": "CHARME",
+      "url": "https://www.last.fm/music/Liniker/_/CHARME",
+      "image": "./assets/covers/lastfm/3850a942f9cd4bad952e.jpg"
+    },
+    {
+      "id": "2026-12-19T18:15:00-03:00|https://www.last.fm/music/NMIXX/_/TIC+TIC+(feat.+Pabllo+Vittar)",
+      "played_at": "2026-12-19T18:15:00-03:00",
+      "artist": "NMIXX",
+      "track": "TIC TIC (feat. Pabllo Vittar)",
+      "album": "TIC TIC (feat. Pabllo Vittar)",
+      "url": "https://www.last.fm/music/NMIXX/_/TIC+TIC+(feat.+Pabllo+Vittar)",
+      "image": "./assets/covers/lastfm/eb5356be4cf89aefccd6.jpg"
+    },
+    {
+      "id": "2026-12-19T18:18:00-03:00|https://www.last.fm/music/Ariana+Grande/_/petal",
+      "played_at": "2026-12-19T18:18:00-03:00",
+      "artist": "Ariana Grande",
+      "track": "petal",
+      "album": "petal",
+      "url": "https://www.last.fm/music/Ariana+Grande/_/petal",
+      "image": "./assets/covers/lastfm/c1bab3aed162c5eae650.png"
+    },
+    {
+      "id": "2026-12-19T18:21:00-03:00|https://www.last.fm/music/Milo+j/_/Ni%C3%B1o",
+      "played_at": "2026-12-19T18:21:00-03:00",
+      "artist": "Milo j",
+      "track": "Niño",
+      "album": "La Vida Era Más Corta",
+      "url": "https://www.last.fm/music/Milo+j/_/Ni%C3%B1o",
+      "image": "./assets/covers/lastfm/fc55a89e38aca2917962.jpg"
+    },
+    {
+      "id": "2026-12-19T18:24:00-03:00|https://www.last.fm/music/Tyla/_/CHANEL",
+      "played_at": "2026-12-19T18:24:00-03:00",
+      "artist": "Tyla",
+      "track": "CHANEL",
+      "album": "CHANEL",
+      "url": "https://www.last.fm/music/Tyla/_/CHANEL",
+      "image": "./assets/covers/lastfm/c2fcc3e73e5f32bc47c7.png"
+    }
+  ]
 }
