@@ -442,6 +442,321 @@
       "album": "CHANEL",
       "url": "https://www.last.fm/music/Tyla/_/CHANEL",
       "image": "./assets/covers/lastfm/c2fcc3e73e5f32bc47c7.png"
+    },
+    {
+      "id": "2026-12-19T18:27:00-03:00|https://www.last.fm/music/Ariana+Grande/_/oh+well",
+      "played_at": "2026-12-19T18:27:00-03:00",
+      "artist": "Ariana Grande",
+      "track": "oh well",
+      "album": "petal",
+      "url": "https://www.last.fm/music/Ariana+Grande/_/oh+well",
+      "image": "./assets/covers/lastfm/90c448dc8f50799ce72d.png"
+    },
+    {
+      "id": "2026-12-20T13:57:00-03:00|https://www.last.fm/music/Bad+Bunny/_/Moscow+Mule",
+      "played_at": "2026-12-20T13:57:00-03:00",
+      "artist": "Bad Bunny",
+      "track": "Moscow Mule",
+      "album": "Un Verano Sin Ti",
+      "url": "https://www.last.fm/music/Bad+Bunny/_/Moscow+Mule",
+      "image": "./assets/covers/lastfm/578addfc98cec965312a.jpg"
+    },
+    {
+      "id": "2026-12-20T14:01:00-03:00|https://www.last.fm/music/Bad+Bunny/_/Despu%C3%A9s+de+la+Playa",
+      "played_at": "2026-12-20T14:01:00-03:00",
+      "artist": "Bad Bunny",
+      "track": "Después de la Playa",
+      "album": "Un Verano Sin Ti",
+      "url": "https://www.last.fm/music/Bad+Bunny/_/Despu%C3%A9s+de+la+Playa",
+      "image": "./assets/covers/lastfm/1c98d79f9eda6ded39d3.jpg"
+    },
+    {
+      "id": "2026-12-20T14:05:00-03:00|https://www.last.fm/music/Bad+Bunny/_/Me+Porto+Bonito",
+      "played_at": "2026-12-20T14:05:00-03:00",
+      "artist": "Bad Bunny",
+      "track": "Me Porto Bonito",
+      "album": "Un Verano Sin Ti",
+      "url": "https://www.last.fm/music/Bad+Bunny/_/Me+Porto+Bonito",
+      "image": "./assets/covers/lastfm/905b696a654e9bab3485.jpg"
+    },
+    {
+      "id": "2026-12-20T14:08:00-03:00|https://www.last.fm/music/Bad+Bunny/_/Tit%C3%AD+Me+Pregunt%C3%B3",
+      "played_at": "2026-12-20T14:08:00-03:00",
+      "artist": "Bad Bunny",
+      "track": "Tití Me Preguntó",
+      "album": "Un Verano Sin Ti",
+      "url": "https://www.last.fm/music/Bad+Bunny/_/Tit%C3%AD+Me+Pregunt%C3%B3",
+      "image": "./assets/covers/lastfm/1d94df55d3f0c6ed466b.jpg"
+    },
+    {
+      "id": "2026-12-20T14:12:00-03:00|https://www.last.fm/music/Bad+Bunny/_/Un+Ratito",
+      "played_at": "2026-12-20T14:12:00-03:00",
+      "artist": "Bad Bunny",
+      "track": "Un Ratito",
+      "album": "Un Verano Sin Ti",
+      "url": "https://www.last.fm/music/Bad+Bunny/_/Un+Ratito",
+      "image": "./assets/covers/lastfm/06242b4cb2c3b1e85d39.jpg"
+    },
+    {
+      "id": "2026-12-20T14:15:00-03:00|https://www.last.fm/music/Bad+Bunny/_/Yo+No+Soy+Celoso",
+      "played_at": "2026-12-20T14:15:00-03:00",
+      "artist": "Bad Bunny",
+      "track": "Yo No Soy Celoso",
+      "album": "Un Verano Sin Ti",
+      "url": "https://www.last.fm/music/Bad+Bunny/_/Yo+No+Soy+Celoso",
+      "image": "./assets/covers/lastfm/063347cb996c5a1ebbb4.jpg"
+    },
+    {
+      "id": "2026-12-20T14:19:00-03:00|https://www.last.fm/music/Bad+Bunny/_/Tarot",
+      "played_at": "2026-12-20T14:19:00-03:00",
+      "artist": "Bad Bunny",
+      "track": "Tarot",
+      "album": "Un Verano Sin Ti",
+      "url": "https://www.last.fm/music/Bad+Bunny/_/Tarot",
+      "image": "./assets/covers/lastfm/c3f9f5afe76c2104f29b.jpg"
+    },
+    {
+      "id": "2026-12-20T14:23:00-03:00|https://www.last.fm/music/Bad+Bunny/_/Neverita",
+      "played_at": "2026-12-20T14:23:00-03:00",
+      "artist": "Bad Bunny",
+      "track": "Neverita",
+      "album": "Un Verano Sin Ti",
+      "url": "https://www.last.fm/music/Bad+Bunny/_/Neverita",
+      "image": "./assets/covers/lastfm/4eb60743d94e26fa7208.jpg"
+    },
+    {
+      "id": "2026-12-20T14:26:00-03:00|https://www.last.fm/music/Bad+Bunny/_/La+Corriente",
+      "played_at": "2026-12-20T14:26:00-03:00",
+      "artist": "Bad Bunny",
+      "track": "La Corriente",
+      "album": "Un Verano Sin Ti",
+      "url": "https://www.last.fm/music/Bad+Bunny/_/La+Corriente",
+      "image": "./assets/covers/lastfm/5550bc1ce4839d46ec9a.jpg"
+    },
+    {
+      "id": "2026-12-20T14:29:00-03:00|https://www.last.fm/music/Bad+Bunny/_/Efecto",
+      "played_at": "2026-12-20T14:29:00-03:00",
+      "artist": "Bad Bunny",
+      "track": "Efecto",
+      "album": "Un Verano Sin Ti",
+      "url": "https://www.last.fm/music/Bad+Bunny/_/Efecto",
+      "image": "./assets/covers/lastfm/be83bc2f4e448119d005.jpg"
+    },
+    {
+      "id": "2026-12-20T14:32:00-03:00|https://www.last.fm/music/Bad+Bunny/_/Party",
+      "played_at": "2026-12-20T14:32:00-03:00",
+      "artist": "Bad Bunny",
+      "track": "Party",
+      "album": "Un Verano Sin Ti",
+      "url": "https://www.last.fm/music/Bad+Bunny/_/Party",
+      "image": "./assets/covers/lastfm/e0d2efa67b83fac78260.jpg"
+    },
+    {
+      "id": "2026-12-20T14:36:00-03:00|https://www.last.fm/music/Bad+Bunny/_/Aguacero",
+      "played_at": "2026-12-20T14:36:00-03:00",
+      "artist": "Bad Bunny",
+      "track": "Aguacero",
+      "album": "Un Verano Sin Ti",
+      "url": "https://www.last.fm/music/Bad+Bunny/_/Aguacero",
+      "image": "./assets/covers/lastfm/ea491ef87065e3bdc723.jpg"
+    },
+    {
+      "id": "2026-12-20T14:40:00-03:00|https://www.last.fm/music/Bad+Bunny/_/Ens%C3%A9%C3%B1ame+a+Bailar",
+      "played_at": "2026-12-20T14:40:00-03:00",
+      "artist": "Bad Bunny",
+      "track": "Enséñame a Bailar",
+      "album": "Un Verano Sin Ti",
+      "url": "https://www.last.fm/music/Bad+Bunny/_/Ens%C3%A9%C3%B1ame+a+Bailar",
+      "image": "./assets/covers/lastfm/698813d7f2ae56b8d1e1.jpg"
+    },
+    {
+      "id": "2026-12-20T14:43:00-03:00|https://www.last.fm/music/Bad+Bunny/_/Ojitos+Lindos",
+      "played_at": "2026-12-20T14:43:00-03:00",
+      "artist": "Bad Bunny",
+      "track": "Ojitos Lindos",
+      "album": "Un Verano Sin Ti",
+      "url": "https://www.last.fm/music/Bad+Bunny/_/Ojitos+Lindos",
+      "image": "./assets/covers/lastfm/c5d826059e8943b5d511.jpg"
+    },
+    {
+      "id": "2026-12-20T20:26:00-03:00|https://www.last.fm/music/Bad+Bunny/_/Moscow+Mule",
+      "played_at": "2026-12-20T20:26:00-03:00",
+      "artist": "Bad Bunny",
+      "track": "Moscow Mule",
+      "album": "Un Verano Sin Ti",
+      "url": "https://www.last.fm/music/Bad+Bunny/_/Moscow+Mule",
+      "image": "./assets/covers/lastfm/78b9b0fc7045f630b491.jpg"
+    },
+    {
+      "id": "2026-12-20T20:30:00-03:00|https://www.last.fm/music/Bad+Bunny/_/Despu%C3%A9s+de+la+Playa",
+      "played_at": "2026-12-20T20:30:00-03:00",
+      "artist": "Bad Bunny",
+      "track": "Después de la Playa",
+      "album": "Un Verano Sin Ti",
+      "url": "https://www.last.fm/music/Bad+Bunny/_/Despu%C3%A9s+de+la+Playa",
+      "image": "./assets/covers/lastfm/9a0751cb92bbb2dd177e.jpg"
+    },
+    {
+      "id": "2026-12-20T20:34:00-03:00|https://www.last.fm/music/Bad+Bunny/_/Me+Porto+Bonito",
+      "played_at": "2026-12-20T20:34:00-03:00",
+      "artist": "Bad Bunny",
+      "track": "Me Porto Bonito",
+      "album": "Un Verano Sin Ti",
+      "url": "https://www.last.fm/music/Bad+Bunny/_/Me+Porto+Bonito",
+      "image": "./assets/covers/lastfm/ae96f1fd68b812221e1b.jpg"
+    },
+    {
+      "id": "2026-12-20T21:04:00-03:00|https://www.last.fm/music/Ariana+Grande/_/hate+that+i+made+you+love+me+-+Live+From+The+Eternal+Sunshine+Tour",
+      "played_at": "2026-12-20T21:04:00-03:00",
+      "artist": "Ariana Grande",
+      "track": "hate that i made you love me - Live From The Eternal Sunshine Tour",
+      "album": "hate that i made you love me (Live from the Eternal Sunshine Tour)",
+      "url": "https://www.last.fm/music/Ariana+Grande/_/hate+that+i+made+you+love+me+-+Live+From+The+Eternal+Sunshine+Tour",
+      "image": "./assets/covers/lastfm/a57d55c47839fca986c4.jpg"
+    },
+    {
+      "id": "2026-12-21T16:29:00-03:00|https://www.last.fm/music/Damiano+David/_/Cinnamon+(feat.+Albert+Hammond+Jr)",
+      "played_at": "2026-12-21T16:29:00-03:00",
+      "artist": "Damiano David",
+      "track": "Cinnamon (feat. Albert Hammond Jr)",
+      "album": "FUNNY little FEARS (DREAMS)",
+      "url": "https://www.last.fm/music/Damiano+David/_/Cinnamon+(feat.+Albert+Hammond+Jr)",
+      "image": ""
+    },
+    {
+      "id": "2026-12-21T16:31:00-03:00|https://www.last.fm/music/Matt+Maeson/_/Want+Out+Of+Life",
+      "played_at": "2026-12-21T16:31:00-03:00",
+      "artist": "Matt Maeson",
+      "track": "Want Out Of Life",
+      "album": "Want Out Of Life",
+      "url": "https://www.last.fm/music/Matt+Maeson/_/Want+Out+Of+Life",
+      "image": "./assets/covers/lastfm/3e2a8db11c12bbf9fb36.jpg"
+    },
+    {
+      "id": "2026-12-21T16:35:00-03:00|https://www.last.fm/music/Ax+and+the+Hatchetmen/_/Blurry+Lights+(with+Albert+Hammond+Jr)",
+      "played_at": "2026-12-21T16:35:00-03:00",
+      "artist": "Ax and the Hatchetmen",
+      "track": "Blurry Lights (with Albert Hammond Jr)",
+      "album": "So Much To Tell You",
+      "url": "https://www.last.fm/music/Ax+and+the+Hatchetmen/_/Blurry+Lights+(with+Albert+Hammond+Jr)",
+      "image": "./assets/covers/lastfm/53cb64552403c54d50f6.jpg"
+    },
+    {
+      "id": "2026-12-21T16:38:00-03:00|https://www.last.fm/music/Albert+Hammond+Jr/_/Set+to+Attack",
+      "played_at": "2026-12-21T16:38:00-03:00",
+      "artist": "Albert Hammond Jr",
+      "track": "Set to Attack",
+      "album": "Francis Trouble",
+      "url": "https://www.last.fm/music/Albert+Hammond+Jr/_/Set+to+Attack",
+      "image": "./assets/covers/lastfm/eabefcf256ab6cfa3afe.jpg"
+    },
+    {
+      "id": "2026-12-21T16:41:00-03:00|https://www.last.fm/music/Albert+Hammond,+Jr./_/Cooker+Ship",
+      "played_at": "2026-12-21T16:41:00-03:00",
+      "artist": "Albert Hammond, Jr.",
+      "track": "Cooker Ship",
+      "album": "AHJ",
+      "url": "https://www.last.fm/music/Albert+Hammond,+Jr./_/Cooker+Ship",
+      "image": "./assets/covers/lastfm/a9b4d1654b68fa57bb8d.png"
+    },
+    {
+      "id": "2026-12-21T16:44:00-03:00|https://www.last.fm/music/Albert+Hammond,+Jr./_/In+Transit",
+      "played_at": "2026-12-21T16:44:00-03:00",
+      "artist": "Albert Hammond, Jr.",
+      "track": "In Transit",
+      "album": "Yours To Keep",
+      "url": "https://www.last.fm/music/Albert+Hammond,+Jr./_/In+Transit",
+      "image": "./assets/covers/lastfm/58b5087e605f9fbc3924.png"
+    },
+    {
+      "id": "2026-12-21T16:48:00-03:00|https://www.last.fm/music/Albert+Hammond,+Jr./_/Caught+By+My+Shadow",
+      "played_at": "2026-12-21T16:48:00-03:00",
+      "artist": "Albert Hammond, Jr.",
+      "track": "Caught By My Shadow",
+      "album": "Momentary Masters",
+      "url": "https://www.last.fm/music/Albert+Hammond,+Jr./_/Caught+By+My+Shadow",
+      "image": "./assets/covers/lastfm/c7c86757ce887ed1a62b.jpg"
+    },
+    {
+      "id": "2026-12-21T16:51:00-03:00|https://www.last.fm/music/Albert+Hammond+Jr/_/Rocky%27s+Late+Night",
+      "played_at": "2026-12-21T16:51:00-03:00",
+      "artist": "Albert Hammond Jr",
+      "track": "Rocky's Late Night",
+      "album": "Francis Trouble",
+      "url": "https://www.last.fm/music/Albert+Hammond+Jr/_/Rocky%27s+Late+Night",
+      "image": "./assets/covers/lastfm/99bbbd7ccc84bd927a25.jpg"
+    },
+    {
+      "id": "2026-12-21T16:55:00-03:00|https://www.last.fm/music/Albert+Hammond+Jr/_/Fast+Times",
+      "played_at": "2026-12-21T16:55:00-03:00",
+      "artist": "Albert Hammond Jr",
+      "track": "Fast Times",
+      "album": "Fast Times",
+      "url": "https://www.last.fm/music/Albert+Hammond+Jr/_/Fast+Times",
+      "image": "./assets/covers/lastfm/8e096b4e91b8a3078d74.jpg"
+    },
+    {
+      "id": "2026-12-21T16:59:00-03:00|https://www.last.fm/music/Albert+Hammond,+Jr./_/Strange+Tidings",
+      "played_at": "2026-12-21T16:59:00-03:00",
+      "artist": "Albert Hammond, Jr.",
+      "track": "Strange Tidings",
+      "album": "AHJ",
+      "url": "https://www.last.fm/music/Albert+Hammond,+Jr./_/Strange+Tidings",
+      "image": "./assets/covers/lastfm/0d38e6a9196ba3043ce5.png"
+    },
+    {
+      "id": "2026-12-21T17:02:00-03:00|https://www.last.fm/music/Albert+Hammond,+Jr./_/Side+Boob",
+      "played_at": "2026-12-21T17:02:00-03:00",
+      "artist": "Albert Hammond, Jr.",
+      "track": "Side Boob",
+      "album": "Momentary Masters",
+      "url": "https://www.last.fm/music/Albert+Hammond,+Jr./_/Side+Boob",
+      "image": "./assets/covers/lastfm/e988bf8412fcd11e11b8.jpg"
+    },
+    {
+      "id": "2026-12-21T17:06:00-03:00|https://www.last.fm/music/Albert+Hammond+Jr/_/Tea+for+Two",
+      "played_at": "2026-12-21T17:06:00-03:00",
+      "artist": "Albert Hammond Jr",
+      "track": "Tea for Two",
+      "album": "Francis Trouble",
+      "url": "https://www.last.fm/music/Albert+Hammond+Jr/_/Tea+for+Two",
+      "image": "./assets/covers/lastfm/cebd7832b22b96a2c9d3.jpg"
+    },
+    {
+      "id": "2026-12-21T17:10:00-03:00|https://www.last.fm/music/Albert+Hammond,+Jr./_/Bright+Young+Thing",
+      "played_at": "2026-12-21T17:10:00-03:00",
+      "artist": "Albert Hammond, Jr.",
+      "track": "Bright Young Thing",
+      "album": "Yours To Keep",
+      "url": "https://www.last.fm/music/Albert+Hammond,+Jr./_/Bright+Young+Thing",
+      "image": "./assets/covers/lastfm/b9c9e4cb7cc0c54f18f3.png"
+    },
+    {
+      "id": "2026-12-21T17:14:00-03:00|https://www.last.fm/music/Bad+Bunny/_/Moscow+Mule",
+      "played_at": "2026-12-21T17:14:00-03:00",
+      "artist": "Bad Bunny",
+      "track": "Moscow Mule",
+      "album": "Un Verano Sin Ti",
+      "url": "https://www.last.fm/music/Bad+Bunny/_/Moscow+Mule",
+      "image": "./assets/covers/lastfm/46fe20aa90173d936078.jpg"
+    },
+    {
+      "id": "2026-12-21T17:18:00-03:00|https://www.last.fm/music/Bad+Bunny/_/Despu%C3%A9s+de+la+Playa",
+      "played_at": "2026-12-21T17:18:00-03:00",
+      "artist": "Bad Bunny",
+      "track": "Después de la Playa",
+      "album": "Un Verano Sin Ti",
+      "url": "https://www.last.fm/music/Bad+Bunny/_/Despu%C3%A9s+de+la+Playa",
+      "image": "./assets/covers/lastfm/2757627b769c2c1c1a15.jpg"
+    },
+    {
+      "id": "2026-12-21T17:22:00-03:00|https://www.last.fm/music/Bad+Bunny/_/Me+Porto+Bonito",
+      "played_at": "2026-12-21T17:22:00-03:00",
+      "artist": "Bad Bunny",
+      "track": "Me Porto Bonito",
+      "album": "Un Verano Sin Ti",
+      "url": "https://www.last.fm/music/Bad+Bunny/_/Me+Porto+Bonito",
+      "image": "./assets/covers/lastfm/91e66c945bac391ef4e0.jpg"
     }
   ]
 }

@@ -1,13 +1,13 @@
 {
   "username": "danielnbl",
-  "updated_at": "2026-12-20T00:49:00-03:00",
+  "updated_at": "2026-12-21T17:59:56.230902-03:00",
   "current_15d_artist": {
     "name": "Ariana Grande",
-    "play_count": 25,
-    "from": "2026-12-04T21:50:06.013269-03:00",
-    "to": "2026-12-19T21:50:06.013269-03:00",
+    "play_count": 27,
+    "from": "2026-12-06T17:59:56.230902-03:00",
+    "to": "2026-12-21T17:59:56.230902-03:00",
     "window_days": 15,
-    "source_note": "Calculated from plays captured in the local archive."
+    "source_note": "Calculated from plays captured in the local append-only archive."
   },
   "months": [
     {
