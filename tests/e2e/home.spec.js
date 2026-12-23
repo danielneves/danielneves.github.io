@@ -124,7 +124,7 @@ test.describe("homepage", () => {
     await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", /Daniel Neves/);
     await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute("content", "summary_large_image");
     const structuredData = await page.locator('script[type="application/ld+json"]').textContent();
-    expect(JSON.parse(structuredData).["@type"]).toBe("Person");
+    expect(JSON.parse(structuredData)["@type"]).toBe("Person");
     expect(JSON.parse(structuredData).email).toBe("mailto:contato@danielneves.com");
   });
 
