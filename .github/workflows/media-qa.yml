@@ -9,6 +9,7 @@ on:
     paths:
       - "media/**"
       - "scripts/prepare_letterboxd_archives.py"
+      - "scripts/sync_letterboxd_diary.py"
       - "scripts/sync_movie_posters.py"
       - "tests/**"
       - "package.json"
@@ -51,7 +52,7 @@ jobs:
       - name: Check JavaScript syntax
         run: node --check media/media.js
       - name: Check Python scripts
-        run: python -m py_compile scripts/prepare_letterboxd_archives.py scripts/sync_movie_posters.py
+        run: python -m py_compile scripts/prepare_letterboxd_archives.py scripts/sync_letterboxd_diary.py scripts/sync_movie_posters.py
       - name: Run unit tests
         run: |
           npm run test:unit
