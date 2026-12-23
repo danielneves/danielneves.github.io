@@ -163,7 +163,7 @@ test.describe("homepage", () => {
     await expect(page.locator('link[rel="icon"]')).toHaveAttribute("href", "/favicon.svg");
   });
 
-  test("floating social bar stays attached to the bottom and uses labelled Lucide-style icons", async ({ page }) =>
+  test("floating social bar stays attached to the bottom and uses labelled Lucide-style icons", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto("/");
     const bar = page.locator(".floating-social");
