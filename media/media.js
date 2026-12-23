@@ -73,13 +73,13 @@
   let years = [...new Set(entries.map(entry => entry.year))].sort((a,b) => b-a);
   let activeYear = years.includes(2026) ? 2026 : (years[0] || new Date().getFullYear());
 
-  async function loadLetterboxd2026() {
-    const response = await fetch("./letterboxd-2026.json", { cache: "no-cache" });
-    if (!response.ok) throw new Error(`Letterboxd 2026 JSON returned HTTP ${response.status}`);
+  async function loadLetterboxdCurrentYear(year) {
+    const response = await fetch(`./letterboxd-${year}.json`, { cache: "no-cache" });
+    if (!response.ok) throw new Error(`Letterboxd ${year} JSON returned HTTP ${response.status}`);
     const rows = await response.json();
-    if (!Array.isArray(rows)) throw new Error("Letterboxd 2026 JSON has an unexpected format.");
+    if (!Array.isArray(rows)) throw new Error(`Letterboxd ${year} JSON has an unexpected format.`);
 
-    for (const [slug, title, releaseYear, date, rating, comment, rewatch] of rows) {
+    for (const [slug, title, releaseYear, date, rating, comment, rewatch, url] of rows) {
       entries.push({
         id: `lb-${slug}-${date.replaceAll(".", "")}`,
         title,
@@ -91,12 +91,12 @@
         comment: comment || "",
         source: comment ? "RESENHA PESSOAL · LETTERBOXD" : "DIÁRIO · LETTERBOXD",
         rewatch: Boolean(rewatch),
-        url: `https://boxd.it/${slug}`
+        url: url || `https://boxd.it/${slug}`
       });
     }
     entries.sort((left, right) => right.date.localeCompare(left.date));
     years = [...new Set(entries.map(entry => entry.year))].sort((a,b) => b-a);
-    activeYear = years.includes(2026) ? 2026 : years[0];
+    activeYear = years.includes(year) ? year : years[0];
     renderYears();
     renderEntries();
   }
@@ -135,23 +135,44 @@
     if (!response.ok) throw new Error(`Could not load the ${year} Letterboxd archive.`);
     const archive = await response.json();
 
-    for (const [watchedAt, loggedAt, title, releaseYear, rating, rewatch, tags, url] of archive.entries || []) {
-      const slug = url.split("/").pop();
-      entries.push({
-        id: `lb-${slug}-${watchedAt.replaceAll("-", "")}`,
-        title,
-        category: "Movies",
-        year: Number(watchedAt.slice(0, 4)),
-        releaseYear,
-        date: watchedAt.replaceAll("-", "."),
-        loggedAt,
-        rating,
-        comment: "",
-        source: "DIÁRIO · LETTERBOXD",
-        rewatch: Boolean(rewatch),
-        tags: tags || [],
-        url
-      });
+    if (Array.isArray(archive)) {
+      for (const [slug, title, releaseYear, watchedAt, rating, comment, rewatch, url] of archive) {
+        entries.push({
+          id: `lb-${slug}-${watchedAt.replaceAll(".", "")}`,
+          title,
+          category: "Movies",
+          year: Number(watchedAt.slice(0, 4)),
+          releaseYear,
+          date: watchedAt,
+          rating,
+          comment: comment || "",
+          source: comment ? "RESENHA PESSOAL · LETTERBOXD" : "DIÁRIO · LETTERBOXD",
+          rewatch: Boolean(rewatch),
+          url: url || `https://boxd.it/${slug}`
+        });
+      }
+    } else {
+      for (const item of archive.entries || []) {
+        const [watchedAt, loggedAt, title, releaseYear, rating, rewatch, tags, url] = Array.isArray(item)
+          ? item
+          : [item.watched_at, item.logged_at, item.title, item.release_year, item.rating, item.rewatch, item.tags, item.url];
+        const slug = url.split("/").pop();
+        entries.push({
+          id: `lb-${slug}-${watchedAt.replaceAll("-", "")}`,
+          title,
+          category: "Movies",
+          year: Number(watchedAt.slice(0, 4)),
+          releaseYear,
+          date: watchedAt.replaceAll("-", "."),
+          loggedAt,
+          rating,
+          comment: "",
+          source: "DIÁRIO · LETTERBOXD",
+          rewatch: Boolean(rewatch),
+          tags: tags || [],
+          url
+        });
+      }
     }
 
     entries.sort((left, right) => right.date.localeCompare(left.date));
@@ -574,10 +595,14 @@
   }
 
   (async () => {
-    await loadSafely("Letterboxd 2026", loadLetterboxd2026);
-    await loadSafely("Letterboxd 2025", loadLetterboxd2025);
-    for (const year of [2024, 2023, 2022, 2021, 2020]) {
-      await loadSafely(`Letterboxd ${year}`, () => loadLetterboxdYear(year));
+    const currentYear = new Date().getFullYear();
+    await loadSafely(`Letterboxd ${currentYear}`, () => loadLetterboxdCurrentYear(currentYear));
+    for (let year = currentYear - 1; year >= 2020; year--) {
+      if (year === 2025) {
+        await loadSafely("Letterboxd 2025", loadLetterboxd2025);
+      } else {
+        await loadSafely(`Letterboxd ${year}`, () => loadLetterboxdYear(year));
+      }
     }
     await loadSafely("Letterboxd 2012–2019", loadLetterboxdYearsBefore2020);
     await loadSafely("Last.fm", loadLastFm);
