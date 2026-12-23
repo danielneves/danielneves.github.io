@@ -53,6 +53,18 @@
       url: "https://www.supergiantgames.com/games/hades-ii/"
     },
     {
+      id: "manual-twilight-princess-hd-2026",
+      title: "The Legend of Zelda: Twilight Princess HD",
+      category: "Games",
+      platform: "Wii U",
+      year: 2026,
+      date: "2026.12.23",
+      comment: "",
+      source: "ARQUIVO PESSOAL · JOGANDO",
+      gameStatus: "Jogando",
+      mark: "Z"
+    },
+    {
       id: "manual-crime-no-copan-2026",
       title: "Crime no Copan",
       category: "Books",
