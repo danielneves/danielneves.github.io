@@ -1,6 +1,11 @@
 name: Letterboxd diary sync
 
 on:
+  push:
+    branches: [master]
+    paths:
+      - ".github/workflows/letterboxd-diary-sync.yml"
+      - "scripts/sync_letterboxd_diary.py"
   schedule:
     - cron: "17 */6 * * *"
   workflow_dispatch:
