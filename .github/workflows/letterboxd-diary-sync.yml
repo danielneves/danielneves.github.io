@@ -1,0 +1,43 @@
+name: Letterboxd diary sync
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: letterboxd-diary-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: master
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Import new Letterboxd diary entries
+        run: python scripts/sync_letterboxd_diary.py
+      - name: Validate archive JSON
+        run: |
+          python -m json.tool "media/letterboxd-$(date -u +%Y).json" > /dev/null
+      - name: Commit updated diary archive
+        run: |
+          if [[ -n "$(git status --porcelain media/letterboxd-*.json media/letterboxd-2026.json.gz.b64)" ]]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add media/letterboxd-*.json media/letterboxd-2026.json.gz.b64
+            git commit -m "Sync Letterboxd diary archive"
+            git push origin master
+          else
+            echo "Letterboxd archive is already up to date."
+          fi
