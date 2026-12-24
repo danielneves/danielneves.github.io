@@ -9,6 +9,7 @@ on:
       - "media/assets/covers/manifest.json"
       - "scripts/sync_media_covers.py"
       - "scripts/sync_movie_posters.py"
+      - "scripts/sync_lastfm_album_covers.py"
       - "scripts/prepare_letterboxd_archives.py"
       - "scripts/import_lastfm_backup.py"
       - "media/letterboxd-*.json.gz.b64"
@@ -41,7 +42,7 @@ jobs:
       - name: Validate frontend and collector scripts
         run: |
           node --check media/media.js
-          python -m py_compile scripts/lastfm_archive.py scripts/sync_media_covers.py scripts/generate_media_social_assets.py scripts/prepare_letterboxd_archives.py scripts/sync_movie_posters.py scripts/import_lastfm_backup.py
+          python -m py_compile scripts/lastfm_archive.py scripts/sync_media_covers.py scripts/generate_media_social_assets.py scripts/prepare_letterboxd_archives.py scripts/sync_movie_posters.py scripts/sync_lastfm_album_covers.py scripts/import_lastfm_backup.py
           pip install Pillow
       - name: Prepare browser-compatible Letterboxd archives
         run: python scripts/prepare_letterboxd_archives.py
@@ -56,6 +57,8 @@ jobs:
           else
             echo "TMDB_API_TOKEN not configured; skipping the movie poster sync."
           fi
+      - name: Fetch and store missing Last.fm album artwork
+        run: python scripts/sync_lastfm_album_covers.py
       - name: Generate social preview and favicon artwork
         run: python scripts/generate_media_social_assets.py
       - name: Commit local media and Last.fm files
