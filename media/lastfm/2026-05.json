@@ -24,9 +24,10 @@
       "artist": "Billie Eilish",
       "name": "HIT ME HARD AND SOFT",
       "play_count": 16,
-      "image": "",
+      "image": "./assets/covers/lastfm/album-2a8dd13bb00a5c42c014.jpg",
       "url": "",
-      "rank": 2
+      "rank": 2,
+      "image_source": "Apple iTunes Search API"
     },
     {
       "artist": "Lady Gaga",

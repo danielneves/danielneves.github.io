@@ -24,17 +24,19 @@
       "artist": "Milo j",
       "name": "La Vida Era Más Corta",
       "play_count": 55,
-      "image": "",
+      "image": "./assets/covers/lastfm/album-2dcdddebb40afd8af7b5.jpg",
       "url": "",
-      "rank": 2
+      "rank": 2,
+      "image_source": "Apple iTunes Search API"
     },
     {
       "artist": "Miley Cyrus",
       "name": "Something Beautiful",
       "play_count": 33,
-      "image": "",
+      "image": "./assets/covers/lastfm/album-6a8f07bba5b75f5d142b.jpg",
       "url": "",
-      "rank": 3
+      "rank": 3,
+      "image_source": "Apple iTunes Search API"
     }
   ]
 }

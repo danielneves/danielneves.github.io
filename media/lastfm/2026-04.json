@@ -16,9 +16,10 @@
       "artist": "RAYE",
       "name": "THIS MUSIC MAY CONTAIN HOPE.",
       "play_count": 74,
-      "image": "",
+      "image": "./assets/covers/lastfm/album-00b4292012de24c350c4.jpg",
       "url": "",
-      "rank": 1
+      "rank": 1,
+      "image_source": "Apple iTunes Search API"
     },
     {
       "artist": "ROSALÍA",

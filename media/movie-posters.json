@@ -1,7 +1,7 @@
 {
   "provider": "The Movie Database (TMDb)",
   "image_policy": "Textless portrait posters (iso_639_1=null); cinematic backdrop crop only when no textless poster exists.",
-  "updated_at": "2026-12-24T03:23:47.899342+00:00",
+  "updated_at": "2026-12-24T15:32:12.532557+00:00",
   "checked_unique_films": 878,
   "posters": {
     "apple music live lady gaga mayhem requiem|2026": {

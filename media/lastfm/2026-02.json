@@ -32,9 +32,10 @@
       "artist": "Charli xcx",
       "name": "Wuthering Heights",
       "play_count": 38,
-      "image": "",
+      "image": "./assets/covers/lastfm/album-7ebb5e8665b1cc427892.jpg",
       "url": "",
-      "rank": 3
+      "rank": 3,
+      "image_source": "Apple iTunes Search API"
     }
   ]
 }

@@ -24,17 +24,19 @@
       "artist": "Ariana Grande",
       "name": "eternal sunshine deluxe: brighter days ahead",
       "play_count": 39,
-      "image": "",
+      "image": "./assets/covers/lastfm/album-1d446a1d12b3812878ce.jpg",
       "url": "",
-      "rank": 2
+      "rank": 2,
+      "image_source": "Apple iTunes Search API"
     },
     {
       "artist": "Billie Eilish",
       "name": "HIT ME HARD AND SOFT",
       "play_count": 16,
-      "image": "",
+      "image": "./assets/covers/lastfm/album-2a8dd13bb00a5c42c014.jpg",
       "url": "",
-      "rank": 3
+      "rank": 3,
+      "image_source": "Apple iTunes Search API"
     }
   ]
 }

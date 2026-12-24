@@ -32,9 +32,10 @@
       "artist": "Jorge Drexler",
       "name": "Taracá",
       "play_count": 39,
-      "image": "",
+      "image": "./assets/covers/lastfm/album-cd3cf537f7b42f5a3c89.jpg",
       "url": "",
-      "rank": 3
+      "rank": 3,
+      "image_source": "Apple iTunes Search API"
     }
   ]
 }

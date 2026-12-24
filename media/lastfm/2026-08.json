@@ -16,17 +16,19 @@
       "artist": "Totô de Babalong",
       "name": "Deusimar",
       "play_count": 169,
-      "image": "",
+      "image": "./assets/covers/lastfm/album-b9d255d5c002db2b62b2.jpg",
       "url": "",
-      "rank": 1
+      "rank": 1,
+      "image_source": "Apple iTunes Search API"
     },
     {
       "artist": "Ariana Grande",
       "name": "petal",
       "play_count": 133,
-      "image": "",
+      "image": "./assets/covers/lastfm/album-771c2a616577fdd0bd60.jpg",
       "url": "",
-      "rank": 2
+      "rank": 2,
+      "image_source": "Apple iTunes Search API"
     },
     {
       "artist": "Totô de Babalong",

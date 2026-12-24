@@ -24,9 +24,10 @@
       "artist": "Ariana Grande",
       "name": "petal",
       "play_count": 42,
-      "image": "",
+      "image": "./assets/covers/lastfm/album-771c2a616577fdd0bd60.jpg",
       "url": "",
-      "rank": 2
+      "rank": 2,
+      "image_source": "Apple iTunes Search API"
     },
     {
       "artist": "Katy da Voz e as abusadas",

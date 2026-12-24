@@ -16,25 +16,28 @@
       "artist": "Milo j",
       "name": "La Vida Era Más Corta",
       "play_count": 148,
-      "image": "",
+      "image": "./assets/covers/lastfm/album-2dcdddebb40afd8af7b5.jpg",
       "url": "",
-      "rank": 1
+      "rank": 1,
+      "image_source": "Apple iTunes Search API"
     },
     {
       "artist": "aespa",
       "name": "Lemonade - The 2nd Album",
       "play_count": 35,
-      "image": "",
+      "image": "./assets/covers/lastfm/album-a6212f20d71a6b95f667.jpg",
       "url": "",
-      "rank": 2
+      "rank": 2,
+      "image_source": "Apple iTunes Search API"
     },
     {
       "artist": "Miley Cyrus",
       "name": "Something Beautiful",
       "play_count": 15,
-      "image": "",
+      "image": "./assets/covers/lastfm/album-6a8f07bba5b75f5d142b.jpg",
       "url": "",
-      "rank": 3
+      "rank": 3,
+      "image_source": "Apple iTunes Search API"
     }
   ]
 }
