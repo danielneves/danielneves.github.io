@@ -396,32 +396,77 @@ def main():
             "album_count": len(snapshot.get("albums", [])),
         })
 
-    window_start = now - dt.timedelta(days=15)
-    artist_counts = {}
-    for play in state["plays"]:
-        played_at = dt.datetime.fromisoformat(play["played_at"]).astimezone(TZ)
-        if window_start <= played_at <= now:
-            artist_key = play["artist"].casefold()
-            artist_counts.setdefault(artist_key, {"name": play["artist"], "play_count": 0})
-            artist_counts[artist_key]["play_count"] += 1
-
+    window_start = now - dt.timedelta(days=60)
     top_artist = None
-    if artist_counts:
-        top_artist = sorted(
-            artist_counts.values(),
-            key=lambda artist: (-artist["play_count"], artist["name"].casefold())
-        )[0]
-        top_artist.update({
-            "from": window_start.isoformat(),
-            "to": now.isoformat(),
-            "window_days": 15,
-            "source_note": "Calculated from plays captured in the local append-only archive."
-        })
+    artist_chart = None
+
+    # Prefer Last.fm's date-bounded artist chart so the full 60-day period is represented.
+    try:
+        payload = lastfm_api(
+            "user.getWeeklyArtistChart",
+            **{"from": int(window_start.timestamp()), "to": int(now.timestamp()), "limit": 1000},
+        )
+        if payload is not None:
+            chart = payload.get("weeklyartistchart", {})
+            raw_artists = chart.get("artist", [])
+            if isinstance(raw_artists, dict):
+                raw_artists = [raw_artists]
+            artist_counts = []
+            for raw in raw_artists:
+                name = clean(raw.get("name") or raw.get("#text") or "")
+                count = int(raw.get("playcount", 0) or 0)
+                if name and count:
+                    artist_counts.append({"name": name, "play_count": count})
+            if artist_counts:
+                top_artist = sorted(
+                    artist_counts,
+                    key=lambda artist: (-artist["play_count"], artist["name"].casefold())
+                )[0]
+                top_artist.update({
+                    "from": window_start.isoformat(),
+                    "to": now.isoformat(),
+                    "window_days": 60,
+                    "complete": True,
+                    "source_note": "Last.fm artist chart queried for the exact rolling 60-day interval."
+                })
+                artist_chart = "lastfm_api"
+    except Exception as error:
+        print(f"WARNING: Last.fm 60-day artist chart could not be fetched: {error}")
+
+    # Without API access, use only the locally captured plays and disclose incomplete coverage.
+    if top_artist is None:
+        artist_counts = {}
+        dated_plays = []
+        for play in state["plays"]:
+            played_at = dt.datetime.fromisoformat(play["played_at"]).astimezone(TZ)
+            if window_start <= played_at <= now:
+                dated_plays.append(played_at)
+                artist_key = play["artist"].casefold()
+                artist_counts.setdefault(artist_key, {"name": play["artist"], "play_count": 0})
+                artist_counts[artist_key]["play_count"] += 1
+
+        if artist_counts:
+            top_artist = sorted(
+                artist_counts.values(),
+                key=lambda artist: (-artist["play_count"], artist["name"].casefold())
+            )[0]
+            coverage_start = min(dated_plays)
+            coverage_days = max(0, (now - coverage_start).days)
+            top_artist.update({
+                "from": window_start.isoformat(),
+                "to": now.isoformat(),
+                "window_days": 60,
+                "coverage_from": coverage_start.isoformat(),
+                "coverage_days": coverage_days,
+                "complete": coverage_days >= 60,
+                "source_note": "Calculated from the local archive; coverage may not span the full 60-day window."
+            })
 
     INDEX.write_text(json.dumps({
         "username": USERNAME,
         "updated_at": now.isoformat(),
-        "current_15d_artist": top_artist,
+        "last_60d_artist": top_artist,
+        "artist_chart_source": artist_chart or "local_archive",
         "months": index
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Feed items parsed: {len(items)}; new plays: {added}; total stored: {len(state['plays'])}")
