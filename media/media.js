@@ -270,17 +270,21 @@
       ? `${currentBook.title}, de ${currentBook.author}`
       : "atualmente";
 
-    const topArtist = lastfmIndex?.current_15d_artist?.name;
-    $("hero-artist").textContent = topArtist || "as últimas descobertas";
+    const artistSummary = lastfmIndex?.last_60d_artist;
+    const topArtist = artistSummary?.complete ? artistSummary.name : null;
+    $("hero-artist").textContent = topArtist || "histórico em formação";
     $("hero-artist").title = topArtist
-      ? `Artista mais ouvido nos últimos 15 dias registrados · ${lastfmIndex.current_15d_artist.play_count} reproduções`
-      : "Aguardando dados suficientes do histórico Last.fm";
+      ? `Artista mais ouvido nos últimos 60 dias · ${artistSummary.play_count} reproduções`
+      : "O histórico ainda não cobre os últimos 60 dias completos.";
   }
+
+  let lastfmIndex = null;
 
   async function loadLastFm() {
     const indexResponse = await fetch("./lastfm/index.json", { cache: "no-cache" });
     if (!indexResponse.ok) return;
     const index = await indexResponse.json();
+    lastfmIndex = index;
     for (const month of index.months || []) {
       const response = await fetch("./lastfm/" + month.file, { cache: "no-cache" });
       if (!response.ok) continue;
@@ -604,7 +608,7 @@
     if (!years.includes(activeYear)) activeYear = years[0] || new Date().getFullYear();
     renderYears();
     renderEntries();
-    updateHeroHighlights();
+    updateHeroHighlights(lastfmIndex);
   })();
 
 })();
