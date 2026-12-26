@@ -135,10 +135,6 @@
       });
     }
     entries.sort((left, right) => right.date.localeCompare(left.date));
-    years = [...new Set(entries.map(entry => entry.year))].sort((left, right) => right-left);
-    updateHeroHighlights();
-    renderYears();
-    renderEntries();
   }
 
 
@@ -221,9 +217,6 @@
       }
     }
     entries.sort((left, right) => right.date.localeCompare(left.date));
-    years = [...new Set(entries.map(entry => entry.year))].sort((a,b) => b-a);
-    renderYears();
-    renderEntries();
   }
 
   function normalizedMovieTitle(value) {
@@ -249,7 +242,6 @@
         updated++;
       }
     }
-    if (updated) renderEntries();
     console.info(`TMDb textless movie artwork attached to ${updated} diary entries.`);
   }
 
@@ -297,7 +289,6 @@
     const indexResponse = await fetch("./lastfm/index.json", { cache: "no-cache" });
     if (!indexResponse.ok) return;
     const index = await indexResponse.json();
-    updateHeroHighlights(index);
     for (const month of index.months || []) {
       const response = await fetch("./lastfm/" + month.file, { cache: "no-cache" });
       if (!response.ok) continue;
@@ -314,9 +305,6 @@
       }
     }
     entries.sort((left, right) => right.date.localeCompare(left.date));
-    years = [...new Set(entries.map(entry => entry.year))].sort((left, right) => right-left);
-    activeYear = years.includes(2026) ? 2026 : years[0];
-    renderYears();  renderEntries();
   }
 
   let activeCategory = "All";
