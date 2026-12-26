@@ -107,10 +107,6 @@
       });
     }
     entries.sort((left, right) => right.date.localeCompare(left.date));
-    years = [...new Set(entries.map(entry => entry.year))].sort((a,b) => b-a);
-    activeYear = years.includes(year) ? year : years[0];
-    renderYears();
-    renderEntries();
   }
 
   async function loadLetterboxd2025() {
@@ -184,10 +180,6 @@
     }
 
     entries.sort((left, right) => right.date.localeCompare(left.date));
-    years = [...new Set(entries.map(entry => entry.year))].sort((left, right) => right-left);
-    updateHeroHighlights();
-    renderYears();
-    renderEntries();
   }
 
   async function loadLetterboxdYearsBefore2020() {
