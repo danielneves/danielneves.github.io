@@ -1042,7 +1042,7 @@ h1 em { display: inline-block; animation: hero-reveal .85s .2s cubic-bezier(.2,.
   opacity: 1;
 }
 @media (prefers-reduced-motion: reduce) {
-  .page-loader, .loader-line span, .hero-line-inner {
+  .page-loader, .luma-spin span, .hero-line-inner {
     animation: none !important;
     transition: none !important;
   }
