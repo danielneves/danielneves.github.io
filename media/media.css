@@ -137,8 +137,9 @@ h1 em { color: var(--accent); font-weight: 400; }
 .page-footer a { color: var(--muted); text-decoration: none; }
 .page-footer a:hover { color: var(--accent); }
 .drawer-backdrop {
-  position: fixed; inset: 0; z-index: 20; background: rgba(0,0,0,.65);
+  position: fixed; inset: 0; z-index: 300; background: rgba(0,0,0,.72);
   display: flex; justify-content: flex-end; animation: fade .2s ease;
+  overscroll-behavior: contain;
 }
 .drawer-backdrop[hidden] { display: none; }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
@@ -149,10 +150,16 @@ h1 em { color: var(--accent); font-weight: 400; }
 }
 @keyframes slide { from { transform: translateX(24px); opacity: .7; } to { transform: none; opacity: 1; } }
 .drawer-close {
-  position: absolute; right: 25px; top: 20px; border: 0; background: none;
-  color: var(--muted); font-size: 27px; cursor: pointer; line-height: 1;
+  position: absolute; z-index: 5; right: 20px; top: 16px;
+  width: 44px; height: 44px; display: grid; place-items: center;
+  border: 1px solid var(--line-strong); border-radius: 50%;
+  background: rgba(23,26,22,.96); color: var(--text);
+  font: 30px/1 Arial, sans-serif; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
-.drawer-close:hover { color: var(--text); }
+.drawer-close:hover, .drawer-close:focus-visible {
+  color: var(--accent); border-color: var(--accent); outline: none;
+}
 .drawer-art {
   width: 88px; height: 126px; margin-bottom: 28px; display: grid; place-items: center;
   background: var(--cover, linear-gradient(145deg,#343c34,#111)); border: 1px solid var(--line-strong);
@@ -184,7 +191,39 @@ h1 em { color: var(--accent); font-weight: 400; }
   .media-title { font-size: 21px; }
   .media-category { display: none; }
   .comment-button { width: 30px; height: 30px; }
-  .comment-drawer { padding: 58px 28px 34px; }
+  .drawer-backdrop {
+    z-index: 300;
+    align-items: stretch;
+    justify-content: stretch;
+    padding: 0;
+    background: rgba(0,0,0,.82);
+  }
+  .comment-drawer {
+    width: 100%;
+    max-width: none;
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 0;
+    padding: calc(env(safe-area-inset-top, 0px) + 82px) 24px calc(env(safe-area-inset-bottom, 0px) + 34px);
+    animation: slide-up .24s cubic-bezier(.2,.7,.2,1);
+  }
+  .drawer-close {
+    position: fixed;
+    top: calc(env(safe-area-inset-top, 0px) + 14px);
+    right: 16px;
+    width: 46px;
+    height: 46px;
+    font-size: 32px;
+    box-shadow: 0 4px 18px rgba(0,0,0,.35);
+  }
+  @keyframes slide-up {
+    from { transform: translateY(18px); opacity: .7; }
+    to { transform: none; opacity: 1; }
+  }
   .page-footer { font-size: 8px; letter-spacing: .08em; }
 }
 @media (prefers-reduced-motion: reduce) {
