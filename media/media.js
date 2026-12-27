@@ -645,8 +645,8 @@
   (async () => {
     const currentYear = new Date().getFullYear();
 
-    // Critical path: only the current year is required before showing the page.
-    await loadSafely(`Letterboxd ${currentYear}`, () => loadLetterboxdCurrentYear(currentYear));
+    // Render immediately with the local/manual entries. The interface must not
+    // wait for a network request just to become visible.
     years = [...new Set(entries.map(entry => entry.year))].sort((a, b) => b - a);
     if (!years.includes(activeYear)) activeYear = years[0] || currentYear;
     renderYears();
@@ -654,17 +654,20 @@
     updateHeroHighlights(null);
     finishPageLoading();
 
-    // Non-critical archives load after the interface is already usable.
-    const historicalLoads = [];
+    // All remote archives load in the background after first paint.
+    const backgroundLoads = [
+      loadSafely(`Letterboxd ${currentYear}`, () => loadLetterboxdCurrentYear(currentYear)),
+      loadSafely("Last.fm", loadLastFm),
+      loadSafely("Letterboxd 2012–2019", loadLetterboxdYearsBefore2020)
+    ];
+
     for (let year = currentYear - 1; year >= 2020; year--) {
-      historicalLoads.push(year === 2025
+      backgroundLoads.push(year === 2025
         ? loadSafely("Letterboxd 2025", loadLetterboxd2025)
         : loadSafely(`Letterboxd ${year}`, () => loadLetterboxdYear(year)));
     }
-    historicalLoads.push(loadSafely("Letterboxd 2012–2019", loadLetterboxdYearsBefore2020));
-    historicalLoads.push(loadSafely("Last.fm", loadLastFm));
 
-    await Promise.all(historicalLoads);
+    await Promise.all(backgroundLoads);
     await loadSafely("TMDb movie posters", loadMoviePosters);
 
     years = [...new Set(entries.map(entry => entry.year))].sort((a, b) => b - a);
