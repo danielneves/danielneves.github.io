@@ -979,3 +979,82 @@ h1 em { display: inline-block; animation: hero-reveal .85s .2s cubic-bezier(.2,.
   }
   .page-footer { width: calc(100% - 40px); }
 }
+
+
+/* Initial loading layer and editorial split-text reveal for the live status. */
+.page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  background: var(--bg);
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .48s ease, visibility .48s ease;
+}
+.page-loader.is-leaving {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.loader-mark {
+  color: var(--text);
+  font: 34px/1 var(--serif);
+  letter-spacing: -.06em;
+}
+.loader-mark span { color: var(--accent); }
+.loader-line {
+  display: block;
+  width: 112px;
+  height: 1px;
+  overflow: hidden;
+  background: var(--line-strong);
+}
+.loader-line span {
+  display: block;
+  width: 42%;
+  height: 100%;
+  background: var(--accent);
+  transform: translateX(-110%);
+  animation: loader-progress 1.05s cubic-bezier(.6,0,.4,1) infinite;
+}
+.loader-caption {
+  color: var(--quiet);
+  font: 9px var(--mono);
+  letter-spacing: .16em;
+}
+@keyframes loader-progress {
+  to { transform: translateX(260%); }
+}
+.hero-now:not(.is-revealed) .hero-line-mask { visibility: hidden; }
+.hero-line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: .08em;
+}
+.hero-line-inner {
+  display: inline-block;
+  transform: translateY(110%);
+  opacity: 0;
+  transition: transform .72s cubic-bezier(.2,.72,.2,1), opacity .5s ease;
+  transition-delay: calc(var(--line-index, 0) * 150ms);
+}
+.hero-now.is-revealed .hero-line-inner {
+  transform: translateY(0);
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-loader, .loader-line span, .hero-line-inner {
+    animation: none !important;
+    transition: none !important;
+  }
+  .hero-line-inner {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .hero-now:not(.is-revealed) .hero-line-mask { visibility: visible; }
+}
