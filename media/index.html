@@ -42,7 +42,12 @@
   <link rel="stylesheet" href="./media.css">
 </head>
 <body>
-  <div class="site-shell">
+  <div class="page-loader" id="page-loader" role="status" aria-live="polite" aria-label="Carregando arquivo pessoal">
+    <span class="loader-mark">DN<span>.</span></span>
+    <span class="loader-line"><span></span></span>
+    <span class="loader-caption">CARREGANDO REFERÊNCIAS</span>
+  </div>
+  <div class="site-shell" id="site-content" aria-busy="true">
     <header class="topbar">
       <a class="wordmark" href="../" aria-label="Página inicial de Daniel Neves">Daniel Neves</a>
     </header>
