@@ -84,6 +84,7 @@
   const dateFormatter = new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "short" });
   let years = [...new Set(entries.map(entry => entry.year))].sort((a,b) => b-a);
   let activeYear = years.includes(2026) ? 2026 : (years[0] || new Date().getFullYear());
+  let monthOrder = "desc";
 
   async function loadLetterboxdCurrentYear(year) {
     const response = await fetch(`./letterboxd-${year}.json`, { cache: "no-cache" });
@@ -311,6 +312,7 @@
 
   const $ = id => document.getElementById(id);
   const yearTrack = $("year-track");
+  const monthOrderToggle = $("month-order-toggle");
   const list = $("archive-list");
   const empty = $("empty-state");
   const backdrop = $("drawer-backdrop");
@@ -400,7 +402,7 @@
       months.get(key).entries.push(entry);
     }
 
-    const monthSections = [...months.entries()].sort((a, b) => b[0].localeCompare(a[0]));
+    const monthSections = [...months.entries()].sort((a, b) => monthOrder === "asc" ? a[0].localeCompare(b[0]) : b[0].localeCompare(a[0]));
     const latestMonthKey = monthSections[0]?.[0];
     const renderMusicPlaceholderOnly = activeYear === new Date().getFullYear() &&
       activeCategory === "Music" && monthSections.length === 0;
@@ -562,6 +564,19 @@
   yearTrack.addEventListener("click", event => {
     const button = event.target.closest("[data-year]");
     if (button) setYear(button.dataset.year);
+  });
+
+  monthOrderToggle.addEventListener("click", () => {
+    monthOrder = monthOrder === "desc" ? "asc" : "desc";
+    const januaryFirst = monthOrder === "asc";
+    monthOrderToggle.classList.toggle("is-ascending", januaryFirst);
+    monthOrderToggle.setAttribute("aria-label", januaryFirst
+      ? "Mostrar meses de dezembro a janeiro"
+      : "Mostrar meses de janeiro a dezembro");
+    monthOrderToggle.title = januaryFirst
+      ? "Mostrar dezembro primeiro"
+      : "Mostrar janeiro primeiro";
+    renderEntries();
   });
 
   document.addEventListener("click", event => {
