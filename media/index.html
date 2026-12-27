@@ -63,7 +63,12 @@
       </section>
 
       <section class="archive" aria-label="Arquivo pessoal">
-        <div class="year-track" id="year-track" aria-label="Navegar pelos anos"></div>
+        <div class="archive-nav">
+          <div class="year-track" id="year-track" aria-label="Navegar pelos anos"></div>
+          <button class="month-order-toggle" id="month-order-toggle" type="button" aria-label="Mostrar meses de janeiro a dezembro" title="Mostrar janeiro primeiro">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16m0 0-4-4m4 4 4-4M16 20V4m0 0-4 4m4-4 4 4"/></svg>
+          </button>
+        </div>
         <div class="archive-list" id="archive-list" aria-live="polite"></div>
         <div class="empty-state" id="empty-state" hidden>
           <span class="empty-mark">—</span>
