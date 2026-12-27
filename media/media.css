@@ -981,76 +981,8 @@ h1 em { display: inline-block; animation: hero-reveal .85s .2s cubic-bezier(.2,.
 }
 
 
-/* Minimal Luma Spin loader; no label or branding. */
-.page-loader {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  display: grid;
-  place-items: center;
-  background: var(--bg);
-  opacity: 1;
-  visibility: visible;
-  transition: opacity .48s ease, visibility .48s ease;
-}
-.page-loader.is-leaving {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-.luma-spin {
-  position: relative;
-  display: block;
-  width: 65px;
-  aspect-ratio: 1;
-}
-.luma-spin span {
-  position: absolute;
-  border-radius: 50px;
-  box-shadow: inset 0 0 0 3px var(--quiet);
-  animation: luma-loader-anim 2.5s infinite;
-}
-.luma-spin span:nth-child(2) {
-  animation-delay: -1.25s;
-}
-@keyframes luma-loader-anim {
-  0% { inset: 0 35px 35px 0; }
-  12.5% { inset: 0 35px 0 0; }
-  25% { inset: 35px 35px 0 0; }
-  37.5% { inset: 35px 0 0 0; }
-  50% { inset: 35px 0 0 35px; }
-  62.5% { inset: 0 0 0 35px; }
-  75% { inset: 0 0 35px 35px; }
-  87.5% { inset: 0 0 35px 0; }
-  100% { inset: 0 35px 35px 0; }
-}
-.hero-now:not(.is-revealed) .hero-line-mask { visibility: hidden; }
-.hero-line-mask {
-  display: block;
-  overflow: hidden;
-  padding-bottom: .08em;
-}
-.hero-line-inner {
-  display: inline-block;
-  transform: translateY(110%);
-  opacity: 0;
-  transition: transform .72s cubic-bezier(.2,.72,.2,1), opacity .5s ease;
-  transition-delay: calc(var(--line-index, 0) * 150ms);
-}
-.hero-now.is-revealed .hero-line-inner {
-  transform: translateY(0);
-  opacity: 1;
-}
+/* Hero content is static and visible on first paint. Motion is reserved for the archive list. */
 @media (prefers-reduced-motion: reduce) {
-  .page-loader, .luma-spin span, .hero-line-inner {
-    animation: none !important;
-    transition: none !important;
-  }
-  .hero-line-inner {
-    transform: none !important;
-    opacity: 1 !important;
-  }
-  .hero-now:not(.is-revealed) .hero-line-mask { visibility: visible; }
 }
 
 
