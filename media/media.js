@@ -444,6 +444,7 @@
         monthEntries.some(entry => entry.category === category) &&
         (activeCategory === "All" || activeCategory === category));
 
+      let colorIndex = 0;
       const categorySections = groupedCategories.map(category => {
         const categoryEntries = monthEntries.filter(entry => entry.category === category);
         const musicCategory = category === "Music";
@@ -460,6 +461,8 @@
               const displayDate = dateFormatter.format(new Date(year, monthNumber - 1, day)).replace(".", "").toUpperCase();
               const isAlbum = entry.category === "Music" && Number(entry.playCount) > 0;
               const rank = String(entry.rank || index + 1).padStart(2, "0");
+              const colorLevel = Math.max(0, 0.9 - colorIndex * 0.2);
+              colorIndex += 1;
               const coverMarkup = isAlbum
                 ? (entry.coverImage
                   ? `<div class="cover album-cover has-image" aria-hidden="true"><img src="${escapeHtml(entry.coverImage)}" alt="" loading="lazy"></div>`
@@ -470,7 +473,7 @@
                     ? `<div class="cover mark-cover" aria-hidden="true"><span>${escapeHtml(entry.mark)}</span></div>`
                     : ""));
               return `
-                <article class="media-row${coverMarkup ? "" : " no-cover"}${isAlbum ? " music-row" : ""}" style="--row-index:${index}">
+                <article class="media-row${coverMarkup ? "" : " no-cover"}${isAlbum ? " music-row" : ""}" style="--row-index:${index}; --color-level:${colorLevel}">
                   ${coverMarkup}
                   <div class="media-copy">
                     <h2 class="media-title">
