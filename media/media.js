@@ -87,7 +87,7 @@
   let monthOrder = "desc";
 
   async function loadLetterboxdCurrentYear(year) {
-    const response = await fetch(`./letterboxd-${year}.json`, { cache: "no-cache" });
+    const response = await fetch(`./letterboxd-${year}.json`);
     if (!response.ok) throw new Error(`Letterboxd ${year} JSON returned HTTP ${response.status}`);
     const rows = await response.json();
     if (!Array.isArray(rows)) throw new Error(`Letterboxd ${year} JSON has an unexpected format.`);
@@ -111,7 +111,7 @@
   }
 
   async function loadLetterboxd2025() {
-    const response = await fetch("./letterboxd-2025.json", { cache: "no-cache" });
+    const response = await fetch("./letterboxd-2025.json");
     if (!response.ok) throw new Error("Could not load the 2025 Letterboxd archive.");
     const archive = await response.json();
     for (const item of archive.entries || []) {
@@ -136,7 +136,7 @@
 
 
   async function loadLetterboxdYear(year) {
-    const response = await fetch(`./letterboxd-${year}.json`, { cache: "no-cache" });
+    const response = await fetch(`./letterboxd-${year}.json`);
     if (!response.ok) throw new Error(`Could not load the ${year} Letterboxd archive.`);
     const archive = await response.json();
 
@@ -184,7 +184,7 @@
   }
 
   async function loadLetterboxdYearsBefore2020() {
-    const response = await fetch("./letterboxd-2012-2019.json", { cache: "no-cache" });
+    const response = await fetch("./letterboxd-2012-2019.json");
     if (!response.ok) throw new Error(`Letterboxd 2012–2019 JSON returned HTTP ${response.status}`);
     const archive = await response.json();
     if (!Array.isArray(archive.archives)) throw new Error("Pre-2020 Letterboxd archive has an unexpected format.");
@@ -222,7 +222,7 @@
   }
 
   async function loadMoviePosters() {
-    const response = await fetch("./movie-posters.json", { cache: "no-cache" });
+    const response = await fetch("./movie-posters.json");
     if (!response.ok) return;
     const manifest = await response.json();
     let updated = 0;
@@ -282,17 +282,27 @@
   let lastfmIndex = null;
 
   async function loadLastFm() {
-    const indexResponse = await fetch("./lastfm/index.json", { cache: "no-cache" });
+    const indexResponse = await fetch("./lastfm/index.json");
     if (!indexResponse.ok) return;
     const index = await indexResponse.json();
     lastfmIndex = index;
-    for (const month of index.months || []) {
-      const response = await fetch("./lastfm/" + month.file, { cache: "no-cache" });
-      if (!response.ok) continue;
-      const snapshot = await response.json();
+
+    // Fetch monthly snapshots concurrently instead of waiting for each month.
+    const snapshots = await Promise.all((index.months || []).map(async month => {
+      try {
+        const response = await fetch("./lastfm/" + month.file);
+        if (!response.ok) return null;
+        return await response.json();
+      } catch (error) {
+        console.warn("[media] Last.fm month could not be loaded:", month.file, error);
+        return null;
+      }
+    }));
+
+    for (const snapshot of snapshots.filter(Boolean)) {
       for (const album of (snapshot.albums || []).slice(0, 3)) {
         entries.push({
-          id: "lastfm-" + month.month + "-" + album.rank + "-" + album.artist + "-" + album.name,
+          id: "lastfm-" + snapshot.year + "-" + snapshot.month + "-" + album.rank + "-" + album.artist + "-" + album.name,
           title: album.name, artist: album.artist, category: "Music", year: snapshot.year,
           date: snapshot.year + "." + String(snapshot.month).padStart(2, "0") + ".01",
           playCount: album.play_count, rank: album.rank, isNewDiscovery: album.is_new_discovery,
@@ -634,24 +644,34 @@
 
   (async () => {
     const currentYear = new Date().getFullYear();
+
+    // Critical path: only the current year is required before showing the page.
     await loadSafely(`Letterboxd ${currentYear}`, () => loadLetterboxdCurrentYear(currentYear));
+    years = [...new Set(entries.map(entry => entry.year))].sort((a, b) => b - a);
+    if (!years.includes(activeYear)) activeYear = years[0] || currentYear;
+    renderYears();
+    renderEntries();
+    updateHeroHighlights(null);
+    finishPageLoading();
+
+    // Non-critical archives load after the interface is already usable.
+    const historicalLoads = [];
     for (let year = currentYear - 1; year >= 2020; year--) {
-      if (year === 2025) {
-        await loadSafely("Letterboxd 2025", loadLetterboxd2025);
-      } else {
-        await loadSafely(`Letterboxd ${year}`, () => loadLetterboxdYear(year));
-      }
+      historicalLoads.push(year === 2025
+        ? loadSafely("Letterboxd 2025", loadLetterboxd2025)
+        : loadSafely(`Letterboxd ${year}`, () => loadLetterboxdYear(year)));
     }
-    await loadSafely("Letterboxd 2012–2019", loadLetterboxdYearsBefore2020);
-    await loadSafely("Last.fm", loadLastFm);
+    historicalLoads.push(loadSafely("Letterboxd 2012–2019", loadLetterboxdYearsBefore2020));
+    historicalLoads.push(loadSafely("Last.fm", loadLastFm));
+
+    await Promise.all(historicalLoads);
     await loadSafely("TMDb movie posters", loadMoviePosters);
 
     years = [...new Set(entries.map(entry => entry.year))].sort((a, b) => b - a);
-    if (!years.includes(activeYear)) activeYear = years[0] || new Date().getFullYear();
+    if (!years.includes(activeYear)) activeYear = years[0] || currentYear;
     renderYears();
     renderEntries();
     updateHeroHighlights(lastfmIndex);
-    finishPageLoading();
   })();
 
 })();
