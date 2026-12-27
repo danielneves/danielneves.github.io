@@ -620,8 +620,8 @@ h1 em { display: inline-block; animation: hero-reveal .85s .2s cubic-bezier(.2,.
   -webkit-backdrop-filter: blur(14px);
 }
 .media-row {
-  filter: grayscale(1);
-  opacity: .82;
+  filter: grayscale(calc(1 - var(--color-level, 0)));
+  opacity: .92;
   animation: media-fade-in .48s ease both;
   transition: filter .48s ease, opacity .48s ease;
 }
