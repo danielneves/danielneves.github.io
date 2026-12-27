@@ -1075,22 +1075,22 @@ h1 em { display: inline-block; animation: hero-reveal .85s .2s cubic-bezier(.2,.
 .month-order-toggle {
   display: grid;
   place-items: center;
-  flex: 0 0 36px;
-  width: 36px;
+  flex: 0 0 32px;
+  width: 32px;
   height: 36px;
-  margin-right: 8px;
-  padding: 8px;
+  margin-left: auto;
+  margin-right: 0;
+  padding: 6px;
   color: var(--muted);
   background: transparent;
-  border: 1px solid var(--line-strong);
-  border-radius: 50%;
+  border: 0;
+  border-radius: 0;
   cursor: pointer;
-  transition: color .2s ease, border-color .2s ease, transform .25s ease;
+  transition: color .2s ease;
 }
 .month-order-toggle:hover,
 .month-order-toggle:focus-visible {
   color: var(--accent);
-  border-color: var(--accent);
 }
 .month-order-toggle svg {
   width: 18px;
