@@ -434,6 +434,9 @@
       return;
     }
 
+    let globalColorIndex = 0;
+    const totalVisibleEntries = monthSections.reduce((total, [, month]) => total + month.entries.length, 0);
+
     list.innerHTML = monthSections.map(([key, month]) => {
       const monthTitle = monthFormatter.format(month.date);
       const monthEntries = month.entries.sort((a, b) => {
@@ -444,7 +447,6 @@
         monthEntries.some(entry => entry.category === category) &&
         (activeCategory === "All" || activeCategory === category));
 
-      let colorIndex = 0;
       const categorySections = groupedCategories.map(category => {
         const categoryEntries = monthEntries.filter(entry => entry.category === category);
         const musicCategory = category === "Music";
@@ -461,8 +463,9 @@
               const displayDate = dateFormatter.format(new Date(year, monthNumber - 1, day)).replace(".", "").toUpperCase();
               const isAlbum = entry.category === "Music" && Number(entry.playCount) > 0;
               const rank = String(entry.rank || index + 1).padStart(2, "0");
-              const colorLevel = Math.max(0, 0.9 - colorIndex * 0.2);
-              colorIndex += 1;
+              const progress = totalVisibleEntries > 1 ? globalColorIndex / (totalVisibleEntries - 1) : 0;
+              const colorLevel = 0.9 - (progress * 0.85);
+              globalColorIndex += 1;
               const coverMarkup = isAlbum
                 ? (entry.coverImage
                   ? `<div class="cover album-cover has-image" aria-hidden="true"><img src="${escapeHtml(entry.coverImage)}" alt="" loading="lazy"></div>`
