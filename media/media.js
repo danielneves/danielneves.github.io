@@ -590,6 +590,33 @@
     }
   }
 
+  function prepareHeroLineReveal() {
+    const hero = document.querySelector(".hero-now");
+    if (!hero) return;
+    hero.querySelectorAll("p").forEach((line, index) => {
+      const content = line.innerHTML;
+      line.innerHTML = `<span class="hero-line-mask"><span class="hero-line-inner" style="--line-index:${index}">${content}</span></span>`;
+    });
+    hero.classList.add("is-ready");
+  }
+
+  function finishPageLoading() {
+    const loader = $("page-loader");
+    const content = $("site-content");
+    prepareHeroLineReveal();
+    content?.setAttribute("aria-busy", "false");
+
+    if (loader) {
+      loader.classList.add("is-leaving");
+      window.setTimeout(() => loader.remove(), 520);
+    }
+
+    // The editorial status block follows the main "design é referência" introduction.
+    window.setTimeout(() => {
+      document.querySelector(".hero-now")?.classList.add("is-revealed");
+    }, 1000);
+  }
+
   (async () => {
     const currentYear = new Date().getFullYear();
     await loadSafely(`Letterboxd ${currentYear}`, () => loadLetterboxdCurrentYear(currentYear));
@@ -609,6 +636,7 @@
     renderYears();
     renderEntries();
     updateHeroHighlights(lastfmIndex);
+    finishPageLoading();
   })();
 
 })();
