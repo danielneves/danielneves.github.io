@@ -1052,3 +1052,65 @@ h1 em { display: inline-block; animation: hero-reveal .85s .2s cubic-bezier(.2,.
   }
   .hero-now:not(.is-revealed) .hero-line-mask { visibility: visible; }
 }
+
+
+/* Month chronology control beside the year selector. */
+.archive-nav {
+  position: sticky;
+  top: 82px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.archive-nav .year-track {
+  position: static;
+  flex: 1;
+  min-width: 0;
+  border-bottom: 0;
+}
+.month-order-toggle {
+  display: grid;
+  place-items: center;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  margin-right: 8px;
+  padding: 8px;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: color .2s ease, border-color .2s ease, transform .25s ease;
+}
+.month-order-toggle:hover,
+.month-order-toggle:focus-visible {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.month-order-toggle svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform .25s ease;
+}
+.month-order-toggle.is-ascending svg { transform: rotate(180deg); }
+.month-order-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+@media (max-width: 760px) {
+  .archive-nav { top: 68px; gap: 8px; }
+  .month-order-toggle { margin-right: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .month-order-toggle, .month-order-toggle svg { transition: none; }
+}
