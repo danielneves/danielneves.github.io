@@ -45,7 +45,16 @@ test("2025 and 2026 archive formats are usable", () => {
   const archive2026 = read("letterboxd-2026.json");
   assert.ok(Array.isArray(archive2026));
   assert.ok(archive2026.length > 0);
-  assert.ok(archive2026.every((row) => row.length === 7 && String(row[3]).startsWith("2026.")));
+  assert.ok(archive2026.every((row) => {
+    // Older diary rows have 7 fields; current sync rows also include URL and GUID.
+    assert.ok(row.length === 7 || row.length === 9, `Unexpected 2026 row shape: ${row.length}`);
+    assert.match(String(row[3]), /^2026\\.\\d{2}\\.\\d{2}$/);
+    if (row.length === 9) {
+      assert.match(row[7], /^https:\\/\\/(?:www\\.)?letterboxd\\.com\\//);
+      assert.equal(row[8], row[0], "GUID must match the diary entry slug");
+    }
+    return true;
+  }));
 });
 
 test("books are ordered before films in each month", () => {
