@@ -11,16 +11,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#101010;--fg:#f7f5f5;--muted:#b9b1b1;--lime:#d51027;--pink:#ff3348;--purple:#8f0d20;--orange:#ff6b72;--cyan:#4dd8ff}
+:root{color-scheme:dark;--bg:#101010;--fg:#f7f5f5;--muted:#b9b1b1;--lime:#d51027;--pink:#ff3348;--purple:#8f0d20;--orange:#ff6b72;--cyan:#ff8a92}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font-family:"DM Sans",sans-serif;overflow-x:hidden}a{color:inherit}
 .top{position:fixed;z-index:20;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;mix-blend-mode:difference}
 .top a{text-decoration:none;font-size:12px;letter-spacing:.12em;text-transform:uppercase}.top .back{opacity:.75}
 .progress{height:3px;position:fixed;z-index:30;top:0;left:0;width:0;background:var(--lime);transition:width .25s}
 main{overflow:hidden}.slide{min-height:100svh;padding:110px max(7vw,24px) 100px;display:flex;flex-direction:column;justify-content:center;position:relative;isolation:isolate}
 .slide:after{content:"";position:absolute;inset:0;z-index:-1;opacity:.14;pointer-events:none;background-image:radial-gradient(#fff .55px,transparent .55px);background-size:5px 5px;mask-image:linear-gradient(transparent,black 20%,black 80%,transparent)}
-.slide.tint-pink{background:radial-gradient(ellipse at 85% 15%,#5c1f42 0,transparent 45%)}
-.slide.tint-purple{background:radial-gradient(ellipse at 10% 85%,#33245e 0,transparent 48%)}
-.slide.tint-lime{background:radial-gradient(ellipse at 90% 90%,#2e4307 0,transparent 45%)}
+.slide.tint-pink{background:radial-gradient(ellipse at 85% 15%,#5a1724 0,transparent 45%)}
+.slide.tint-purple{background:radial-gradient(ellipse at 10% 85%,#40121d 0,transparent 48%)}
+.slide.tint-lime{background:radial-gradient(ellipse at 90% 90%,#57101d 0,transparent 45%)}
 .kicker{font:11px "DM Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 h1,h2,p{margin-top:0}h2{font-size:clamp(40px,7.5vw,88px);letter-spacing:-.075em;line-height:.92;margin:26px 0 8px;max-width:1000px}
 h2 em{font-family:"Instrument Serif",serif;font-weight:400;color:var(--lime)}
@@ -79,7 +79,7 @@ h2 em.pink{color:var(--pink)}h2 em.orange{color:var(--orange)}h2 em.cyan{color:v
 .month-card p{color:var(--muted);font-size:12.5px;line-height:1.55;margin:8px 0 0}
 .month-card p b{color:var(--fg);font-weight:600}
 .month-bar{height:6px;background:#ffffff18;border-radius:99px;margin-top:14px;overflow:hidden}
-.month-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--pink));border-radius:99px;width:0;transition:width 1s ease}
+.month-bar i{display:block;height:100%;background:linear-gradient(90deg,#8f0d20,var(--pink));border-radius:99px;width:0;transition:width 1s ease}
 .inview .month-bar i{width:var(--w)}
 .genre-rows{display:grid;gap:13px;max-width:920px;margin-top:38px}
 .genre-row{display:grid;grid-template-columns:minmax(150px,240px) 1fr 92px;gap:16px;align-items:center}
@@ -106,8 +106,8 @@ h2 em.pink{color:var(--pink)}h2 em.orange{color:var(--orange)}h2 em.cyan{color:v
 .callout strong{color:var(--lime);font-weight:400}
 .hours{display:flex;align-items:end;gap:3px;height:200px;max-width:1000px;margin-top:42px}
 .hours .h{flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:8px;height:100%}
-.hours i{width:100%;background:linear-gradient(180deg,var(--cyan),#1d5f78);border-radius:5px 5px 0 0;min-height:3px}
-.hours .h.peak i{background:linear-gradient(180deg,var(--lime),#5d7d00)}
+.hours i{width:100%;background:linear-gradient(180deg,var(--cyan),#7d1425);border-radius:5px 5px 0 0;min-height:3px}
+.hours .h.peak i{background:linear-gradient(180deg,var(--lime),#7d1425)}
 .hours label{font:9px "DM Mono",monospace;color:var(--muted)}
 .evo{display:grid;gap:0;max-width:920px;margin-top:34px}
 .evo-row{display:grid;grid-template-columns:minmax(150px,1fr) repeat(3,86px);gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #ffffff1a;font-size:15px}
@@ -155,7 +155,7 @@ const fmt=n=>new Intl.NumberFormat("pt-BR").format(n);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pctBR=n=>String(n).replace(".",",")+"%";
 const monthShort=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
-const genreColors=["#c6ff00","#ff5ca8","#8b6cff","#ff9d45","#4dd8ff","#ffd84d","#7dff9a","#ff7d6b","#b9b6ae","#5c7dff"];
+const genreColors=["#d51027","#ff3348","#8f0d20","#ff6b72","#b51e35","#e34b5e","#6e0b19","#f08b91","#a52a3d","#ff9a9f"];
 try{
  const r=await fetch("./lastfm/wrapped-2026.json");
  if(!r.ok)throw Error("dados do Wrapped indisponíveis");
