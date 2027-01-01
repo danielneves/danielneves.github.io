@@ -54,6 +54,17 @@ h2{font-size:clamp(42px,7vw,86px);letter-spacing:-.075em;line-height:.92;margin:
 @media(max-width:850px){.stats{grid-template-columns:repeat(2,1fr)}.months{grid-template-columns:repeat(3,1fr)}.cards{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.slide{padding:95px 22px 105px}.months{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr}.film{grid-template-columns:22px 46px 1fr auto;gap:10px}.film img,.poster-ph{width:46px;height:66px}.controls{right:12px;bottom:12px}.counter{left:14px;bottom:24px}.stats{gap:8px}.stat{padding:16px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Letterboxd-inspired editorial treatment: posters lead, interface recedes */
+.hero{padding-right:max(7vw,24px)}
+.hero .poster-wall{position:absolute;right:5vw;top:17vh;width:min(43vw,560px);height:66vh;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;transform:rotate(5deg);opacity:.82;mask-image:linear-gradient(90deg,transparent 0%,#000 22%,#000 82%,transparent 100%)}
+.hero .poster-wall img{width:100%;height:100%;object-fit:cover;border-radius:4px;box-shadow:0 12px 36px #0008}
+.hero .poster-wall img:nth-child(4n+1),.hero .poster-wall img:nth-child(4n+3){transform:translateY(-12px)}
+.hero h1,.hero .sub,.hero .kicker,.hero .year{position:relative;z-index:2}
+.hero .sub{max-width:480px;text-shadow:0 2px 20px #14181c}
+.film{border-bottom:1px solid #2c3440}.film img,.poster-ph{border-radius:4px;box-shadow:0 2px 10px #0005}
+.stat,.card,.month{border-radius:6px;background:#2c3440a8;border-color:#445566}.month.peak{border-color:#00e054;background:#00e05412}.btn{border-radius:4px}
+@media(max-width:650px){.hero .poster-wall{right:-7vw;top:22vh;width:75vw;height:53vh;opacity:.45}.hero h1{max-width:90%}.hero .sub{max-width:82%}}
 </style>
 </head>
 <body>
@@ -89,9 +100,10 @@ for(let i=0;i<sortedDates.length;i++)for(let j=i;j<sortedDates.length;j++){const
 const topRated=[...rated].sort((a,b)=>b.rating-a.rating||a.date.localeCompare(b.date)).slice(0,10);
 const poster=(x)=>{const key=(x.title.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[–—]/g,"-").replace(/[^a-z0-9]+/g," ").trim()+"|"+x.release);const p=posterData.posters?.[key];return p?.file||""};
 const filmRows=topRated.map((x,i)=>'<div class="film"><span class="n">'+String(i+1).padStart(2,"0")+'</span>'+(poster(x)?'<img src="'+esc(poster(x))+'" alt="Pôster de '+esc(x.title)+'" loading="lazy">':'<div class="poster-ph">▶</div>')+'<div><strong>'+esc(x.title)+'</strong><small>'+x.release+' · assistido em '+day(x.date)+'</small></div><span class="score">'+x.rating.toFixed(1).replace(".",",")+' ★</span></div>').join("");
+const heroPosters=topRated.slice(0,8).map(x=>poster(x)?'<img src="'+esc(poster(x))+'" alt="" loading="eager">':'').filter(Boolean).join("");
 const slide=(cls,k,body)=>'<section class="slide '+cls+'"><div class="kicker">'+k+'</div>'+body+'</section>';
 let out=slide("hero","SEU ANO EM FILMES · LETTERBOXD",
-'<h1>YOUR<br><em>2026</em><br>IN FILMS.</h1><p class="sub">Um ano contado em filmes. 58 registros, novas obsessões e histórias que ficaram na memória.</p><div class="year">2026</div>');
+'<h1>YOUR<br><em>2026</em><br>IN FILMS.</h1><p class="sub">Um ano contado em filmes. 58 registros, novas obsessões e histórias que ficaram na memória.</p><div class="poster-wall" aria-hidden="true">'+heroPosters+' </div><div class="year">2026</div>');
 out+=slide("tint","01 / O ANO EM NÚMEROS",
 '<h2>Você deu play<br><em>'+entries.length+' vezes.</em></h2><div class="stats"><div class="stat"><strong>'+entries.length+'</strong><span>registros assistidos</span></div><div class="stat"><strong>'+avg.toFixed(2).replace(".",",")+'</strong><span>nota média · '+rated.length+' avaliados</span></div><div class="stat"><strong>'+rewatches.length+'</strong><span>reassistidas</span></div><div class="stat"><strong>'+release2026+'</strong><span>filmes lançados em 2026</span></div></div><p class="aside">Seu diário começou em '+day(entries[0].date)+' e terminou em '+day(entries.at(-1).date)+'. '+release2025+' títulos eram de 2025 e '+older+' de anos anteriores.</p>');
 out+=slide("","02 / CALENDÁRIO DE SESSÕES",
