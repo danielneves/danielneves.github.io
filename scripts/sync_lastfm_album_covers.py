@@ -82,6 +82,61 @@ def save_image(url: str, artist: str, album: str) -> str:
     return f"./assets/covers/lastfm/{destination.name}"
 
 
+def find_deezer_loose(artist: str, album: str) -> tuple[str, str] | None:
+    """Deezer search without field syntax, still requiring an exact match."""
+    query = urllib.parse.urlencode({"q": f"{artist} {album}", "limit": 15})
+    payload = request_json(f"https://api.deezer.com/search/album?{query}")
+    for item in payload.get("data", []):
+        found_artist = (item.get("artist") or {}).get("name", "")
+        found_album = item.get("title", "")
+        if normalize(found_artist) == normalize(artist) and normalize(found_album) == normalize(album):
+            artwork = item.get("cover_xl") or item.get("cover_big") or item.get("cover") or ""
+            if artwork:
+                return artwork, "Deezer"
+    return None
+
+
+def sync_wrapped_covers() -> tuple[int, int]:
+    """Download artwork listed in covers-wrapped.json when the file is absent."""
+    manifest_path = DATA_DIR / "covers-wrapped.json"
+    if not manifest_path.exists():
+        return 0, 0
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    saved = missing = 0
+    changed = False
+    for key, entry in manifest.items():
+        artist, _, album = key.partition("|")
+        image = (entry.get("image") or "").strip()
+        local = ROOT / "media" / image.removeprefix("./") if image else None
+        if local is not None and local.exists():
+            continue
+        found = None
+        for lookup in (find_itunes, find_deezer, find_deezer_loose):
+            try:
+                found = lookup(artist, album)
+            except Exception as error:
+                print(f"WARNING: wrapped lookup failed for {artist} / {album}: {error}")
+            if found:
+                break
+            time.sleep(0.15)
+        if not found:
+            missing += 1
+            print(f"MISSING wrapped cover: {artist} / {album}")
+            continue
+        try:
+            entry["image"] = save_image(found[0], artist, album)
+            entry["source"] = found[1]
+            saved += 1
+            changed = True
+            print(f"SAVED wrapped cover: {artist} / {album} [{found[1]}]")
+        except Exception as error:
+            missing += 1
+            print(f"WARNING: could not save wrapped cover {artist} / {album}: {error}")
+    if changed:
+        manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return saved, missing
+
+
 def main() -> int:
     updated = saved = missing = 0
     for snapshot_path in sorted(DATA_DIR.glob("[0-9][0-9][0-9][0-9]-[0-9][0-9].json")):
@@ -119,6 +174,9 @@ def main() -> int:
         if changed:
             snapshot_path.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             updated += 1
+    wrapped_saved, wrapped_missing = sync_wrapped_covers()
+    saved += wrapped_saved
+    missing += wrapped_missing
     print(f"Last.fm artwork: {saved} saved; {missing} unmatched; {updated} monthly snapshots updated.")
     return 0
 

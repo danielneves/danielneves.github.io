@@ -59,3 +59,31 @@ python scripts/import_lastfm_backup.py /caminho/para/backup.csv
 ```
 
 O CSV precisa trazer, no mínimo, artista, álbum, faixa e timestamp (ou data/hora). O SQLite pode usar a tabela `scrobbles` com colunas `uts_timestamp`, `artist`, `album` e `track`, como no esquema do `lastfm-to-sqlite`. O importador filtra 2026, deduplica e incorpora as audições em `plays.json`, recalculando os snapshots mensais uma única vez. Depois disso, o workflow semanal só atualiza o mês vigente e o destaque do hero.
+
+## Wrapped 2026
+
+A página `media/wrapped-2026.html` consome `wrapped-2026.json`, gerado por
+`scripts/build_wrapped.py` a partir dos scrobbles individuais do backup
+(CSV com `uts`, `artist`, `album`, `track`) somados ao `plays.json` deste
+repositório, com deduplicação por minuto + artista + faixa e agrupamento no
+fuso `America/Fortaleza`.
+
+Cobertura da edição atual: 2026 de 1º de janeiro a 21 de dezembro de 2026,
+às 17h22, total de 9.524 reproduções. Dezembro está parcial, os dias 22 a 31
+de dezembro não estão na base e a comparação com 2024 e 2025 usa o mesmo
+período nos três anos. A base individual disponível começa em 31 de dezembro
+de 2023 à noite, então os anos de 2006 a 2023 do perfil não entram nas
+análises. Rankings de artistas, faixas e álbuns são calculados dos scrobbles
+individuais, nunca da soma de Top 3 mensais.
+
+Gêneros: classificação por artista a partir de gêneros e tags do MusicBrainz,
+agrupados em categorias amplas em português. O agrupamento é interpretação
+editorial e fica registrado, com fonte, método, mapeamento e cobertura,
+dentro de `wrapped-2026.json`. Plays de artistas sem classificação confiável
+ficam fora dos percentuais de gênero.
+
+Para regenerar com um backup mais completo:
+
+```bash
+python3 scripts/build_wrapped.py /caminho/para/backup.csv --genres /caminho/para/genres.json
+```

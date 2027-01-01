@@ -1,0 +1,2521 @@
+{
+ "username": "danielnbl",
+ "year": 2026,
+ "timezone": "America/Fortaleza",
+ "generated_at": "2027-01-01T01:56:59-03:00",
+ "coverage": {
+  "dataset_first": "2023-12-31T21:42:59-03:00",
+  "dataset_last": "2026-12-21T17:22:00-03:00",
+  "year_first": "2026-01-01T00:00:03-03:00",
+  "year_last": "2026-12-21T17:22:00-03:00",
+  "year_total": 9524,
+  "added_from_repo_plays": 35,
+  "note": "2026 cobre 1 de janeiro até 21 de dezembro de 2026, às 17h22 (America/Fortaleza). Dezembro está parcial e os dias 22 a 31 de dezembro não estão nesta base. A comparação entre anos usa o mesmo período, 1 de janeiro a 21 de dezembro.",
+  "history_note": "A base individual disponível começa em 31 de dezembro de 2023 à noite. Os anos de 2006 a 2023 do perfil não estão nesta análise."
+ },
+ "comparison_equivalent_period": [
+  {
+   "year": 2024,
+   "total": 22618,
+   "days_in_period": 356,
+   "per_day": 63.5,
+   "unique_artists": 1640,
+   "unique_tracks": 5212,
+   "unique_albums": 2992,
+   "peak_month": {
+    "month": 7,
+    "name": "julho",
+    "plays": 2185
+   },
+   "top_artist": {
+    "name": "Ariana Grande",
+    "plays": 2400
+   },
+   "top_track": {
+    "artist": "Ariana Grande",
+    "track": "yes, and?",
+    "album": "yes, and?",
+    "plays": 225
+   },
+   "top_album": {
+    "artist": "Billie Eilish",
+    "album": "HIT ME HARD AND SOFT",
+    "plays": 1152,
+    "image": "./assets/covers/lastfm/album-2a8dd13bb00a5c42c014.jpg"
+   },
+   "top10_artist_share_pct": 39.8,
+   "effective_artists": 156,
+   "monthly_totals": [
+    1884,
+    2070,
+    1760,
+    1389,
+    1962,
+    2091,
+    2185,
+    2160,
+    1434,
+    2163,
+    1950,
+    1570
+   ]
+  },
+  {
+   "year": 2025,
+   "total": 13849,
+   "days_in_period": 355,
+   "per_day": 39.0,
+   "unique_artists": 1316,
+   "unique_tracks": 4233,
+   "unique_albums": 1999,
+   "peak_month": {
+    "month": 3,
+    "name": "março",
+    "plays": 1969
+   },
+   "top_artist": {
+    "name": "Lady Gaga",
+    "plays": 1456
+   },
+   "top_track": {
+    "artist": "Lady Gaga",
+    "track": "Abracadabra",
+    "album": "Abracadabra",
+    "plays": 172
+   },
+   "top_album": {
+    "artist": "Lady Gaga",
+    "album": "MAYHEM",
+    "plays": 802,
+    "image": ""
+   },
+   "top10_artist_share_pct": 39.1,
+   "effective_artists": 149,
+   "monthly_totals": [
+    1421,
+    1397,
+    1969,
+    1385,
+    1350,
+    1008,
+    1012,
+    1424,
+    1289,
+    705,
+    290,
+    599
+   ]
+  },
+  {
+   "year": 2026,
+   "total": 9524,
+   "days_in_period": 355,
+   "per_day": 26.8,
+   "unique_artists": 1384,
+   "unique_tracks": 3587,
+   "unique_albums": 1675,
+   "peak_month": {
+    "month": 9,
+    "name": "setembro",
+    "plays": 1093
+   },
+   "top_artist": {
+    "name": "Madonna",
+    "plays": 472
+   },
+   "top_track": {
+    "artist": "Madonna",
+    "track": "I Feel So Free",
+    "album": "CONFESSIONS II",
+    "plays": 76
+   },
+   "top_album": {
+    "artist": "Pabllo Vittar",
+    "album": "LOST IN LUST",
+    "plays": 295,
+    "image": "./assets/covers/lastfm/1de868b73acef34372f3.jpg"
+   },
+   "top10_artist_share_pct": 32.3,
+   "effective_artists": 237,
+   "monthly_totals": [
+    740,
+    756,
+    760,
+    842,
+    762,
+    880,
+    786,
+    928,
+    1093,
+    658,
+    756,
+    563
+   ]
+  }
+ ],
+ "full_years_reference": {
+  "2024": {
+   "year": 2024,
+   "total": 23068,
+   "days_in_period": 366,
+   "per_day": 63.0,
+   "unique_artists": 1699,
+   "unique_tracks": 5336,
+   "unique_albums": 3082,
+   "peak_month": {
+    "month": 7,
+    "name": "julho",
+    "plays": 2185
+   },
+   "top_artist": {
+    "name": "Ariana Grande",
+    "plays": 2416
+   },
+   "top_track": {
+    "artist": "Billie Eilish",
+    "track": "BIRDS OF A FEATHER",
+    "album": "HIT ME HARD AND SOFT",
+    "plays": 228
+   },
+   "top_album": {
+    "artist": "Billie Eilish",
+    "album": "HIT ME HARD AND SOFT",
+    "plays": 1164,
+    "image": "./assets/covers/lastfm/album-2a8dd13bb00a5c42c014.jpg"
+   },
+   "top10_artist_share_pct": 39.5,
+   "effective_artists": 160,
+   "monthly_totals": [
+    1884,
+    2070,
+    1760,
+    1389,
+    1962,
+    2091,
+    2185,
+    2160,
+    1434,
+    2163,
+    1950,
+    2020
+   ]
+  },
+  "2025": {
+   "year": 2025,
+   "total": 14194,
+   "days_in_period": 365,
+   "per_day": 38.9,
+   "unique_artists": 1340,
+   "unique_tracks": 4310,
+   "unique_albums": 2052,
+   "peak_month": {
+    "month": 3,
+    "name": "março",
+    "plays": 1969
+   },
+   "top_artist": {
+    "name": "Lady Gaga",
+    "plays": 1458
+   },
+   "top_track": {
+    "artist": "Lady Gaga",
+    "track": "Abracadabra",
+    "album": "Abracadabra",
+    "plays": 173
+   },
+   "top_album": {
+    "artist": "Lady Gaga",
+    "album": "MAYHEM",
+    "plays": 803,
+    "image": ""
+   },
+   "top10_artist_share_pct": 38.9,
+   "effective_artists": 152,
+   "monthly_totals": [
+    1421,
+    1397,
+    1969,
+    1385,
+    1350,
+    1008,
+    1012,
+    1424,
+    1289,
+    705,
+    290,
+    944
+   ]
+  }
+ },
+ "artist_evolution": [
+  {
+   "name": "Madonna",
+   "plays_by_year": {
+    "2024": 55,
+    "2025": 14,
+    "2026": 472
+   }
+  },
+  {
+   "name": "Ariana Grande",
+   "plays_by_year": {
+    "2024": 2400,
+    "2025": 403,
+    "2026": 458
+   }
+  },
+  {
+   "name": "Totô de Babalong",
+   "plays_by_year": {
+    "2024": 130,
+    "2025": 1,
+    "2026": 413
+   }
+  },
+  {
+   "name": "Pabllo Vittar",
+   "plays_by_year": {
+    "2024": 375,
+    "2025": 115,
+    "2026": 399
+   }
+  },
+  {
+   "name": "Milo j",
+   "plays_by_year": {
+    "2024": 0,
+    "2025": 0,
+    "2026": 298
+   }
+  },
+  {
+   "name": "ROSALÍA",
+   "plays_by_year": {
+    "2024": 15,
+    "2025": 131,
+    "2026": 289
+   }
+  },
+  {
+   "name": "Jorja Smith",
+   "plays_by_year": {
+    "2024": 33,
+    "2025": 3,
+    "2026": 245
+   }
+  },
+  {
+   "name": "Anitta",
+   "plays_by_year": {
+    "2024": 377,
+    "2025": 37,
+    "2026": 180
+   }
+  },
+  {
+   "name": "Charli xcx",
+   "plays_by_year": {
+    "2024": 1835,
+    "2025": 146,
+    "2026": 166
+   }
+  },
+  {
+   "name": "Bad Bunny",
+   "plays_by_year": {
+    "2024": 26,
+    "2025": 701,
+    "2026": 161
+   }
+  },
+  {
+   "name": "Miley Cyrus",
+   "plays_by_year": {
+    "2024": 22,
+    "2025": 456,
+    "2026": 153
+   }
+  },
+  {
+   "name": "Lady Gaga",
+   "plays_by_year": {
+    "2024": 737,
+    "2025": 1456,
+    "2026": 139
+   }
+  },
+  {
+   "name": "Liniker",
+   "plays_by_year": {
+    "2024": 515,
+    "2025": 208,
+    "2026": 84
+   }
+  },
+  {
+   "name": "Billie Eilish",
+   "plays_by_year": {
+    "2024": 1362,
+    "2025": 83,
+    "2026": 67
+   }
+  },
+  {
+   "name": "Gaby Amarantos",
+   "plays_by_year": {
+    "2024": 13,
+    "2025": 302,
+    "2026": 57
+   }
+  },
+  {
+   "name": "FKA twigs",
+   "plays_by_year": {
+    "2024": 183,
+    "2025": 692,
+    "2026": 42
+   }
+  },
+  {
+   "name": "Lisa",
+   "plays_by_year": {
+    "2024": 392,
+    "2025": 353,
+    "2026": 41
+   }
+  },
+  {
+   "name": "Jennie",
+   "plays_by_year": {
+    "2024": 89,
+    "2025": 564,
+    "2026": 23
+   }
+  },
+  {
+   "name": "Kali Uchis",
+   "plays_by_year": {
+    "2024": 635,
+    "2025": 96,
+    "2026": 14
+   }
+  }
+ ],
+ "top_artists": [
+  {
+   "name": "Madonna",
+   "plays": 472,
+   "share_pct": 5.0,
+   "monthly": [
+    0,
+    0,
+    0,
+    44,
+    28,
+    8,
+    237,
+    69,
+    28,
+    5,
+    38,
+    15
+   ],
+   "image": "./assets/covers/lastfm/album-bd6815a3ba88b0b1a7d8.jpg",
+   "first_seen_in_dataset": "2024-05-05"
+  },
+  {
+   "name": "Ariana Grande",
+   "plays": 458,
+   "share_pct": 4.8,
+   "monthly": [
+    15,
+    1,
+    40,
+    14,
+    66,
+    14,
+    0,
+    163,
+    95,
+    1,
+    1,
+    48
+   ],
+   "image": "./assets/covers/lastfm/album-771c2a616577fdd0bd60.jpg",
+   "first_seen_in_dataset": "2024-01-04"
+  },
+  {
+   "name": "Totô de Babalong",
+   "plays": 413,
+   "share_pct": 4.3,
+   "monthly": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    284,
+    128,
+    0,
+    1,
+    0
+   ],
+   "image": "./assets/covers/lastfm/album-b9d255d5c002db2b62b2.jpg",
+   "first_seen_in_dataset": "2024-01-03"
+  },
+  {
+   "name": "Pabllo Vittar",
+   "plays": 399,
+   "share_pct": 4.2,
+   "monthly": [
+    8,
+    8,
+    17,
+    0,
+    6,
+    4,
+    9,
+    3,
+    19,
+    197,
+    72,
+    56
+   ],
+   "image": "./assets/covers/lastfm/1de868b73acef34372f3.jpg",
+   "first_seen_in_dataset": "2024-01-09"
+  },
+  {
+   "name": "Milo j",
+   "plays": 298,
+   "share_pct": 3.1,
+   "monthly": [
+    0,
+    0,
+    0,
+    0,
+    5,
+    158,
+    59,
+    27,
+    19,
+    4,
+    25,
+    1
+   ],
+   "image": "./assets/covers/lastfm/album-2dcdddebb40afd8af7b5.jpg",
+   "first_seen_in_dataset": "2026-05-31"
+  },
+  {
+   "name": "ROSALÍA",
+   "plays": 289,
+   "share_pct": 3.0,
+   "monthly": [
+    24,
+    21,
+    59,
+    109,
+    20,
+    26,
+    7,
+    12,
+    8,
+    0,
+    0,
+    3
+   ],
+   "image": "./assets/covers/lastfm/album-24c6e5f5b052693a7356.jpg",
+   "first_seen_in_dataset": "2024-01-09"
+  },
+  {
+   "name": "Jorja Smith",
+   "plays": 245,
+   "share_pct": 2.6,
+   "monthly": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    2,
+    12,
+    163,
+    64,
+    2,
+    0
+   ],
+   "image": "./assets/covers/lastfm/album-555bb43c498cf2fadbf2.jpg",
+   "first_seen_in_dataset": "2024-03-24"
+  },
+  {
+   "name": "Anitta",
+   "plays": 180,
+   "share_pct": 1.9,
+   "monthly": [
+    4,
+    4,
+    2,
+    28,
+    13,
+    19,
+    3,
+    37,
+    4,
+    26,
+    31,
+    9
+   ],
+   "image": "./assets/covers/lastfm/205badda4d69ff60a51a.jpg",
+   "first_seen_in_dataset": "2024-01-02"
+  },
+  {
+   "name": "Charli xcx",
+   "plays": 166,
+   "share_pct": 1.7,
+   "monthly": [
+    6,
+    49,
+    23,
+    9,
+    9,
+    9,
+    39,
+    7,
+    15,
+    0,
+    0,
+    0
+   ],
+   "image": "./assets/covers/lastfm/album-7ebb5e8665b1cc427892.jpg",
+   "first_seen_in_dataset": "2024-01-03"
+  },
+  {
+   "name": "Bad Bunny",
+   "plays": 161,
+   "share_pct": 1.7,
+   "monthly": [
+    17,
+    60,
+    8,
+    33,
+    1,
+    13,
+    3,
+    1,
+    0,
+    4,
+    0,
+    21
+   ],
+   "image": "./assets/covers/lastfm/album-67d585a1b483cf01b18f.jpg",
+   "first_seen_in_dataset": "2024-01-09"
+  }
+ ],
+ "top_tracks": [
+  {
+   "artist": "Madonna",
+   "track": "I Feel So Free",
+   "album": "CONFESSIONS II",
+   "plays": 76,
+   "share_pct": 0.8,
+   "image": "./assets/covers/lastfm/album-bd6815a3ba88b0b1a7d8.jpg"
+  },
+  {
+   "artist": "Milo j",
+   "track": "Niño",
+   "album": "La Vida Era Más Corta",
+   "plays": 61,
+   "share_pct": 0.6,
+   "image": "./assets/covers/lastfm/album-2dcdddebb40afd8af7b5.jpg"
+  },
+  {
+   "artist": "Ariana Grande",
+   "track": "hate that i made you love me",
+   "album": "petal",
+   "plays": 56,
+   "share_pct": 0.6,
+   "image": "./assets/covers/lastfm/album-771c2a616577fdd0bd60.jpg"
+  },
+  {
+   "artist": "ROSALÍA",
+   "track": "Reliquia",
+   "album": "LUX",
+   "plays": 54,
+   "share_pct": 0.6,
+   "image": "./assets/covers/lastfm/album-24c6e5f5b052693a7356.jpg"
+  },
+  {
+   "artist": "Madonna",
+   "track": "One Step Away",
+   "album": "CONFESSIONS II",
+   "plays": 53,
+   "share_pct": 0.6,
+   "image": "./assets/covers/lastfm/album-bd6815a3ba88b0b1a7d8.jpg"
+  },
+  {
+   "artist": "Madonna",
+   "track": "Good For The Soul",
+   "album": "CONFESSIONS II",
+   "plays": 52,
+   "share_pct": 0.5,
+   "image": "./assets/covers/lastfm/album-bd6815a3ba88b0b1a7d8.jpg"
+  },
+  {
+   "artist": "ROSALÍA",
+   "track": "Sexo, Violencia y Llantas",
+   "album": "LUX",
+   "plays": 51,
+   "share_pct": 0.5,
+   "image": "./assets/covers/lastfm/album-24c6e5f5b052693a7356.jpg"
+  },
+  {
+   "artist": "Pabllo Vittar",
+   "track": "BAD GOOD",
+   "album": "LOST IN LUST",
+   "plays": 50,
+   "share_pct": 0.5,
+   "image": "./assets/covers/lastfm/1de868b73acef34372f3.jpg"
+  },
+  {
+   "artist": "Madonna & Sabrina Carpenter",
+   "track": "Bring Your Love",
+   "album": "Confessions II",
+   "plays": 49,
+   "share_pct": 0.5,
+   "image": "./assets/covers/lastfm/album-bd6815a3ba88b0b1a7d8.jpg"
+  },
+  {
+   "artist": "Totô de Babalong",
+   "track": "corpos de tequila",
+   "album": "Deusimar",
+   "plays": 49,
+   "share_pct": 0.5,
+   "image": "./assets/covers/lastfm/album-b9d255d5c002db2b62b2.jpg"
+  }
+ ],
+ "top_albums": [
+  {
+   "artist": "Pabllo Vittar",
+   "album": "LOST IN LUST",
+   "plays": 295,
+   "share_pct": 3.1,
+   "months_active": [
+    10,
+    11,
+    12
+   ],
+   "months_in_monthly_top10": 3,
+   "image": "./assets/covers/lastfm/1de868b73acef34372f3.jpg"
+  },
+  {
+   "artist": "Madonna",
+   "album": "CONFESSIONS II",
+   "plays": 289,
+   "share_pct": 3.0,
+   "months_active": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12
+   ],
+   "months_in_monthly_top10": 3,
+   "image": "./assets/covers/lastfm/album-bd6815a3ba88b0b1a7d8.jpg"
+  },
+  {
+   "artist": "Milo j",
+   "album": "La Vida Era Más Corta",
+   "plays": 280,
+   "share_pct": 2.9,
+   "months_active": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "months_in_monthly_top10": 5,
+   "image": "./assets/covers/lastfm/album-2dcdddebb40afd8af7b5.jpg"
+  },
+  {
+   "artist": "Ariana Grande",
+   "album": "petal",
+   "plays": 276,
+   "share_pct": 2.9,
+   "months_active": [
+    5,
+    8,
+    9,
+    11,
+    12
+   ],
+   "months_in_monthly_top10": 3,
+   "image": "./assets/covers/lastfm/album-771c2a616577fdd0bd60.jpg"
+  },
+  {
+   "artist": "Totô de Babalong",
+   "album": "Deusimar",
+   "plays": 270,
+   "share_pct": 2.8,
+   "months_active": [
+    8,
+    9,
+    11
+   ],
+   "months_in_monthly_top10": 2,
+   "image": "./assets/covers/lastfm/album-b9d255d5c002db2b62b2.jpg"
+  },
+  {
+   "artist": "Jorja Smith",
+   "album": "What Are the Odds",
+   "plays": 212,
+   "share_pct": 2.2,
+   "months_active": [
+    8,
+    9,
+    10,
+    11
+   ],
+   "months_in_monthly_top10": 2,
+   "image": "./assets/covers/lastfm/album-555bb43c498cf2fadbf2.jpg"
+  },
+  {
+   "artist": "ROSALÍA",
+   "album": "LUX",
+   "plays": 155,
+   "share_pct": 1.6,
+   "months_active": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    12
+   ],
+   "months_in_monthly_top10": 4,
+   "image": "./assets/covers/lastfm/album-24c6e5f5b052693a7356.jpg"
+  },
+  {
+   "artist": "Tinashe",
+   "album": "Popstar",
+   "plays": 143,
+   "share_pct": 1.5,
+   "months_active": [
+    9,
+    10,
+    11
+   ],
+   "months_in_monthly_top10": 3,
+   "image": "./assets/covers/lastfm/album-dec4c8180ffe80303925.jpg"
+  },
+  {
+   "artist": "RAYE",
+   "album": "THIS MUSIC MAY CONTAIN HOPE.",
+   "plays": 102,
+   "share_pct": 1.1,
+   "months_active": [
+    3,
+    4,
+    5,
+    6,
+    11,
+    12
+   ],
+   "months_in_monthly_top10": 1,
+   "image": "./assets/covers/lastfm/album-00b4292012de24c350c4.jpg"
+  },
+  {
+   "artist": "Miley Cyrus",
+   "album": "Something Beautiful",
+   "plays": 98,
+   "share_pct": 1.0,
+   "months_active": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "months_in_monthly_top10": 4,
+   "image": "./assets/covers/lastfm/album-6a8f07bba5b75f5d142b.jpg"
+  }
+ ],
+ "monthly": [
+  {
+   "month": 1,
+   "name": "janeiro",
+   "total": 740,
+   "partial": false,
+   "top_artist": {
+    "name": "PEDRO SAMPAIO",
+    "plays": 49,
+    "share_pct": 6.6
+   },
+   "top_track": {
+    "artist": "Tyla",
+    "track": "CHANEL",
+    "album": "CHANEL",
+    "plays": 9
+   },
+   "top_album": {
+    "artist": "PEDRO SAMPAIO",
+    "album": "SEQUÊNCIAS #1",
+    "plays": 41
+   },
+   "unique_artists": 240,
+   "new_artists_in_dataset": 99,
+   "peak_day": {
+    "date": "2026-01-04",
+    "plays": 72
+   }
+  },
+  {
+   "month": 2,
+   "name": "fevereiro",
+   "total": 756,
+   "partial": false,
+   "top_artist": {
+    "name": "Bad Bunny",
+    "plays": 60,
+    "share_pct": 7.9
+   },
+   "top_track": {
+    "artist": "PinkPantheress",
+    "track": "Stateside (with Zara Larsson)",
+    "album": "Fancy Some More?",
+    "plays": 23
+   },
+   "top_album": {
+    "artist": "PinkPantheress",
+    "album": "Fancy Some More?",
+    "plays": 44
+   },
+   "unique_artists": 220,
+   "new_artists_in_dataset": 89,
+   "peak_day": {
+    "date": "2026-02-04",
+    "plays": 64
+   }
+  },
+  {
+   "month": 3,
+   "name": "março",
+   "total": 760,
+   "partial": false,
+   "top_artist": {
+    "name": "ROSALÍA",
+    "plays": 59,
+    "share_pct": 7.8
+   },
+   "top_track": {
+    "artist": "NMIXX",
+    "track": "TIC TIC (feat. Pabllo Vittar)",
+    "album": "TIC TIC (feat. Pabllo Vittar)",
+    "plays": 15
+   },
+   "top_album": {
+    "artist": "ROSALÍA",
+    "album": "LUX",
+    "plays": 50
+   },
+   "unique_artists": 232,
+   "new_artists_in_dataset": 105,
+   "peak_day": {
+    "date": "2026-03-18",
+    "plays": 83
+   }
+  },
+  {
+   "month": 4,
+   "name": "abril",
+   "total": 842,
+   "partial": false,
+   "top_artist": {
+    "name": "ROSALÍA",
+    "plays": 109,
+    "share_pct": 12.9
+   },
+   "top_track": {
+    "artist": "ROSALÍA",
+    "track": "Sexo, Violencia y Llantas",
+    "album": "LUX",
+    "plays": 17
+   },
+   "top_album": {
+    "artist": "RAYE",
+    "album": "THIS MUSIC MAY CONTAIN HOPE.",
+    "plays": 74
+   },
+   "unique_artists": 173,
+   "new_artists_in_dataset": 81,
+   "peak_day": {
+    "date": "2026-04-09",
+    "plays": 80
+   }
+  },
+  {
+   "month": 5,
+   "name": "maio",
+   "total": 762,
+   "partial": false,
+   "top_artist": {
+    "name": "Ariana Grande",
+    "plays": 66,
+    "share_pct": 8.7
+   },
+   "top_track": {
+    "artist": "Ariana Grande",
+    "track": "hate that i made you love me",
+    "album": "hate that i made you love me",
+    "plays": 13
+   },
+   "top_album": {
+    "artist": "ROSALÍA",
+    "album": "LUX (Complete Works)",
+    "plays": 19
+   },
+   "unique_artists": 255,
+   "new_artists_in_dataset": 120,
+   "peak_day": {
+    "date": "2026-05-01",
+    "plays": 43
+   }
+  },
+  {
+   "month": 6,
+   "name": "junho",
+   "total": 880,
+   "partial": false,
+   "top_artist": {
+    "name": "Milo j",
+    "plays": 158,
+    "share_pct": 18.0
+   },
+   "top_track": {
+    "artist": "Milo j",
+    "track": "Niño",
+    "album": "La Vida Era Más Corta",
+    "plays": 37
+   },
+   "top_album": {
+    "artist": "Milo j",
+    "album": "La Vida Era Más Corta",
+    "plays": 148
+   },
+   "unique_artists": 260,
+   "new_artists_in_dataset": 114,
+   "peak_day": {
+    "date": "2026-06-07",
+    "plays": 72
+   }
+  },
+  {
+   "month": 7,
+   "name": "julho",
+   "total": 786,
+   "partial": false,
+   "top_artist": {
+    "name": "Madonna",
+    "plays": 237,
+    "share_pct": 30.2
+   },
+   "top_track": {
+    "artist": "Madonna",
+    "track": "I Feel So Free",
+    "album": "CONFESSIONS II",
+    "plays": 27
+   },
+   "top_album": {
+    "artist": "Madonna",
+    "album": "CONFESSIONS II",
+    "plays": 199
+   },
+   "unique_artists": 167,
+   "new_artists_in_dataset": 66,
+   "peak_day": {
+    "date": "2026-07-01",
+    "plays": 87
+   }
+  },
+  {
+   "month": 8,
+   "name": "agosto",
+   "total": 928,
+   "partial": false,
+   "top_artist": {
+    "name": "Totô de Babalong",
+    "plays": 284,
+    "share_pct": 30.6
+   },
+   "top_track": {
+    "artist": "Totô de Babalong",
+    "track": "corpos de tequila",
+    "album": "Deusimar",
+    "plays": 28
+   },
+   "top_album": {
+    "artist": "Totô de Babalong",
+    "album": "Deusimar",
+    "plays": 169
+   },
+   "unique_artists": 134,
+   "new_artists_in_dataset": 48,
+   "peak_day": {
+    "date": "2026-08-21",
+    "plays": 138
+   }
+  },
+  {
+   "month": 9,
+   "name": "setembro",
+   "total": 1093,
+   "partial": false,
+   "top_artist": {
+    "name": "Jorja Smith",
+    "plays": 163,
+    "share_pct": 14.9
+   },
+   "top_track": {
+    "artist": "Totô de Babalong",
+    "track": "corpos de tequila",
+    "album": "Deusimar",
+    "plays": 21
+   },
+   "top_album": {
+    "artist": "Jorja Smith",
+    "album": "What Are the Odds",
+    "plays": 145
+   },
+   "unique_artists": 220,
+   "new_artists_in_dataset": 74,
+   "peak_day": {
+    "date": "2026-09-15",
+    "plays": 103
+   }
+  },
+  {
+   "month": 10,
+   "name": "outubro",
+   "total": 658,
+   "partial": false,
+   "top_artist": {
+    "name": "Pabllo Vittar",
+    "plays": 197,
+    "share_pct": 29.9
+   },
+   "top_track": {
+    "artist": "Pabllo Vittar",
+    "track": "BAD GOOD",
+    "album": "LOST IN LUST",
+    "plays": 28
+   },
+   "top_album": {
+    "artist": "Pabllo Vittar",
+    "album": "LOST IN LUST",
+    "plays": 192
+   },
+   "unique_artists": 103,
+   "new_artists_in_dataset": 36,
+   "peak_day": {
+    "date": "2026-10-08",
+    "plays": 95
+   }
+  },
+  {
+   "month": 11,
+   "name": "novembro",
+   "total": 756,
+   "partial": false,
+   "top_artist": {
+    "name": "Pabllo Vittar",
+    "plays": 72,
+    "share_pct": 9.5
+   },
+   "top_track": {
+    "artist": "Urias & Pabllo Vittar",
+    "track": "BODY TYPE (Mixed)",
+    "album": "LOST IN LUST: CLUB VITTAR (DJ Mix)",
+    "plays": 15
+   },
+   "top_album": {
+    "artist": "Pabllo Vittar",
+    "album": "LOST IN LUST",
+    "plays": 55
+   },
+   "unique_artists": 207,
+   "new_artists_in_dataset": 65,
+   "peak_day": {
+    "date": "2026-11-12",
+    "plays": 144
+   }
+  },
+  {
+   "month": 12,
+   "name": "dezembro",
+   "total": 563,
+   "partial": true,
+   "top_artist": {
+    "name": "Pabllo Vittar",
+    "plays": 56,
+    "share_pct": 9.9
+   },
+   "top_track": {
+    "artist": "Pabllo Vittar",
+    "track": "BAD GOOD",
+    "album": "LOST IN LUST",
+    "plays": 13
+   },
+   "top_album": {
+    "artist": "Pabllo Vittar",
+    "album": "LOST IN LUST",
+    "plays": 48
+   },
+   "unique_artists": 132,
+   "new_artists_in_dataset": 43,
+   "peak_day": {
+    "date": "2026-12-04",
+    "plays": 87
+   }
+  }
+ ],
+ "outliers": {
+  "album_month_peak": {
+   "artist": "Madonna",
+   "album": "CONFESSIONS II",
+   "month": 7,
+   "month_name": "julho",
+   "plays": 199,
+   "share_of_month_pct": 25.3
+  },
+  "track_month_peak": {
+   "artist": "Milo j",
+   "track": "Niño",
+   "month": 6,
+   "month_name": "junho",
+   "plays": 37
+  },
+  "artist_dominated_month": {
+   "artist": "Totô de Babalong",
+   "month": 8,
+   "month_name": "agosto",
+   "plays": 284,
+   "share_pct": 30.6
+  },
+  "biggest_discovery": {
+   "artist": "Milo j",
+   "plays": 298,
+   "first_seen_in_dataset": "2026-05-31",
+   "note": "Primeira aparição nesta base, que começa no fim de 2023. Não prova que foi a primeira escuta da vida."
+  },
+  "new_artists_top": [
+   {
+    "artist": "Milo j",
+    "plays": 298,
+    "first_seen_in_dataset": "2026-05-31"
+   },
+   {
+    "artist": "Midnight Generation",
+    "plays": 52,
+    "first_seen_in_dataset": "2026-08-19"
+   },
+   {
+    "artist": "Madonna & Sabrina Carpenter",
+    "plays": 49,
+    "first_seen_in_dataset": "2026-04-30"
+   },
+   {
+    "artist": "Jorge Drexler",
+    "plays": 45,
+    "first_seen_in_dataset": "2026-11-13"
+   },
+   {
+    "artist": "La Cruz",
+    "plays": 41,
+    "first_seen_in_dataset": "2026-03-21"
+   },
+   {
+    "artist": "Vita",
+    "plays": 35,
+    "first_seen_in_dataset": "2026-04-17"
+   }
+  ],
+  "faded_from_2025": [
+   {
+    "artist": "Jennie",
+    "plays_2025_equivalent": 564,
+    "plays_2026": 23
+   },
+   {
+    "artist": "Marina",
+    "plays_2025_equivalent": 203,
+    "plays_2026": 10
+   },
+   {
+    "artist": "FKA twigs",
+    "plays_2025_equivalent": 692,
+    "plays_2026": 42
+   },
+   {
+    "artist": "Addison Rae",
+    "plays_2025_equivalent": 183,
+    "plays_2026": 16
+   },
+   {
+    "artist": "João Gomes",
+    "plays_2025_equivalent": 258,
+    "plays_2026": 24
+   },
+   {
+    "artist": "Lady Gaga",
+    "plays_2025_equivalent": 1456,
+    "plays_2026": 139
+   }
+  ],
+  "returns_after_gap": [
+   {
+    "artist": "Totô de Babalong",
+    "track": "Caipirinha de Milão",
+    "gap_days": 580,
+    "returned_on": "2026-08-04",
+    "plays_after_return": 19
+   },
+   {
+    "artist": "Billie Eilish",
+    "track": "WILDFLOWER",
+    "gap_days": 245,
+    "returned_on": "2026-01-14",
+    "plays_after_return": 17
+   },
+   {
+    "artist": "Totô de Babalong",
+    "track": "Kumbayá",
+    "gap_days": 594,
+    "returned_on": "2026-08-18",
+    "plays_after_return": 15
+   },
+   {
+    "artist": "Addison Rae",
+    "track": "Fame Is a Gun",
+    "gap_days": 186,
+    "returned_on": "2026-02-19",
+    "plays_after_return": 15
+   },
+   {
+    "artist": "Totô de Babalong",
+    "track": "Morar Com Vc",
+    "gap_days": 595,
+    "returned_on": "2026-08-04",
+    "plays_after_return": 14
+   },
+   {
+    "artist": "Billie Eilish",
+    "track": "BIRDS OF A FEATHER",
+    "gap_days": 188,
+    "returned_on": "2026-01-04",
+    "plays_after_return": 13
+   }
+  ],
+  "most_different_month": {
+   "month": 10,
+   "name": "outubro",
+   "cosine_vs_rest": 0.254,
+   "method": "Menor similaridade de cosseno entre o vetor de artistas do mês e o dos demais meses cheios."
+  },
+  "most_consistent": [
+   {
+    "name": "Anitta",
+    "plays": 180,
+    "months_present": 12,
+    "monthly": [
+     4,
+     4,
+     2,
+     28,
+     13,
+     19,
+     3,
+     37,
+     4,
+     26,
+     31,
+     9
+    ]
+   },
+   {
+    "name": "GVG",
+    "plays": 37,
+    "months_present": 12,
+    "monthly": [
+     5,
+     4,
+     1,
+     3,
+     3,
+     1,
+     2,
+     1,
+     6,
+     2,
+     2,
+     7
+    ]
+   },
+   {
+    "name": "Ariana Grande",
+    "plays": 458,
+    "months_present": 11,
+    "monthly": [
+     15,
+     1,
+     40,
+     14,
+     66,
+     14,
+     0,
+     163,
+     95,
+     1,
+     1,
+     48
+    ]
+   },
+   {
+    "name": "Pabllo Vittar",
+    "plays": 399,
+    "months_present": 11,
+    "monthly": [
+     8,
+     8,
+     17,
+     0,
+     6,
+     4,
+     9,
+     3,
+     19,
+     197,
+     72,
+     56
+    ]
+   },
+   {
+    "name": "Lady Gaga",
+    "plays": 139,
+    "months_present": 11,
+    "monthly": [
+     12,
+     31,
+     11,
+     8,
+     41,
+     16,
+     6,
+     1,
+     1,
+     0,
+     11,
+     1
+    ]
+   }
+  ],
+  "concentration": {
+   "top1_share_pct": 5.0,
+   "top3_share_pct": 14.1,
+   "top5_share_pct": 21.4,
+   "top10_share_pct": 32.3,
+   "top20_share_pct": 43.8
+  },
+  "streak": {
+   "days": 185,
+   "ending": "2026-07-14",
+   "active_days": 345
+  },
+  "peak_days": [
+   {
+    "date": "2026-11-12",
+    "plays": 144
+   },
+   {
+    "date": "2026-08-21",
+    "plays": 138
+   },
+   {
+    "date": "2026-08-04",
+    "plays": 105
+   },
+   {
+    "date": "2026-09-15",
+    "plays": 103
+   },
+   {
+    "date": "2026-09-26",
+    "plays": 98
+   }
+  ],
+  "hours": [
+   275,
+   136,
+   28,
+   14,
+   8,
+   15,
+   15,
+   44,
+   82,
+   373,
+   400,
+   450,
+   815,
+   864,
+   651,
+   540,
+   621,
+   578,
+   537,
+   590,
+   613,
+   715,
+   657,
+   503
+  ],
+  "weekdays_mon_first": [
+   1090,
+   1244,
+   1334,
+   1631,
+   1556,
+   1429,
+   1240
+  ]
+ },
+ "genres": {
+  "source": {
+   "description": "MusicBrainz, base publica e colaborativa de metadados musicais. Generos e tags de artista consultados na API publica, sem chave, com User-Agent identificavel e no maximo 1 requisicao por segundo (intervalo de 1,1 s, com retry em 503). Plays contados do CSV de scrobbles danielnbl-scrobbles-2024-2026-parcial.csv, anos de 2024 a 2026 no fuso America/Fortaleza.",
+   "api_base_url": "https://musicbrainz.org/ws/2",
+   "artist_search_url_template": "https://musicbrainz.org/ws/2/artist/?query=artist:%22NOME%22&fmt=json",
+   "artist_lookup_url_template": "https://musicbrainz.org/ws/2/artist/{mbid}?inc=genres+tags&fmt=json",
+   "artist_page_url_template": "https://musicbrainz.org/artist/{mbid}",
+   "user_agent": "LastfmWrapped2026/1.0 (https://danielneves.com)"
+  },
+  "method": "Top 80 artistas por plays somados de 2024 a 2026. Para cada um, mbid do CSV quando presente; sem mbid no CSV, busca por nome na API do MusicBrainz escolhendo o candidato de maior score com nome igual ao do CSV (sem acento e sem caixa), com duas excecoes conferidas pelo album mais ouvido no CSV e registradas em resolution_note (Jade e Miley Cyrus). Genero principal: genre de maior count no MusicBrainz, desempate alfabetico. Sem genres, tag de maior count reconhecivel como genero pelo dicionario de agrupamento (tags como female vocals ou 2020s sao ignoradas). Sem genres nem tag de genero, primary_genre fica null e grouped_category fica sem classificacao. Nenhum artista foi classificado pelo nome ou por conhecimento sem fonte.",
+  "grouping_note": "O agrupamento em categorias amplas em portugues e interpretacao nossa, feita a partir do genero principal cru do MusicBrainz pelo dicionario mapping abaixo. Nao e uma classificacao do MusicBrainz nem do Last.fm. Como usa so o genero principal, um artista brasileiro cujo genero principal no MusicBrainz e pop cai em pop, nao em musica brasileira; musica brasileira so aparece quando o genero principal ja e um genero brasileiro (mpb, forro, tecnobrega, funk carioca e afins). K-pop e J-pop ficaram separados de pop para nao esconder esse bloco no Wrapped. Generos crus sem regra caem em outros. Ajuste editorial registrado: nos artistas verificados, o gênero cru funk do MusicBrainz corresponde a funk brasileiro (Anitta e PEDRO SAMPAIO), por isso foi agrupado em música brasileira, e não em R&B e soul.",
+  "mapping": {
+   "2-step": "outros",
+   "afrobeats": "outros",
+   "alternative dance": "eletrônica e dance",
+   "alternative hip hop": "hip hop",
+   "alternative pop": "rock e alternativo",
+   "alternative r&b": "R&B e soul",
+   "alternative rock": "rock e alternativo",
+   "alté": "outros",
+   "amapiano": "outros",
+   "ambient": "experimental e ambiente",
+   "ambient pop": "experimental e ambiente",
+   "americana": "folk e country",
+   "art pop": "pop",
+   "art rock": "rock e alternativo",
+   "atmospheric drum and bass": "eletrônica e dance",
+   "avant-garde": "experimental e ambiente",
+   "avant-garde pop": "experimental e ambiente",
+   "ballad": "outros",
+   "baroque pop": "pop",
+   "bassline": "eletrônica e dance",
+   "bedroom pop": "pop",
+   "boogie": "outros",
+   "breakbeat": "eletrônica e dance",
+   "breaks": "outros",
+   "brega": "música brasileira",
+   "bubblegum bass": "eletrônica e dance",
+   "bubblegum pop": "pop",
+   "chamber pop": "pop",
+   "chillwave": "eletrônica e dance",
+   "club": "outros",
+   "contemporary country": "folk e country",
+   "contemporary r&b": "R&B e soul",
+   "country": "folk e country",
+   "country pop": "folk e country",
+   "crunkcore": "outros",
+   "dance": "eletrônica e dance",
+   "dance-pop": "pop",
+   "dance-punk": "eletrônica e dance",
+   "dancehall": "latino",
+   "deconstructed club": "outros",
+   "disco": "eletrônica e dance",
+   "downtempo": "eletrônica e dance",
+   "dream pop": "rock e alternativo",
+   "drum and bass": "eletrônica e dance",
+   "dubstep": "eletrônica e dance",
+   "easy listening": "outros",
+   "edm": "eletrônica e dance",
+   "electro": "eletrônica e dance",
+   "electro house": "eletrônica e dance",
+   "electroclash": "eletrônica e dance",
+   "electronic": "eletrônica e dance",
+   "electronica": "eletrônica e dance",
+   "electropop": "pop",
+   "emo pop": "rock e alternativo",
+   "europop": "pop",
+   "experimental": "experimental e ambiente",
+   "experimental electronic": "experimental e ambiente",
+   "experimental hip hop": "hip hop",
+   "flamenco": "latino",
+   "flamenco pop": "latino",
+   "folk pop": "folk e country",
+   "forró": "música brasileira",
+   "forró eletrônico": "música brasileira",
+   "freestyle": "outros",
+   "funk": "música brasileira",
+   "funk brasileiro": "música brasileira",
+   "funktronica": "R&B e soul",
+   "future bass": "eletrônica e dance",
+   "future garage": "eletrônica e dance",
+   "g-house": "eletrônica e dance",
+   "garage rock": "rock e alternativo",
+   "garage rock revival": "eletrônica e dance",
+   "glitch pop": "pop",
+   "grime": "hip hop",
+   "hip hop": "hip hop",
+   "hip hop soul": "hip hop",
+   "hip house": "eletrônica e dance",
+   "house": "eletrônica e dance",
+   "hyperpop": "pop",
+   "hypnagogic pop": "pop",
+   "idm": "outros",
+   "indie pop": "pop",
+   "indie rock": "rock e alternativo",
+   "indietronica": "rock e alternativo",
+   "industrial": "experimental e ambiente",
+   "industrial hip hop": "hip hop",
+   "j-pop": "K-pop e J-pop",
+   "j-rock": "rock e alternativo",
+   "jazz": "jazz e blues",
+   "jungle": "outros",
+   "k-pop": "K-pop e J-pop",
+   "korean ballad": "K-pop e J-pop",
+   "latin": "latino",
+   "latin ballad": "latino",
+   "latin pop": "latino",
+   "latin rock": "latino",
+   "leftfield": "outros",
+   "melodic hardcore": "outros",
+   "mpb": "música brasileira",
+   "neo soul": "R&B e soul",
+   "neo-psychedelia": "outros",
+   "neoperreo": "outros",
+   "new jack swing": "R&B e soul",
+   "new rave": "outros",
+   "new wave": "rock e alternativo",
+   "nu disco": "eletrônica e dance",
+   "piseiro": "música brasileira",
+   "pop": "pop",
+   "pop punk": "rock e alternativo",
+   "pop rap": "hip hop",
+   "pop rock": "rock e alternativo",
+   "pop soul": "pop",
+   "post-hardcore": "outros",
+   "post-punk revival": "rock e alternativo",
+   "power pop": "pop",
+   "progressive electronic": "eletrônica e dance",
+   "progressive house": "eletrônica e dance",
+   "psychedelic pop": "pop",
+   "psychedelic rock": "rock e alternativo",
+   "r&b": "R&B e soul",
+   "reggae": "latino",
+   "reggaeton": "latino",
+   "rock": "rock e alternativo",
+   "singer-songwriter": "folk e country",
+   "soca": "outros",
+   "sophisti-pop": "pop",
+   "soul": "R&B e soul",
+   "southern hip hop": "hip hop",
+   "synth funk": "R&B e soul",
+   "synth-pop": "pop",
+   "synthwave": "eletrônica e dance",
+   "tech house": "eletrônica e dance",
+   "techno": "eletrônica e dance",
+   "tecnobrega": "música brasileira",
+   "teen pop": "pop",
+   "trap": "hip hop",
+   "trap latino": "latino",
+   "trap soul": "R&B e soul",
+   "trip hop": "eletrônica e dance",
+   "uk garage": "eletrônica e dance",
+   "underground hip hop": "hip hop",
+   "wonky": "outros"
+  },
+  "coverage": {
+   "classified_plays": 4965,
+   "year_total": 9524,
+   "classified_pct": 52.1,
+   "artists_checked": 80
+  },
+  "top_categories": [
+   {
+    "category": "pop",
+    "plays": 2599,
+    "share_of_classified_pct": 52.3,
+    "share_of_year_pct": 27.3,
+    "representative_artists": [
+     "Madonna",
+     "Ariana Grande",
+     "Pabllo Vittar",
+     "Charli xcx"
+    ]
+   },
+   {
+    "category": "latino",
+    "plays": 558,
+    "share_of_classified_pct": 11.2,
+    "share_of_year_pct": 5.9,
+    "representative_artists": [
+     "ROSALÍA",
+     "Bad Bunny",
+     "Gaby Amarantos",
+     "KAROL G"
+    ]
+   },
+   {
+    "category": "música brasileira",
+    "plays": 392,
+    "share_of_classified_pct": 7.9,
+    "share_of_year_pct": 4.1,
+    "representative_artists": [
+     "Anitta",
+     "PEDRO SAMPAIO",
+     "Liniker",
+     "João Gomes"
+    ]
+   },
+   {
+    "category": "rock e alternativo",
+    "plays": 387,
+    "share_of_classified_pct": 7.8,
+    "share_of_year_pct": 4.1,
+    "representative_artists": [
+     "Milo j",
+     "Kasabian",
+     "Arctic Monkeys",
+     "The Last Shadow Puppets"
+    ]
+   },
+   {
+    "category": "R&B e soul",
+    "plays": 326,
+    "share_of_classified_pct": 6.6,
+    "share_of_year_pct": 3.4,
+    "representative_artists": [
+     "Jorja Smith",
+     "Kelela",
+     "The Weeknd",
+     "Kali Uchis"
+    ]
+   },
+   {
+    "category": "eletrônica e dance",
+    "plays": 294,
+    "share_of_classified_pct": 5.9,
+    "share_of_year_pct": 3.1,
+    "representative_artists": [
+     "Urias",
+     "PinkPantheress",
+     "Gorillaz",
+     "Sevdaliza"
+    ]
+   },
+   {
+    "category": "K-pop e J-pop",
+    "plays": 239,
+    "share_of_classified_pct": 4.8,
+    "share_of_year_pct": 2.5,
+    "representative_artists": [
+     "BLACKPINK",
+     "aespa",
+     "Lisa",
+     "Jennie"
+    ]
+   },
+   {
+    "category": "outros",
+    "plays": 99,
+    "share_of_classified_pct": 2.0,
+    "share_of_year_pct": 1.0,
+    "representative_artists": [
+     "Tyla",
+     "Amaarae"
+    ]
+   },
+   {
+    "category": "experimental e ambiente",
+    "plays": 42,
+    "share_of_classified_pct": 0.8,
+    "share_of_year_pct": 0.4,
+    "representative_artists": [
+     "FKA twigs"
+    ]
+   },
+   {
+    "category": "hip hop",
+    "plays": 29,
+    "share_of_classified_pct": 0.6,
+    "share_of_year_pct": 0.3,
+    "representative_artists": [
+     "XG",
+     "Shygirl"
+    ]
+   }
+  ],
+  "monthly_top6": [
+   {
+    "month": 1,
+    "name": "janeiro",
+    "classified": 397,
+    "by_category": {
+     "pop": 101,
+     "latino": 82,
+     "música brasileira": 81,
+     "rock e alternativo": 29,
+     "R&B e soul": 15,
+     "eletrônica e dance": 18
+    }
+   },
+   {
+    "month": 2,
+    "name": "fevereiro",
+    "classified": 453,
+    "by_category": {
+     "pop": 156,
+     "latino": 92,
+     "música brasileira": 30,
+     "rock e alternativo": 2,
+     "R&B e soul": 6,
+     "eletrônica e dance": 82
+    }
+   },
+   {
+    "month": 3,
+    "name": "março",
+    "classified": 356,
+    "by_category": {
+     "pop": 172,
+     "latino": 67,
+     "música brasileira": 20,
+     "rock e alternativo": 14,
+     "R&B e soul": 2,
+     "eletrônica e dance": 33
+    }
+   },
+   {
+    "month": 4,
+    "name": "abril",
+    "classified": 507,
+    "by_category": {
+     "pop": 257,
+     "latino": 146,
+     "música brasileira": 37,
+     "rock e alternativo": 7,
+     "R&B e soul": 3,
+     "eletrônica e dance": 26
+    }
+   },
+   {
+    "month": 5,
+    "name": "maio",
+    "classified": 335,
+    "by_category": {
+     "pop": 228,
+     "latino": 28,
+     "música brasileira": 26,
+     "rock e alternativo": 6,
+     "R&B e soul": 14,
+     "eletrônica e dance": 13
+    }
+   },
+   {
+    "month": 6,
+    "name": "junho",
+    "classified": 448,
+    "by_category": {
+     "pop": 105,
+     "latino": 42,
+     "música brasileira": 47,
+     "rock e alternativo": 172,
+     "R&B e soul": 7,
+     "eletrônica e dance": 18
+    }
+   },
+   {
+    "month": 7,
+    "name": "julho",
+    "classified": 501,
+    "by_category": {
+     "pop": 341,
+     "latino": 17,
+     "música brasileira": 4,
+     "rock e alternativo": 67,
+     "R&B e soul": 29,
+     "eletrônica e dance": 13
+    }
+   },
+   {
+    "month": 8,
+    "name": "agosto",
+    "classified": 398,
+    "by_category": {
+     "pop": 269,
+     "latino": 31,
+     "música brasileira": 40,
+     "rock e alternativo": 31,
+     "R&B e soul": 13,
+     "eletrônica e dance": 0
+    }
+   },
+   {
+    "month": 9,
+    "name": "setembro",
+    "classified": 567,
+    "by_category": {
+     "pop": 284,
+     "latino": 19,
+     "música brasileira": 6,
+     "rock e alternativo": 27,
+     "R&B e soul": 167,
+     "eletrônica e dance": 20
+    }
+   },
+   {
+    "month": 10,
+    "name": "outubro",
+    "classified": 438,
+    "by_category": {
+     "pop": 293,
+     "latino": 6,
+     "música brasileira": 27,
+     "rock e alternativo": 6,
+     "R&B e soul": 67,
+     "eletrônica e dance": 36
+    }
+   },
+   {
+    "month": 11,
+    "name": "novembro",
+    "classified": 321,
+    "by_category": {
+     "pop": 226,
+     "latino": 3,
+     "música brasileira": 48,
+     "rock e alternativo": 25,
+     "R&B e soul": 3,
+     "eletrônica e dance": 15
+    }
+   },
+   {
+    "month": 12,
+    "name": "dezembro",
+    "classified": 244,
+    "by_category": {
+     "pop": 167,
+     "latino": 25,
+     "música brasileira": 26,
+     "rock e alternativo": 1,
+     "R&B e soul": 0,
+     "eletrônica e dance": 20
+    }
+   }
+  ],
+  "by_year_equivalent": {
+   "2024": {
+    "classified": 14625,
+    "top": [
+     {
+      "category": "pop",
+      "plays": 9518,
+      "share_of_classified_pct": 65.1
+     },
+     {
+      "category": "R&B e soul",
+      "plays": 1143,
+      "share_of_classified_pct": 7.8
+     },
+     {
+      "category": "K-pop e J-pop",
+      "plays": 961,
+      "share_of_classified_pct": 6.6
+     },
+     {
+      "category": "música brasileira",
+      "plays": 913,
+      "share_of_classified_pct": 6.2
+     },
+     {
+      "category": "rock e alternativo",
+      "plays": 898,
+      "share_of_classified_pct": 6.1
+     },
+     {
+      "category": "eletrônica e dance",
+      "plays": 666,
+      "share_of_classified_pct": 4.6
+     },
+     {
+      "category": "experimental e ambiente",
+      "plays": 183,
+      "share_of_classified_pct": 1.3
+     },
+     {
+      "category": "hip hop",
+      "plays": 157,
+      "share_of_classified_pct": 1.1
+     }
+    ]
+   },
+   "2025": {
+    "classified": 9204,
+    "top": [
+     {
+      "category": "pop",
+      "plays": 4083,
+      "share_of_classified_pct": 44.4
+     },
+     {
+      "category": "K-pop e J-pop",
+      "plays": 1335,
+      "share_of_classified_pct": 14.5
+     },
+     {
+      "category": "latino",
+      "plays": 1202,
+      "share_of_classified_pct": 13.1
+     },
+     {
+      "category": "experimental e ambiente",
+      "plays": 692,
+      "share_of_classified_pct": 7.5
+     },
+     {
+      "category": "música brasileira",
+      "plays": 649,
+      "share_of_classified_pct": 7.1
+     },
+     {
+      "category": "rock e alternativo",
+      "plays": 555,
+      "share_of_classified_pct": 6.0
+     },
+     {
+      "category": "eletrônica e dance",
+      "plays": 238,
+      "share_of_classified_pct": 2.6
+     },
+     {
+      "category": "R&B e soul",
+      "plays": 200,
+      "share_of_classified_pct": 2.2
+     }
+    ]
+   },
+   "2026": {
+    "classified": 4965,
+    "top": [
+     {
+      "category": "pop",
+      "plays": 2599,
+      "share_of_classified_pct": 52.3
+     },
+     {
+      "category": "latino",
+      "plays": 558,
+      "share_of_classified_pct": 11.2
+     },
+     {
+      "category": "música brasileira",
+      "plays": 392,
+      "share_of_classified_pct": 7.9
+     },
+     {
+      "category": "rock e alternativo",
+      "plays": 387,
+      "share_of_classified_pct": 7.8
+     },
+     {
+      "category": "R&B e soul",
+      "plays": 326,
+      "share_of_classified_pct": 6.6
+     },
+     {
+      "category": "eletrônica e dance",
+      "plays": 294,
+      "share_of_classified_pct": 5.9
+     },
+     {
+      "category": "K-pop e J-pop",
+      "plays": 239,
+      "share_of_classified_pct": 4.8
+     },
+     {
+      "category": "outros",
+      "plays": 99,
+      "share_of_classified_pct": 2.0
+     }
+    ]
+   }
+  },
+  "raw_genres_top_artists": [
+   {
+    "name": "Ariana Grande",
+    "primary_genre": "pop",
+    "grouped_category": "pop",
+    "genres": [
+     {
+      "name": "pop",
+      "count": 21
+     },
+     {
+      "name": "r&b",
+      "count": 6
+     },
+     {
+      "name": "dance-pop",
+      "count": 4
+     },
+     {
+      "name": "contemporary r&b",
+      "count": 2
+     }
+    ],
+    "source_url": "https://musicbrainz.org/artist/f4fdbb4c-e4b7-47a0-b83b-d91bbfcfa387"
+   },
+   {
+    "name": "Lady Gaga",
+    "primary_genre": "pop",
+    "grouped_category": "pop",
+    "genres": [
+     {
+      "name": "pop",
+      "count": 24
+     },
+     {
+      "name": "dance-pop",
+      "count": 20
+     },
+     {
+      "name": "electropop",
+      "count": 17
+     },
+     {
+      "name": "pop rock",
+      "count": 9
+     }
+    ],
+    "source_url": "https://musicbrainz.org/artist/650e7db6-b795-4eb5-a702-5ea2fc46c848"
+   },
+   {
+    "name": "Charli xcx",
+    "primary_genre": "electropop",
+    "grouped_category": "pop",
+    "genres": [
+     {
+      "name": "electropop",
+      "count": 18
+     },
+     {
+      "name": "hyperpop",
+      "count": 13
+     },
+     {
+      "name": "dance-pop",
+      "count": 12
+     },
+     {
+      "name": "electronic",
+      "count": 11
+     }
+    ],
+    "source_url": "https://musicbrainz.org/artist/260b6184-8828-48eb-945c-bc4cb6fc34ca"
+   },
+   {
+    "name": "Billie Eilish",
+    "primary_genre": "electropop",
+    "grouped_category": "pop",
+    "genres": [
+     {
+      "name": "electropop",
+      "count": 12
+     },
+     {
+      "name": "alternative pop",
+      "count": 11
+     },
+     {
+      "name": "pop",
+      "count": 9
+     },
+     {
+      "name": "alternative r&b",
+      "count": 5
+     }
+    ],
+    "source_url": "https://musicbrainz.org/artist/f4abc0b5-3f7a-4eff-8f78-ac078dbce533"
+   },
+   {
+    "name": "FKA twigs",
+    "primary_genre": "experimental",
+    "grouped_category": "experimental e ambiente",
+    "genres": [
+     {
+      "name": "experimental",
+      "count": 8
+     },
+     {
+      "name": "avant-garde",
+      "count": 5
+     },
+     {
+      "name": "electronic",
+      "count": 5
+     },
+     {
+      "name": "trip hop",
+      "count": 5
+     }
+    ],
+    "source_url": "https://musicbrainz.org/artist/1e4e9db7-5068-4a9c-bdd0-5777e47172c8"
+   },
+   {
+    "name": "Pabllo Vittar",
+    "primary_genre": "pop",
+    "grouped_category": "pop",
+    "genres": [
+     {
+      "name": "pop",
+      "count": 2
+     },
+     {
+      "name": "dance-pop",
+      "count": 1
+     },
+     {
+      "name": "electropop",
+      "count": 1
+     }
+    ],
+    "source_url": "https://musicbrainz.org/artist/d9550ac2-7bcf-4655-a3fe-24922e254a74"
+   },
+   {
+    "name": "Bad Bunny",
+    "primary_genre": "reggaeton",
+    "grouped_category": "latino",
+    "genres": [
+     {
+      "name": "reggaeton",
+      "count": 7
+     },
+     {
+      "name": "trap latino",
+      "count": 5
+     },
+     {
+      "name": "latin",
+      "count": 3
+     },
+     {
+      "name": "hip hop",
+      "count": 1
+     }
+    ],
+    "source_url": "https://musicbrainz.org/artist/89aa5ecb-59ad-46f5-b3eb-2d424e941f19"
+   },
+   {
+    "name": "Liniker",
+    "primary_genre": "mpb",
+    "grouped_category": "música brasileira",
+    "genres": [
+     {
+      "name": "mpb",
+      "count": 1
+     },
+     {
+      "name": "soul",
+      "count": 1
+     }
+    ],
+    "source_url": "https://musicbrainz.org/artist/6c8806e3-9f74-4dd1-9fcb-63352d1ba2a0"
+   },
+   {
+    "name": "Lisa",
+    "primary_genre": "j-pop",
+    "grouped_category": "K-pop e J-pop",
+    "genres": [
+     {
+      "name": "j-pop",
+      "count": 2
+     },
+     {
+      "name": "j-rock",
+      "count": 2
+     },
+     {
+      "name": "pop rock",
+      "count": 1
+     }
+    ],
+    "source_url": "https://musicbrainz.org/artist/85d76093-9865-4605-97fa-8c910929d366"
+   },
+   {
+    "name": "Kali Uchis",
+    "primary_genre": "alternative r&b",
+    "grouped_category": "R&B e soul",
+    "genres": [
+     {
+      "name": "alternative r&b",
+      "count": 1
+     },
+     {
+      "name": "latin pop",
+      "count": 1
+     },
+     {
+      "name": "neo soul",
+      "count": 1
+     },
+     {
+      "name": "r&b",
+      "count": 1
+     }
+    ],
+    "source_url": "https://musicbrainz.org/artist/d0c7656d-8169-4f77-9dbe-b8f24e40105d"
+   },
+   {
+    "name": "Jennie",
+    "primary_genre": "k-pop",
+    "grouped_category": "K-pop e J-pop",
+    "genres": [
+     {
+      "name": "k-pop",
+      "count": 4
+     },
+     {
+      "name": "hip hop",
+      "count": 2
+     },
+     {
+      "name": "pop",
+      "count": 2
+     },
+     {
+      "name": "dance",
+      "count": 1
+     }
+    ],
+    "source_url": "https://musicbrainz.org/artist/779351de-0da5-4943-928b-495a3c40e8c0"
+   },
+   {
+    "name": "Arctic Monkeys",
+    "primary_genre": "indie rock",
+    "grouped_category": "rock e alternativo",
+    "genres": [
+     {
+      "name": "indie rock",
+      "count": 20
+     },
+     {
+      "name": "alternative rock",
+      "count": 10
+     },
+     {
+      "name": "garage rock revival",
+      "count": 8
+     },
+     {
+      "name": "post-punk revival",
+      "count": 8
+     }
+    ],
+    "source_url": "https://musicbrainz.org/artist/ada7a83c-e3e1-40f1-93f9-3e73dbc9298a"
+   },
+   {
+    "name": "Miley Cyrus",
+    "primary_genre": "pop",
+    "grouped_category": "pop",
+    "genres": [
+     {
+      "name": "pop",
+      "count": 17
+     },
+     {
+      "name": "pop rock",
+      "count": 9
+     },
+     {
+      "name": "rock",
+      "count": 8
+     },
+     {
+      "name": "dance-pop",
+      "count": 3
+     }
+    ],
+    "source_url": "https://musicbrainz.org/artist/7e9bd05a-117f-4cce-87bc-e011527a8b18"
+   },
+   {
+    "name": "Anitta",
+    "primary_genre": "funk",
+    "grouped_category": "música brasileira",
+    "genres": [
+     {
+      "name": "funk",
+      "count": 4
+     },
+     {
+      "name": "pop",
+      "count": 3
+     },
+     {
+      "name": "latin",
+      "count": 2
+     },
+     {
+      "name": "latin pop",
+      "count": 2
+     }
+    ],
+    "source_url": "https://musicbrainz.org/artist/d606b860-cc03-4959-a3fd-3a24bccf2560"
+   },
+   {
+    "name": "Totô de Babalong",
+    "primary_genre": null,
+    "grouped_category": "sem classificação",
+    "genres": [],
+    "source_url": "https://musicbrainz.org/artist/ce3a559b-364e-41f1-8b95-5816e921cb15"
+   },
+   {
+    "name": "Madonna",
+    "primary_genre": "pop",
+    "grouped_category": "pop",
+    "genres": [
+     {
+      "name": "pop",
+      "count": 33
+     },
+     {
+      "name": "dance-pop",
+      "count": 14
+     },
+     {
+      "name": "art pop",
+      "count": 7
+     },
+     {
+      "name": "electropop",
+      "count": 6
+     }
+    ],
+    "source_url": "https://musicbrainz.org/artist/79239441-bfd5-4981-a70c-55c3f15c1287"
+   },
+   {
+    "name": "The Last Shadow Puppets",
+    "primary_genre": "indie rock",
+    "grouped_category": "rock e alternativo",
+    "genres": [
+     {
+      "name": "indie rock",
+      "count": 3
+     },
+     {
+      "name": "baroque pop",
+      "count": 1
+     },
+     {
+      "name": "chamber pop",
+      "count": 1
+     },
+     {
+      "name": "rock",
+      "count": 1
+     }
+    ],
+    "source_url": "https://musicbrainz.org/artist/8a3e1c4f-59a8-457a-826c-fe961419a8ae"
+   },
+   {
+    "name": "ROSALÍA",
+    "primary_genre": "flamenco",
+    "grouped_category": "latino",
+    "genres": [
+     {
+      "name": "flamenco",
+      "count": 5
+     },
+     {
+      "name": "reggaeton",
+      "count": 3
+     },
+     {
+      "name": "flamenco pop",
+      "count": 2
+     },
+     {
+      "name": "latin",
+      "count": 2
+     }
+    ],
+    "source_url": "https://musicbrainz.org/artist/25f3abd9-63b5-471a-bd25-feb9672dfa11"
+   },
+   {
+    "name": "Beyoncé",
+    "primary_genre": "pop",
+    "grouped_category": "pop",
+    "genres": [
+     {
+      "name": "pop",
+      "count": 20
+     },
+     {
+      "name": "r&b",
+      "count": 16
+     },
+     {
+      "name": "contemporary r&b",
+      "count": 8
+     },
+     {
+      "name": "pop rap",
+      "count": 8
+     }
+    ],
+    "source_url": "https://musicbrainz.org/artist/859d0860-d480-4efd-970c-c05d5f1776b8"
+   },
+   {
+    "name": "Dua Lipa",
+    "primary_genre": "dance-pop",
+    "grouped_category": "pop",
+    "genres": [
+     {
+      "name": "dance-pop",
+      "count": 10
+     },
+     {
+      "name": "pop",
+      "count": 10
+     },
+     {
+      "name": "contemporary r&b",
+      "count": 6
+     },
+     {
+      "name": "electropop",
+      "count": 6
+     }
+    ],
+    "source_url": "https://musicbrainz.org/artist/6f1a58bf-9b1b-49cf-a44a-6cefad7ae04f"
+   }
+  ]
+ }
+}

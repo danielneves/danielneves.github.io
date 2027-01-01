@@ -3,25 +3,141 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#111111">
-<meta name="description" content="Meu 2026 em música: um ano de scrobbles, descobertas e obsessões. Wrapped pessoal baseado no Last.fm.">
-<title>Meu 2026 em música — Daniel Neves</title>
+<meta name="description" content="Meu 2026 em música: 9.524 scrobbles, rankings, descobertas e obsessões. Retrospectiva pessoal baseada no Last.fm, com dados até 21 de dezembro de 2026.">
+<meta property="og:title" content="Meu 2026 em música: Daniel Neves">
+<meta property="og:description" content="Madonna, Ariana, Totô de Babalong, Pabllo Vittar e Milo j. O ano em que cada mês teve uma era.">
+<meta property="og:type" content="website">
+<title>Meu 2026 em música: Daniel Neves</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#101010;--fg:#f7f5f5;--muted:#b9b1b1;--lime:#d51027;--pink:#ff3348;--purple:#8f0d20;--orange:#ff6b72}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font-family:"DM Sans",sans-serif}a{color:inherit}.top{position:fixed;z-index:20;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;mix-blend-mode:difference}.top a{text-decoration:none;font-size:12px;letter-spacing:.12em;text-transform:uppercase}.top .back{opacity:.7}.progress{height:3px;position:fixed;z-index:30;top:0;left:0;width:0;background:var(--lime);transition:width .25s}
-main{overflow:hidden}.slide{min-height:100svh;padding:110px max(7vw,24px) 90px;display:flex;flex-direction:column;justify-content:center;position:relative;isolation:isolate}.slide:after{content:"";position:absolute;inset:0;z-index:-1;opacity:.16;pointer-events:none;background-image:radial-gradient(#fff 0.55px,transparent .55px);background-size:5px 5px;mask-image:linear-gradient(transparent,black 20%,black 80%,transparent)}
-.kicker,.eyebrow{font:11px "DM Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}h1,h2,p{margin-top:0}.hero{background:radial-gradient(ellipse at 75% 35%,#8f0d20 0,transparent 37%),linear-gradient(140deg,#141414 5%,#3a1018 55%,#9d1025 120%)}.hero h1{font-size:clamp(64px,13vw,190px);line-height:.78;letter-spacing:-.095em;max-width:1100px;margin:42px 0 32px}.hero h1 em{font-family:"Instrument Serif",serif;font-weight:400;letter-spacing:-.055em;color:var(--lime)}.hero .sub{font-size:clamp(16px,2vw,22px);max-width:470px;color:#e6dfea;line-height:1.5}.hero .year{position:absolute;right:7vw;bottom:8vh;font:clamp(70px,15vw,210px) "DM Mono",monospace;letter-spacing:-.12em;color:#ffffff20}
-.big-number{font-size:clamp(76px,17vw,230px);font-weight:800;letter-spacing:-.1em;line-height:.9;color:var(--lime);margin:28px 0}.big-label{font-size:clamp(20px,3vw,34px);max-width:720px;line-height:1.2}.aside{color:var(--muted);font-size:13px;line-height:1.6;max-width:650px;margin-top:22px}
-.stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:48px;max-width:900px}.stat{padding:22px;border:1px solid #ffffff24;background:#ffffff0a;border-radius:16px}.stat strong{display:block;font-size:clamp(26px,4vw,48px);letter-spacing:-.06em}.stat span{font:10px "DM Mono",monospace;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
-.months{display:grid;grid-template-columns:repeat(12,1fr);align-items:end;gap:clamp(4px,1vw,12px);height:280px;margin:48px 0 12px;max-width:1100px}.month{height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:10px}.bar{width:100%;max-width:56px;min-height:4px;background:linear-gradient(180deg,var(--lime),#70ad00);border-radius:7px 7px 2px 2px;position:relative}.bar.peak{background:linear-gradient(180deg,var(--pink),#9b3c83)}.month label{font:10px "DM Mono",monospace;color:var(--muted)}.month small{font:9px "DM Mono",monospace;color:#aaa;white-space:nowrap}
-.rank-list{display:grid;gap:12px;max-width:850px;margin-top:36px}.rank{display:grid;grid-template-columns:40px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #ffffff20}.rank .n{font:18px "DM Mono",monospace;color:var(--lime)}.rank strong{font-size:clamp(16px,2vw,23px);display:block}.rank small{color:var(--muted);font-size:12px}.rank .count{font:13px "DM Mono",monospace;color:var(--muted)}
-.albums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:38px;max-width:950px}.album{background:#ffffff0d;border:1px solid #ffffff1c;border-radius:14px;padding:12px;min-width:0}.album img,.cover{width:100%;aspect-ratio:1;object-fit:cover;background:linear-gradient(135deg,#533e77,#d14f8a);border-radius:8px}.album .cover{display:grid;place-items:center;font-size:48px;font-weight:800;color:#ffffff80}.album strong{display:block;font-size:15px;margin-top:12px;line-height:1.2}.album small{display:block;color:var(--muted);font-size:12px;margin-top:5px}.album .plays{font:11px "DM Mono",monospace;color:var(--lime);margin-top:12px}
-.track-cloud{display:flex;flex-wrap:wrap;gap:10px;margin-top:38px;max-width:1000px}.track{border:1px solid #ffffff30;border-radius:100px;padding:12px 17px;background:#ffffff0b}.track b{font-size:14px}.track small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
-.callout{padding:clamp(24px,5vw,55px);border-radius:24px;background:linear-gradient(135deg,#3a1018,#861326 60%,#d51027);max-width:900px;margin-top:36px}.callout p{font-family:"Instrument Serif",serif;font-size:clamp(30px,5vw,62px);line-height:1.02;margin:0}.callout strong{color:var(--lime);font-weight:400}
-.footer-slide{background:radial-gradient(ellipse at 20% 30%,#65101c 0,transparent 40%),#111}.footer-slide h2{font-size:clamp(60px,12vw,160px);letter-spacing:-.09em;line-height:.82;margin:30px 0}.footer-slide h2 em{font-family:"Instrument Serif",serif;font-weight:400;color:var(--lime)}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}.btn{border:1px solid #ffffff55;padding:13px 18px;border-radius:100px;text-decoration:none;font-size:12px;letter-spacing:.06em;text-transform:uppercase;background:#ffffff0b;cursor:pointer}.btn.primary{background:var(--lime);color:#151515;border-color:var(--lime);font-weight:800}
-.controls{position:fixed;right:22px;bottom:22px;z-index:25;display:flex;gap:8px}.controls button{border:1px solid #ffffff55;background:#171717cc;color:white;border-radius:50%;width:42px;height:42px;font-size:18px;cursor:pointer}.controls button:disabled{opacity:.3}.note{font:10px "DM Mono",monospace;letter-spacing:.08em;color:#aaa;margin-top:30px;line-height:1.6}.loading{padding:20vh 8vw;font-size:18px;color:var(--muted)}
-@media(max-width:650px){.slide{padding:95px 22px 100px;min-height:100svh}.top{padding:15px 20px}.stat-grid{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}.months{height:220px;gap:3px}.month small{display:none}.month label{font-size:8px;transform:rotate(-45deg);transform-origin:center top;margin-top:8px}.albums{gap:8px}.album{padding:8px}.album strong{font-size:12px}.rank{grid-template-columns:28px 1fr auto;gap:8px}.rank .count{font-size:11px}.controls{right:12px;bottom:12px}.hero .year{bottom:10vh}.big-number{font-size:clamp(70px,22vw,130px)}}
+:root{color-scheme:dark;--bg:#101010;--fg:#f7f5ef;--muted:#b9b6ae;--lime:#c6ff00;--pink:#ff5ca8;--purple:#8b6cff;--orange:#ff9d45;--cyan:#4dd8ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font-family:"DM Sans",sans-serif;overflow-x:hidden}a{color:inherit}
+.top{position:fixed;z-index:20;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;mix-blend-mode:difference}
+.top a{text-decoration:none;font-size:12px;letter-spacing:.12em;text-transform:uppercase}.top .back{opacity:.75}
+.progress{height:3px;position:fixed;z-index:30;top:0;left:0;width:0;background:var(--lime);transition:width .25s}
+main{overflow:hidden}.slide{min-height:100svh;padding:110px max(7vw,24px) 100px;display:flex;flex-direction:column;justify-content:center;position:relative;isolation:isolate}
+.slide:after{content:"";position:absolute;inset:0;z-index:-1;opacity:.14;pointer-events:none;background-image:radial-gradient(#fff .55px,transparent .55px);background-size:5px 5px;mask-image:linear-gradient(transparent,black 20%,black 80%,transparent)}
+.slide.tint-pink{background:radial-gradient(ellipse at 85% 15%,#5c1f42 0,transparent 45%)}
+.slide.tint-purple{background:radial-gradient(ellipse at 10% 85%,#33245e 0,transparent 48%)}
+.slide.tint-lime{background:radial-gradient(ellipse at 90% 90%,#2e4307 0,transparent 45%)}
+.kicker{font:11px "DM Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+h1,h2,p{margin-top:0}h2{font-size:clamp(40px,7.5vw,88px);letter-spacing:-.075em;line-height:.92;margin:26px 0 8px;max-width:1000px}
+h2 em{font-family:"Instrument Serif",serif;font-weight:400;color:var(--lime)}
+h2 em.pink{color:var(--pink)}h2 em.orange{color:var(--orange)}h2 em.cyan{color:var(--cyan)}
+.hero{background:radial-gradient(ellipse at 75% 35%,#7145a6 0,transparent 37%),linear-gradient(140deg,#141414 5%,#30204d 55%,#a62d68 120%)}
+.hero h1{font-size:clamp(64px,13vw,190px);line-height:.78;letter-spacing:-.095em;max-width:1100px;margin:42px 0 32px}
+.hero h1 em{font-family:"Instrument Serif",serif;font-weight:400;letter-spacing:-.055em;color:var(--lime)}
+.sub{font-size:clamp(16px,2vw,22px);max-width:560px;color:#e6dfea;line-height:1.5}
+.hero .year{position:absolute;right:7vw;bottom:8vh;font:clamp(70px,15vw,210px) "DM Mono",monospace;letter-spacing:-.12em;color:#ffffff20}
+.coverage{display:inline-block;margin-top:26px;border:1px solid #ffffff44;border-radius:100px;padding:9px 15px;font:11px "DM Mono",monospace;letter-spacing:.06em;color:#fff}
+.big-number{font-size:clamp(76px,17vw,230px);font-weight:800;letter-spacing:-.1em;line-height:.9;color:var(--lime);margin:28px 0}
+.big-label{font-size:clamp(20px,3vw,34px);max-width:760px;line-height:1.2}
+.aside{color:var(--muted);font-size:14px;line-height:1.65;max-width:700px;margin-top:24px}
+.note{font:10px "DM Mono",monospace;letter-spacing:.07em;color:#aaa;margin-top:28px;line-height:1.7;max-width:760px;text-transform:uppercase}
+.stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:44px;max-width:960px}
+.stat{padding:22px;border:1px solid #ffffff24;background:#ffffff0a;border-radius:16px}
+.stat strong{display:block;font-size:clamp(26px,4vw,46px);letter-spacing:-.06em;line-height:1}
+.stat span{display:block;font:10px "DM Mono",monospace;color:var(--muted);letter-spacing:.09em;text-transform:uppercase;margin-top:9px;line-height:1.5}
+.years{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:42px;max-width:1050px}
+.year-card{border:1px solid #ffffff24;background:#ffffff08;border-radius:18px;padding:24px}
+.year-card.now{border-color:var(--lime);background:linear-gradient(160deg,#c6ff0018,#ffffff06)}
+.year-card .y{font:13px "DM Mono",monospace;letter-spacing:.14em;color:var(--muted)}
+.year-card .total{font-size:clamp(38px,5vw,62px);font-weight:800;letter-spacing:-.07em;line-height:1;margin:14px 0 4px}
+.year-card.now .total{color:var(--lime)}
+.year-card dl{margin:18px 0 0;display:grid;gap:9px;font-size:13px}
+.year-card dt{font:9px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.year-card dd{margin:2px 0 0;line-height:1.35}
+.mini-bars{display:flex;align-items:end;gap:3px;height:52px;margin-top:18px}
+.mini-bars i{flex:1;background:#ffffff38;border-radius:3px 3px 0 0;min-height:3px}
+.year-card.now .mini-bars i{background:var(--lime)}
+.rank-list{display:grid;gap:2px;max-width:920px;margin-top:34px}
+.rank{display:grid;grid-template-columns:44px 54px 1fr auto;gap:16px;align-items:center;padding:11px 0;border-bottom:1px solid #ffffff1c}
+.rank .n{font:17px "DM Mono",monospace;color:var(--lime)}
+.rank img,.rank .ph{width:54px;height:54px;object-fit:cover;border-radius:9px;background:linear-gradient(135deg,#533e77,#d14f8a)}
+.rank .ph{display:grid;place-items:center;font-weight:800;color:#ffffff90}
+.rank strong{font-size:clamp(16px,2.2vw,24px);display:block;line-height:1.1}
+.rank small{color:var(--muted);font-size:12px;display:block;margin-top:3px;line-height:1.45}
+.rank .count{text-align:right;font:13px "DM Mono",monospace;color:var(--muted);white-space:nowrap}
+.rank .count b{display:block;color:var(--fg);font-size:17px}
+.spark{width:150px;height:34px;display:block;margin-top:6px}
+.spark polyline{fill:none;stroke:var(--lime);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.spark circle{fill:var(--pink)}
+.albums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:38px;max-width:1100px}
+.album{background:#ffffff0d;border:1px solid #ffffff1c;border-radius:14px;padding:11px;min-width:0}
+.album img,.album .ph{width:100%;aspect-ratio:1;object-fit:cover;background:linear-gradient(135deg,#533e77,#d14f8a);border-radius:8px}
+.album .ph{display:grid;place-items:center;font-size:40px;font-weight:800;color:#ffffff80}
+.album strong{display:block;font-size:14px;margin-top:11px;line-height:1.2}
+.album small{display:block;color:var(--muted);font-size:12px;margin-top:4px;line-height:1.4}
+.album .plays{font:10px "DM Mono",monospace;color:var(--lime);margin-top:10px;line-height:1.6}
+.months-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:38px;max-width:1150px}
+.month-card{border:1px solid #ffffff20;background:#ffffff07;border-radius:16px;padding:18px;min-width:0}
+.month-card.peak{border-color:var(--pink);background:linear-gradient(160deg,#ff5ca81c,#ffffff05)}
+.month-card .m{font:11px "DM Mono",monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.month-card .m b{color:var(--fg)}
+.month-card h3{margin:14px 0 2px;font-size:19px;letter-spacing:-.03em;line-height:1.12}
+.month-card p{color:var(--muted);font-size:12.5px;line-height:1.55;margin:8px 0 0}
+.month-card p b{color:var(--fg);font-weight:600}
+.month-bar{height:6px;background:#ffffff18;border-radius:99px;margin-top:14px;overflow:hidden}
+.month-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--pink));border-radius:99px;width:0;transition:width 1s ease}
+.inview .month-bar i{width:var(--w)}
+.genre-rows{display:grid;gap:13px;max-width:920px;margin-top:38px}
+.genre-row{display:grid;grid-template-columns:minmax(150px,240px) 1fr 92px;gap:16px;align-items:center}
+.genre-row strong{font-size:16px;line-height:1.15}.genre-row small{display:block;color:var(--muted);font-size:11.5px;margin-top:3px;line-height:1.4}
+.gbar{height:26px;background:#ffffff12;border-radius:7px;overflow:hidden}
+.gbar i{display:block;height:100%;width:0;border-radius:7px;transition:width 1.1s ease}
+.inview .gbar i{width:var(--w)}
+.genre-row .gv{font:12px "DM Mono",monospace;color:var(--muted);text-align:right}
+.stack{display:flex;align-items:end;gap:6px;height:190px;margin-top:40px;max-width:1000px}
+.stack-col{flex:1;display:flex;flex-direction:column;justify-content:end;height:100%;gap:8px;min-width:0}
+.stack-bar{display:flex;flex-direction:column-reverse;border-radius:6px 6px 0 0;overflow:hidden}
+.stack-bar i{display:block}
+.stack-col label{font:9px "DM Mono",monospace;color:var(--muted);text-align:center;text-transform:uppercase}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:18px;font:11px "DM Mono",monospace;color:var(--muted)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px;max-width:1100px}
+.card{border:1px solid #ffffff22;background:#ffffff08;border-radius:18px;padding:24px}
+.card .tag{font:10px "DM Mono",monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--orange)}
+.card h3{font-size:clamp(21px,2.6vw,30px);letter-spacing:-.04em;line-height:1.05;margin:14px 0 10px}
+.card p{color:var(--muted);font-size:14px;line-height:1.6;margin:0}
+.card p b{color:var(--fg)}
+.callout{padding:clamp(24px,5vw,55px);border-radius:24px;background:linear-gradient(135deg,#35234e,#632d64 60%,#b14c70);max-width:950px;margin-top:38px}
+.callout p{font-family:"Instrument Serif",serif;font-size:clamp(28px,4.6vw,54px);line-height:1.05;margin:0}
+.callout strong{color:var(--lime);font-weight:400}
+.hours{display:flex;align-items:end;gap:3px;height:200px;max-width:1000px;margin-top:42px}
+.hours .h{flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:8px;height:100%}
+.hours i{width:100%;background:linear-gradient(180deg,var(--cyan),#1d5f78);border-radius:5px 5px 0 0;min-height:3px}
+.hours .h.peak i{background:linear-gradient(180deg,var(--lime),#5d7d00)}
+.hours label{font:9px "DM Mono",monospace;color:var(--muted)}
+.evo{display:grid;gap:0;max-width:920px;margin-top:34px}
+.evo-row{display:grid;grid-template-columns:minmax(150px,1fr) repeat(3,86px);gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #ffffff1a;font-size:15px}
+.evo-row.head{font:10px "DM Mono",monospace;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.evo-row .v{font:14px "DM Mono",monospace;text-align:right;color:var(--muted)}
+.evo-row .v.now{color:var(--lime);font-weight:700}
+.footer-slide{background:radial-gradient(ellipse at 20% 30%,#3b5c19 0,transparent 40%),#111}
+.footer-slide h2{font-size:clamp(56px,11vw,150px)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.btn{border:1px solid #ffffff55;padding:13px 18px;border-radius:100px;text-decoration:none;font-size:12px;letter-spacing:.06em;text-transform:uppercase;background:#ffffff0b;cursor:pointer;color:var(--fg);font-family:inherit}
+.btn.primary{background:var(--lime);color:#151515;border-color:var(--lime);font-weight:800}
+.controls{position:fixed;right:22px;bottom:22px;z-index:25;display:flex;gap:8px}
+.controls button{border:1px solid #ffffff55;background:#171717cc;color:white;border-radius:50%;width:44px;height:44px;font-size:18px;cursor:pointer}
+.controls button:disabled{opacity:.3}
+.counter{position:fixed;left:22px;bottom:30px;z-index:25;font:11px "DM Mono",monospace;color:#ffffffaa;letter-spacing:.12em;mix-blend-mode:difference}
+.loading{padding:20vh 8vw;font-size:18px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(20px);background:var(--lime);color:#151515;font-weight:700;font-size:14px;padding:12px 20px;border-radius:100px;opacity:0;pointer-events:none;transition:.3s;z-index:40}
+.toast.show{opacity:1;transform:translateX(-50%)}
+@media(max-width:900px){.albums{grid-template-columns:repeat(3,minmax(0,1fr))}.months-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:1fr 1fr}.years{grid-template-columns:1fr}}
+@media(max-width:650px){
+.slide{padding:95px 22px 110px}.top{padding:15px 20px}
+.stat-grid{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}
+.albums{grid-template-columns:1fr 1fr;gap:9px}.album{padding:9px}
+.months-grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr}
+.rank{grid-template-columns:30px 46px 1fr auto;gap:11px}.rank img,.rank .ph{width:46px;height:46px}
+.spark{width:110px}.genre-row{grid-template-columns:1fr 70px}.genre-row .gbar{grid-column:1/-1;order:3}
+.evo-row{grid-template-columns:minmax(110px,1fr) repeat(3,58px);gap:7px;font-size:13px}
+.controls{right:12px;bottom:12px}.counter{left:14px;bottom:24px}.hero .year{bottom:10vh}
+.big-number{font-size:clamp(70px,22vw,130px)}.hours{gap:2px;height:160px}.hours label{font-size:7px}
+}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
@@ -29,66 +145,247 @@ main{overflow:hidden}.slide{min-height:100svh;padding:110px max(7vw,24px) 90px;d
 <div class="progress" id="progress"></div>
 <nav class="top"><a href="./" class="back">← arquivo pessoal</a><a href="https://www.last.fm/user/danielnbl" target="_blank" rel="noopener">LAST.FM ↗</a></nav>
 <div id="app"><div class="loading">Carregando seu ano em música…</div></div>
+<div class="counter" id="counter"></div>
 <div class="controls"><button id="prev" aria-label="Tela anterior">←</button><button id="next" aria-label="Próxima tela">→</button></div>
+<div class="toast" id="toast">Resumo copiado</div>
 <script>
 (async()=>{
 const app=document.getElementById("app");
 const fmt=n=>new Intl.NumberFormat("pt-BR").format(n);
-const monthNames=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
-const get=async p=>{const r=await fetch(p);if(!r.ok)throw Error("Não foi possível carregar "+p);return r.json()};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pctBR=n=>String(n).replace(".",",")+"%";
+const monthShort=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+const genreColors=["#c6ff00","#ff5ca8","#8b6cff","#ff9d45","#4dd8ff","#ffd84d","#7dff9a","#ff7d6b","#b9b6ae","#5c7dff"];
 try{
- const index=await get("./lastfm/index.json");
- const snaps=await Promise.all(index.months.map(m=>get("./lastfm/"+m.file)));
- const archive=await get("./lastfm/plays.json");
- const plays=archive.plays||[];
- const total=snaps.reduce((s,m)=>s+(m.tracked_plays||0),0);
- const peak=snaps.reduce((a,b)=>a.tracked_plays>b.tracked_plays?a:b);
- const avg=Math.round(total/365);
- const artists={},albums={},tracks={};
- snaps.forEach(s=>(s.albums||[]).forEach(a=>{
-  const ak=a.artist+"|||"+a.name;
-  if(!albums[ak])albums[ak]={artist:a.artist,name:a.name,count:0,months:0,image:a.image||""};
-  albums[ak].count+=a.play_count;albums[ak].months++;
-  if(!artists[a.artist])artists[a.artist]={name:a.artist,count:0,albums:0};
-  artists[a.artist].count+=a.play_count;artists[a.artist].albums++;
- }));
- plays.forEach(p=>{
-  const k=p.artist+"|||"+p.track;
-  if(!tracks[k])tracks[k]={artist:p.artist,name:p.track,count:0};
-  tracks[k].count++;
- });
- const topArtists=Object.values(artists).sort((a,b)=>b.count-a.count).slice(0,8);
- const topAlbums=Object.values(albums).sort((a,b)=>b.count-a.count).slice(0,3);
- const topTracks=Object.values(tracks).sort((a,b)=>b.count-a.count).slice(0,8);
- const dateRange=plays.length?[plays.map(p=>p.played_at).sort()[0],plays.map(p=>p.played_at).sort().at(-1)]:[];
- const dateLabel=dateRange.length?dateRange.map(d=>new Intl.DateTimeFormat("pt-BR",{day:"2-digit",month:"short"}).format(new Date(d))).join("–"):"sem datas";
- const peakName=new Date(2026,peak.month-1,1).toLocaleDateString("pt-BR",{month:"long"});
- const slide=(cls,kicker,title,body)=>'<section class="slide '+cls+'"><div class="kicker">'+kicker+'</div>'+title+body+'</section>';
- let out='';
- out+=slide("hero","DANIEL NEVES · LAST.FM WRAPPED 2026",'<h1>Seu ano.<br><em>Seu som.</em></h1>','<p class="sub">Do repeat sem culpa às descobertas que entraram na rotação. Aqui está a trilha sonora do seu 2026.</p><div class="year">2026</div>');
- out+=slide("","01 / O TAMANHO DO ANO",'<div class="big-number">'+fmt(total)+'</div>','<p class="big-label">reproduções registradas ao longo do ano.</p><div class="stat-grid"><div class="stat"><strong>'+fmt(avg)+'</strong><span>por dia · média anual</span></div><div class="stat"><strong>'+fmt(Math.round(total/12))+'</strong><span>por mês · média simples</span></div><div class="stat"><strong>'+fmt(plays.length)+'</strong><span>faixas no arquivo recente</span></div></div><p class="aside">O total anual vem dos snapshots mensais calculados a partir do backup completo. O arquivo incremental de faixas disponível nesta publicação cobre apenas '+dateLabel+'; ele não representa todas as músicas ouvidas no ano.</p>');
- let bars='<div class="months">'+snaps.map(s=>'<div class="month"><small>'+fmt(s.tracked_plays)+'</small><div class="bar '+(s.month===peak.month?'peak':'')+'" style="height:'+Math.max(4,s.tracked_plays/Math.max(...snaps.map(x=>x.tracked_plays))*100)+'%"></div><label>'+monthNames[s.month-1]+'</label></div>').join("")+'</div>';
- out+=slide("","02 / QUANDO O REPEAT PEGOU",'<h2 style="font-size:clamp(38px,7vw,86px);letter-spacing:-.07em;line-height:.95">Seu mês mais<br><em style="font-family:Instrument Serif;color:var(--pink);font-weight:400">barulhento.</em></h2>',bars+'<p class="big-label"><strong>'+peakName+'</strong> liderou com <strong>'+fmt(peak.tracked_plays)+'</strong> reproduções.</p><p class="aside">Dezembro está parcial (dados até 19/12). Por isso, não entra numa comparação direta de mês cheio.</p>');
- out+=slide("","03 / ARTISTAS EM ROTAÇÃO",'<h2 style="font-size:clamp(42px,8vw,92px);letter-spacing:-.08em;line-height:.9">Os nomes que<br><em style="font-family:Instrument Serif;color:var(--lime);font-weight:400">voltaram sempre.</em></h2>','<div class="rank-list">'+topArtists.slice(0,6).map((a,i)=>'<div class="rank"><span class="n">0'+(i+1)+'</span><div><strong>'+a.name+'</strong><small>'+a.albums+' álbuns no Top 3 mensal</small></div><span class="count">'+fmt(a.count)+'</span></div>').join("")+'</div><p class="note">RANKING PARCIAL: soma das reproduções dos álbuns que apareceram no Top 3 de cada mês. Não é o total anual completo de cada artista.</p>');
- out+=slide("","04 / ÁLBUNS QUE MARCARAM O ANO",'<h2 style="font-size:clamp(42px,8vw,92px);letter-spacing:-.08em;line-height:.9">No repeat.<br><em style="font-family:Instrument Serif;color:var(--pink);font-weight:400">No regrets.</em></h2>','<div class="albums">'+topAlbums.map((a,i)=>'<article class="album">'+(a.image?'<img src="'+a.image+'" alt="" loading="lazy">':'<div class="cover">'+(i+1)+'</div>')+'<strong>'+a.name+'</strong><small>'+a.artist+'</small><div class="plays">'+fmt(a.count)+' plays · '+a.months+' meses no Top 3</div></article>').join("")+'</div><p class="note">Contagem acumulada nos snapshots mensais do Top 3 de álbuns.</p>');
- const monthlyLeaders=snaps.map(s=>({month:s.month,plays:s.tracked_plays,album:(s.albums||[])[0]}));
- out+=slide("","05 / UM ANO, DOZE DISCOS EM DESTAQUE",'<h2 style="font-size:clamp(40px,7vw,82px);letter-spacing:-.08em;line-height:.9">Todo mês<br><em style="font-family:Instrument Serif;color:var(--lime);font-weight:400">teve um protagonista.</em></h2>','<div class="rank-list">'+monthlyLeaders.map(m=>'<div class="rank"><span class="n">'+monthNames[m.month-1].toUpperCase()+'</span><div><strong>'+(m.album?m.album.name:'Sem dado')+'</strong><small>'+(m.album?m.album.artist:'')+' · álbum #1 do mês</small></div><span class="count">'+(m.album?fmt(m.album.play_count):'—')+' plays</span></div>').join("")+'</div><p class="aside">O destaque mensal é o álbum que ficou em primeiro no ranking daquele mês. O artista indicado é o intérprete desse álbum, não necessariamente o artista com maior soma de reproduções no mês.</p>');
- out+=slide("","06 / O QUE SAIU DO PADRÃO",'<h2 style="font-size:clamp(42px,8vw,92px);letter-spacing:-.08em;line-height:.9">Plot twists<br><em style="font-family:Instrument Serif;color:var(--orange);font-weight:400">da sua rotação.</em></h2>','<div class="stat-grid"><div class="stat"><strong>SET</strong><span>mês mais intenso · '+fmt(peak.tracked_plays)+' plays</span></div><div class="stat"><strong>JUL</strong><span>Madonna · CONFESSIONS II · 199 plays</span></div><div class="stat"><strong>JUN</strong><span>Milo j · La Vida Era Más Corta · 148 plays</span></div></div><div class="callout"><p>Seu ano não foi uma linha reta: <strong>Pedro Sampaio</strong> abriu janeiro, <strong>Madonna</strong> tomou julho, e <strong>Pabllo Vittar</strong> fechou o ano no topo de outubro, novembro e dezembro.</p></div><p class="aside">Os picos de julho e agosto também chamam atenção: um álbum concentrou 199 e 169 reproduções, respectivamente. São sinais de escuta concentrada, não necessariamente mudanças permanentes de gosto.</p>');
- out+=slide("","07 / GÊNEROS E ESTILOS",'<h2 style="font-size:clamp(42px,8vw,92px);letter-spacing:-.08em;line-height:.9">Seu mapa<br><em style="font-family:Instrument Serif;color:var(--pink);font-weight:400">sonoro.</em></h2>','<div class="callout"><p>Pop, música brasileira, pop alternativo e R&B aparecem como pistas fortes nos nomes e álbuns do seu Top 3 mensal — mas isso ainda não é uma medição de gêneros.</p></div><p class="aside">Os snapshots guardam artista, álbum e contagem, mas não trazem tags de gênero nem o histórico completo de faixas. Para calcular percentuais por estilo sem classificar artistas no chute, precisamos enriquecer os dados com tags do Last.fm ou uma taxonomia musical validada.</p>');
- out+=slide("","08 / AS FAIXAS QUE APARECEM NO RECORTE",'<h2 style="font-size:clamp(40px,7vw,82px);letter-spacing:-.08em;line-height:.9">Pequena amostra.<br><em style="font-family:Instrument Serif;color:var(--orange);font-weight:400">Grande replay.</em></h2>','<div class="track-cloud">'+topTracks.slice(0,8).map(t=>'<div class="track"><b>'+t.name+'</b><small>'+t.artist+' · '+t.count+' plays</small></div>').join("")+'</div><p class="aside">Estas são as faixas mais repetidas no arquivo incremental disponível ('+fmt(plays.length)+' scrobbles entre '+dateLabel+'), não o Top músicas de 2026. O backup anual consolidado guardado no site contém rankings de álbuns por mês, mas não o detalhe de todas as faixas.</p>');
- const first=topAlbums[0]||{name:"seus favoritos",artist:""};
- out+=slide("","09 / LEITURA DO SEU ANO",'<h2 style="font-size:clamp(48px,9vw,110px);letter-spacing:-.09em;line-height:.88">A trilha<br><em style="font-family:Instrument Serif;color:var(--lime);font-weight:400">não mente.</em></h2>','<div class="callout"><p>Se 2026 tivesse um <strong>crédito de encerramento</strong>, '+first.artist+' estaria na tela — e “'+first.name+'” tocaria enquanto sobem os nomes.</p></div><p class="aside">O ano teve pico em '+peakName+', e os álbuns mais persistentes foram aqueles que conseguiram voltar ao Top 3 em mais de um mês. Isso é recorrência, não só um pico de lançamento.</p>');
- out+=slide("","07 / E OS ANOS ANTERIORES?",'<h2 style="font-size:clamp(42px,8vw,90px);letter-spacing:-.08em;line-height:.9">Sem inventar<br><em style="font-family:Instrument Serif;color:var(--orange);font-weight:400">nostalgia.</em></h2>','<div class="callout"><p>O arquivo publicado aqui tem os snapshots mensais de <strong>2026</strong>, mas não guarda os dados anuais equivalentes de 2025 e anos anteriores.</p></div><p class="aside">Por isso, não há comparação ano contra ano confiável nesta versão. Com o backup histórico completo, esta seção pode cruzar evolução de volume, artistas que permaneceram, novas descobertas, faixas recorrentes e mudanças de gosto — sem comparar períodos incompletos.</p>');
- out+=slide("footer-slide","10 / FIM DA TRANSMISSÃO · 2026",'<h2>Até a próxima<br><em>faixa.</em></h2>','<p class="sub">Obrigado por ouvir junto. Seu histórico continua no Last.fm — e seu arquivo pessoal continua crescendo.</p><div class="actions"><a class="btn primary" href="https://www.last.fm/user/danielnbl" target="_blank" rel="noopener">Abrir meu Last.fm ↗</a><a class="btn" href="./">Voltar ao arquivo</a><button class="btn" id="restart">Rever Wrapped ↺</button></div><p class="note">DADOS: ARQUIVO LAST.FM · FUSO AMERICA/FORTALEZA · DEZEMBRO PARCIAL ATÉ 19/12/2026.</p>');
+ const r=await fetch("./lastfm/wrapped-2026.json");
+ if(!r.ok)throw Error("dados do Wrapped indisponíveis");
+ const d=await r.json();
+ const y26=d.comparison_equivalent_period.find(y=>y.year===2026);
+ const total=d.coverage.year_total;
+ const slide=(cls,kicker,inner)=>'<section class="slide '+cls+'"><div class="kicker">'+kicker+'</div>'+inner+'</section>';
+ const imgOr=(src,name)=>src?'<img src="'+esc(src)+'" alt="Capa de '+esc(name)+'" loading="lazy" onerror="this.outerHTML=\'<div class=&quot;ph&quot; aria-hidden=&quot;true&quot;>'+esc((name||"?").trim().charAt(0).toUpperCase())+'</div>\'">':'<div class="ph" aria-hidden="true">'+esc((name||"?").trim().charAt(0).toUpperCase())+'</div>';
+ const spark=monthly=>{
+   const max=Math.max(...monthly,1),w=150,h=34;
+   const pts=monthly.map((v,i)=>(i*(w/11)).toFixed(1)+","+(h-3-(v/max)*(h-8)).toFixed(1)).join(" ");
+   const peakI=monthly.indexOf(Math.max(...monthly));
+   return '<svg class="spark" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Evolução mensal, pico em '+monthShort[peakI]+'"><polyline points="'+pts+'"/><circle cx="'+(peakI*(w/11)).toFixed(1)+'" cy="'+(h-3-(monthly[peakI]/max)*(h-8)).toFixed(1)+'" r="3.2"/></svg>';
+ };
+ let out="";
+
+ out+=slide("hero","DANIEL NEVES · LAST.FM WRAPPED 2026",
+  '<h1>Seu ano.<br><em>Seu som.</em></h1>'+
+  '<p class="sub">Cada mês teve uma era, um nome no repeat e um pequeno descontrole. Esta é a retrospectiva dos seus scrobbles, calculada faixa a faixa.</p>'+
+  '<span class="coverage">DADOS DE 1º DE JAN A 21 DE DEZ DE 2026 · AMERICA/FORTALEZA</span><div class="year">2026</div>');
+
+ out+=slide("","01 / O TAMANHO DO ANO",
+  '<div class="big-number">'+fmt(total)+'</div>'+
+  '<p class="big-label">reproduções registradas até 21 de dezembro. Quase dez mil vezes você apertou o play e deixou a música decidir o clima.</p>'+
+  '<div class="stat-grid">'+
+  '<div class="stat"><strong>'+String(y26.per_day).replace(".",",")+'</strong><span>plays por dia, em média</span></div>'+
+  '<div class="stat"><strong>'+fmt(y26.unique_artists)+'</strong><span>artistas diferentes</span></div>'+
+  '<div class="stat"><strong>'+fmt(y26.unique_tracks)+'</strong><span>faixas diferentes</span></div>'+
+  '<div class="stat"><strong>'+fmt(y26.unique_albums)+'</strong><span>álbuns diferentes</span></div>'+
+  '<div class="stat"><strong>'+fmt(d.outliers.streak.active_days)+'</strong><span>dias com pelo menos um scrobble</span></div>'+
+  '<div class="stat"><strong>'+fmt(d.outliers.streak.days)+'</strong><span>dias seguidos de escuta, sua maior sequência do ano</span></div>'+
+  '</div><p class="aside">'+esc(d.coverage.note)+' Os rankings desta página vêm dos scrobbles individuais, não da soma de rankings mensais.</p>');
+
+ const maxYear=Math.max(...d.comparison_equivalent_period.map(y=>y.total));
+ out+=slide("tint-purple","02 / TRÊS ANOS, MESMO PERÍODO",
+  '<h2>Você ouviu menos.<br><em>Mas ouviu mais largo.</em></h2>'+
+  '<p class="aside" style="margin-top:14px">Comparação justa: 1º de janeiro a 21 de dezembro em cada ano. O volume caiu ano a ano, mas 2026 espalhou a escuta por mais artistas.</p>'+
+  '<div class="years">'+d.comparison_equivalent_period.map(y=>{
+    const maxM=Math.max(...y.monthly_totals);
+    return '<article class="year-card'+(y.year===2026?" now":"")+'"><div class="y">'+y.year+(y.year===2026?" · ATÉ 21/12":" · ATÉ 21/12")+'</div>'+
+    '<div class="total">'+fmt(y.total)+'</div><div style="color:var(--muted);font-size:13px">'+String(y.per_day).replace(".",",")+' plays por dia</div>'+
+    '<div class="mini-bars" aria-hidden="true">'+y.monthly_totals.map(v=>'<i style="height:'+Math.max(6,v/maxM*100)+'%"></i>').join("")+'</div>'+
+    '<dl><div><dt>Artista do período</dt><dd>'+esc(y.top_artist.name)+' · '+fmt(y.top_artist.plays)+'</dd></div>'+
+    '<div><dt>Faixa do período</dt><dd>'+esc(y.top_track.track)+' · '+esc(y.top_track.artist)+' · '+fmt(y.top_track.plays)+'</dd></div>'+
+    '<div><dt>Álbum do período</dt><dd>'+esc(y.top_album.album)+' · '+esc(y.top_album.artist)+' · '+fmt(y.top_album.plays)+'</dd></div>'+
+    '<div><dt>Mês mais intenso</dt><dd>'+esc(y.peak_month.name)+' · '+fmt(y.peak_month.plays)+' plays</dd></div>'+
+    '<div><dt>Diversidade</dt><dd>'+fmt(y.unique_artists)+' artistas · top 10 com '+pctBR(y.top10_artist_share_pct)+' do total</dd></div></dl></article>';
+  }).join("")+'</div>'+
+  '<p class="aside">Em 2024, uma artista sozinha passava de 2.400 plays no período. Em 2026, a líder ficou em '+fmt(y26.top_artist.plays)+'. Menos monarquia, mais rodízio de eras. Anos cheios de referência: 2024 fechou com '+fmt(d.full_years_reference["2024"].total)+' plays e 2025 com '+fmt(d.full_years_reference["2025"].total)+'.</p>');
+
+ out+=slide("","03 / QUEM FICOU, QUEM SAIU",
+  '<h2>Ariana ficou.<br><em class="pink">O resto trocou de turno.</em></h2>'+
+  '<div class="evo"><div class="evo-row head"><span>Artista</span><span class="v">2024</span><span class="v">2025</span><span class="v">2026</span></div>'+
+  d.artist_evolution.slice(0,12).map(a=>'<div class="evo-row"><span>'+esc(a.name)+'</span><span class="v">'+fmt(a.plays_by_year["2024"])+'</span><span class="v">'+fmt(a.plays_by_year["2025"])+'</span><span class="v now">'+fmt(a.plays_by_year["2026"])+'</span></div>').join("")+
+  '</div><p class="aside">Mesmo período nos três anos, até 21 de dezembro. Lady Gaga dominou 2025 e voltou a ser coadjuvante em 2026. Pabllo Vittar fez o caminho inverso e fechou o ano no topo dos álbuns. Madonna, Totô de Babalong, Milo j e Jorja Smith são as caras novas do pódio.</p>');
+
+ out+=slide("tint-lime","04 / TOP 10 ARTISTAS DE 2026",
+  '<h2>Os nomes que<br><em>voltaram sempre.</em></h2>'+
+  '<div class="rank-list">'+d.top_artists.map((a,i)=>{
+    const peakI=a.monthly.indexOf(Math.max(...a.monthly));
+    return '<div class="rank"><span class="n">'+String(i+1).padStart(2,"0")+'</span>'+imgOr(a.image,a.name)+
+    '<div><strong>'+esc(a.name)+'</strong><small>'+pctBR(a.share_pct)+' do ano · pico em '+monthShort[peakI]+' com '+fmt(Math.max(...a.monthly))+' plays</small>'+spark(a.monthly)+'</div>'+
+    '<span class="count"><b>'+fmt(a.plays)+'</b>plays</span></div>';
+  }).join("")+'</div>'+
+  '<p class="note">A linha mostra a evolução mês a mês. Repare: quase ninguém foi constante. Cada um teve seu mês de mandar no seu fone.</p>');
+
+ out+=slide("tint-pink","05 / TOP 10 FAIXAS DE 2026",
+  '<h2>No repeat.<br><em class="pink">Sem vergonha.</em></h2>'+
+  '<div class="rank-list">'+d.top_tracks.map((t,i)=>
+    '<div class="rank"><span class="n">'+String(i+1).padStart(2,"0")+'</span>'+imgOr(t.image,t.album)+
+    '<div><strong>'+esc(t.track)+'</strong><small>'+esc(t.artist)+' · '+esc(t.album)+'</small></div>'+
+    '<span class="count"><b>'+fmt(t.plays)+'</b>plays</span></div>').join("")+'</div>'+
+  '<p class="aside">“I Feel So Free”, da Madonna, liderou com '+fmt(d.top_tracks[0].plays)+' plays. Para comparar: em 2024, a faixa do ano passou de 220. Em 2026, a obsessão foi mais distribuída, álbum a álbum.</p>');
+
+ out+=slide("","06 / TOP 10 ÁLBUNS DE 2026",
+  '<h2>Álbuns que<br><em class="orange">moraram no repeat.</em></h2>'+
+  '<div class="albums">'+d.top_albums.map(a=>
+    '<article class="album">'+imgOr(a.image,a.album)+'<strong>'+esc(a.album)+'</strong><small>'+esc(a.artist)+'</small>'+
+    '<div class="plays">'+fmt(a.plays)+' PLAYS · '+pctBR(a.share_pct)+' DO ANO<br>'+a.months_in_monthly_top10+(a.months_in_monthly_top10===1?" MÊS":" MESES")+' NO TOP 10 MENSAL</div></article>').join("")+'</div>'+
+  '<p class="aside">LOST IN LUST, da Pabllo Vittar, venceu por pouco: '+fmt(d.top_albums[0].plays)+' plays, contra '+fmt(d.top_albums[1].plays)+' de CONFESSIONS II, da Madonna. A diferença foi de só '+(d.top_albums[0].plays-d.top_albums[1].plays)+' plays.</p>');
+
+ const maxMonth=Math.max(...d.monthly.map(m=>m.total));
+ const curiosity=m=>{
+   if(m.month===6)return "Milo j apareceu nesta base em 31 de maio e, em junho, já era o dono do mês.";
+   if(m.month===7)return "Madonna respondeu por "+pctBR(m.top_artist.share_pct)+" de tudo que você ouviu em julho.";
+   if(m.month===8)return "Totô de Babalong passou de um quarto do mês inteiro. Agosto teve dono e sobrenome.";
+   if(m.month===9)return "O mês mais intenso do ano, com Jorja Smith puxando a fila.";
+   if(m.month===10)return "O mês mais diferente dos demais na mistura de artistas, com Pabllo Vittar em "+pctBR(m.top_artist.share_pct)+" da escuta.";
+   if(m.month===12)return "Dezembro parcial, até o dia 21. Mesmo assim, Pabllo seguiu na frente.";
+   if(m.month===1)return m.new_artists_in_dataset+" artistas estrearam nesta base logo em janeiro.";
+   if(m.month===11)return "Seu dia mais cheio do ano caiu aqui: "+fmt(m.peak_day.plays)+" plays em "+m.peak_day.date.split("-").reverse().join("/")+".";
+   return fmt(m.unique_artists)+" artistas diferentes passaram pelo seu fone neste mês.";
+ };
+ out+=slide("tint-purple","07 / DOZE MESES, DOZE ERAS",
+  '<h2>Como o ano<br><em>mudou de som.</em></h2>'+
+  '<div class="months-grid">'+d.monthly.map(m=>
+    '<article class="month-card'+(m.total===maxMonth?" peak":"")+'"><div class="m"><span>'+esc(m.name)+(m.partial?" · parcial":"")+'</span><b>'+fmt(m.total)+'</b></div>'+
+    '<h3>'+esc(m.top_artist.name)+'</h3>'+
+    '<p>Álbum: <b>'+esc(m.top_album.album)+'</b> ('+fmt(m.top_album.plays)+')<br>Faixa: <b>'+esc(m.top_track.track)+'</b>, de '+esc(m.top_track.artist)+' ('+fmt(m.top_track.plays)+')</p>'+
+    '<p>'+esc(curiosity(m))+'</p>'+
+    '<div class="month-bar"><i style="--w:'+Math.round(m.total/maxMonth*100)+'%"></i></div></article>').join("")+'</div>'+
+  '<p class="note">Artista, álbum e faixa mais ouvidos de cada mês, a partir dos scrobbles individuais. Dezembro vai até o dia 21.</p>');
+
+ if(d.genres){
+   const g=d.genres;
+   const maxG=Math.max(...g.top_categories.map(c=>c.plays));
+   out+=slide("tint-pink","08 / GÊNEROS E ESTILOS",
+    '<h2>Seu mapa<br><em class="pink">sonoro.</em></h2>'+
+    '<p class="aside" style="margin-top:14px">Classificação por artista a partir de gêneros e tags do MusicBrainz, agrupados em categorias amplas. Cobertura: '+fmt(g.coverage.classified_plays)+' de '+fmt(g.coverage.year_total)+' plays ('+pctBR(g.coverage.classified_pct)+'). O restante ficou sem classificação confiável e não foi chutado.</p>'+
+    '<div class="genre-rows">'+g.top_categories.map((c,i)=>
+      '<div class="genre-row"><div><strong>'+esc(c.category)+'</strong><small>'+esc(c.representative_artists.join(", "))+'</small></div>'+
+      '<div class="gbar"><i style="--w:'+Math.round(c.plays/maxG*100)+'%;background:'+genreColors[i%genreColors.length]+'"></i></div>'+
+      '<span class="gv">'+fmt(c.plays)+'<br>'+pctBR(c.share_of_classified_pct)+'</span></div>').join("")+'</div>'+
+    '<p class="note">Percentuais sobre os plays classificados. Fonte e método completos no fim da página.</p>');
+
+   const cats=g.monthly_top6[0]?Object.keys(g.monthly_top6[0].by_category):[];
+   const maxStack=Math.max(...g.monthly_top6.map(m=>cats.reduce((s,c)=>s+(m.by_category[c]||0),0)),1);
+   out+=slide("","09 / O ESTILO AO LONGO DO ANO",
+    '<h2>Quando cada som<br><em class="cyan">tomou a frente.</em></h2>'+
+    '<div class="stack">'+g.monthly_top6.map(m=>{
+      const tot=cats.reduce((s,c)=>s+(m.by_category[c]||0),0);
+      return '<div class="stack-col"><div class="stack-bar" style="height:'+Math.max(4,tot/maxStack*100)+'%">'+
+        cats.map((c,i)=>'<i style="height:'+(tot?((m.by_category[c]||0)/tot*100):0)+'%;background:'+genreColors[i%genreColors.length]+'" title="'+esc(c)+': '+fmt(m.by_category[c]||0)+'"></i>').join("")+
+        '</div><label>'+monthShort[m.month-1]+'</label></div>';
+    }).join("")+'</div>'+
+    '<div class="legend">'+cats.map((c,i)=>'<span><i style="background:'+genreColors[i%genreColors.length]+'"></i>'+esc(c)+'</span>').join("")+'</div>'+
+    '<p class="aside">As seis categorias mais ouvidas do ano, mês a mês, só com plays classificados. Dezembro parcial até o dia 21.</p>'+
+    '<div class="evo" style="margin-top:30px"><div class="evo-row head"><span>Estilo, % dos classificados</span><span class="v">2024</span><span class="v">2025</span><span class="v">2026</span></div>'+
+    g.top_categories.slice(0,6).map(c=>{
+      const val=y=>{const t=(g.by_year_equivalent[y].top||[]).find(x=>x.category===c.category);return t?pctBR(t.share_of_classified_pct):"·"};
+      return '<div class="evo-row"><span>'+esc(c.category)+'</span><span class="v">'+val("2024")+'</span><span class="v">'+val("2025")+'</span><span class="v now">'+val("2026")+'</span></div>';
+    }).join("")+'</div>'+
+    '<p class="aside">Mesma taxonomia e mesmo período nos três anos, até 21 de dezembro. O pop perdeu o monopólio de 2024, o K-pop e o latino cresceram em 2025, e 2026 misturou pop com latino, música brasileira e alternativo.</p>');
+ }
+
+ const o=d.outliers;
+ out+=slide("tint-lime","10 / FORA DA CURVA",
+  '<h2>Plot twists<br><em class="orange">da sua rotação.</em></h2>'+
+  '<div class="cards">'+
+  '<article class="card"><div class="tag">Maior pico de álbum</div><h3>'+esc(o.album_month_peak.album)+'</h3><p>'+esc(o.album_month_peak.artist)+' somou <b>'+fmt(o.album_month_peak.plays)+' plays só em '+esc(o.album_month_peak.month_name)+'</b>, '+pctBR(o.album_month_peak.share_of_month_pct)+' de tudo que você ouviu no mês.</p></article>'+
+  '<article class="card"><div class="tag">Mês com dono</div><h3>'+esc(o.artist_dominated_month.artist)+'</h3><p>Em '+esc(o.artist_dominated_month.month_name)+', <b>'+pctBR(o.artist_dominated_month.share_pct)+' da sua escuta</b> foi de um artista só: '+fmt(o.artist_dominated_month.plays)+' plays.</p></article>'+
+  '<article class="card"><div class="tag">Maior descoberta</div><h3>'+esc(o.biggest_discovery.artist)+'</h3><p>Primeira aparição nesta base em '+o.biggest_discovery.first_seen_in_dataset.split("-").reverse().join("/")+' e já fechou o ano com <b>'+fmt(o.biggest_discovery.plays)+' plays</b>, em quinto lugar entre os artistas.</p></article>'+
+  '<article class="card"><div class="tag">Mês mais diferente</div><h3>'+esc(o.most_different_month.name)+'</h3><p>A mistura de artistas de '+esc(o.most_different_month.name)+' foi a mais distante da do resto do ano. Foi quando Pabllo Vittar assumiu o volante.</p></article>'+
+  '<article class="card"><div class="tag">Quem sumiu</div><h3>'+esc(o.faded_from_2025[0].artist)+'</h3><p>De '+fmt(o.faded_from_2025[0].plays_2025_equivalent)+' plays em 2025 para '+fmt(o.faded_from_2025[0].plays_2026)+' em 2026, no mesmo período. FKA twigs e Lady Gaga também saíram da rotação principal.</p></article>'+
+  '<article class="card"><div class="tag">Retorno improvável</div><h3>'+esc(o.returns_after_gap[0].track)+'</h3><p>'+esc(o.returns_after_gap[0].artist)+' voltou depois de <b>'+fmt(o.returns_after_gap[0].gap_days)+' dias</b> sem tocar nesta base e ainda rendeu '+fmt(o.returns_after_gap[0].plays_after_return)+' plays em 2026.</p></article>'+
+  '</div>'+
+  '<p class="aside">Critérios: pico é o maior total de um álbum dentro de um único mês. Mês mais diferente usa similaridade de cosseno entre o vetor de artistas do mês e o dos demais meses cheios. Descoberta é a primeira aparição nesta base, que começa no fim de 2023, então não prova primeira escuta da vida.</p>');
+
+ const maxHour=Math.max(...o.hours);
+ const peakHour=o.hours.indexOf(maxHour);
+ const weekNames=["segunda","terça","quarta","quinta","sexta","sábado","domingo"];
+ const peakWeek=o.weekdays_mon_first.indexOf(Math.max(...o.weekdays_mon_first));
+ out+=slide("","11 / SEU RELÓGIO MUSICAL",
+  '<h2>Trilha de trabalho,<br><em>pico no almoço.</em></h2>'+
+  '<div class="hours">'+o.hours.map((v,h)=>'<div class="h'+(h===peakHour?" peak":"")+'"><i style="height:'+Math.max(2,v/maxHour*100)+'%" title="'+h+'h: '+fmt(v)+' plays"></i><label>'+h+'h</label></div>').join("")+'</div>'+
+  '<div class="stat-grid">'+
+  '<div class="stat"><strong>'+peakHour+'h</strong><span>seu horário de pico, com '+fmt(maxHour)+' plays</span></div>'+
+  '<div class="stat"><strong>'+weekNames[peakWeek]+'</strong><span>seu dia mais musical da semana</span></div>'+
+  '<div class="stat"><strong>'+o.peak_days[0].date.split("-").reverse().join("/")+'</strong><span>dia mais cheio do ano, com '+fmt(o.peak_days[0].plays)+' plays</span></div>'+
+  '</div>'+
+  '<p class="aside">Concentração: os 10 artistas mais ouvidos somaram '+pctBR(o.concentration.top10_share_pct)+' do ano. Em 2024, esse mesmo grupo passava de um terço com folga. Entre os nomes mais ouvidos, a presença mais constante foi a de '+esc(o.most_consistent[0].name)+', em todos os 12 meses, mesmo sem liderar nenhum deles.</p>');
+
+ out+=slide("tint-purple","12 / DIAGNÓSTICO NÃO OFICIAL",
+  '<h2>Sua personalidade<br><em class="pink">musical de 2026.</em></h2>'+
+  '<div class="callout"><p>Você é um <strong>colecionador de eras</strong>: escolhe um álbum, mora dentro dele por um mês, e depois muda de endereço sem olhar para trás.</p></div>'+
+  '<div class="cards">'+
+  '<article class="card"><div class="tag">Relacionamento mais intenso</div><h3>LOST IN LUST</h3><p>Pabllo Vittar liderou outubro, novembro e dezembro. Três meses seguidos no topo não é fase, é compromisso.</p></article>'+
+  '<article class="card"><div class="tag">Morou na sua cabeça</div><h3>Madonna</h3><p>Julho foi praticamente um show solo: '+fmt(237)+' plays em um mês, quase metade do total dela no ano.</p></article>'+
+  '<article class="card"><div class="tag">Apareceu e não saiu</div><h3>Milo j</h3><p>Chegou no fim de maio, dominou junho e ainda colocou duas faixas no seu top 5 do ano.</p></article>'+
+  '<article class="card"><div class="tag">Prêmio presença</div><h3>'+esc(o.most_consistent[0].name)+'</h3><p>Presente em todos os meses do ano. Não liderou nenhum, mas nunca faltou.</p></article>'+
+  '<article class="card"><div class="tag">Prêmio sumiço</div><h3>Lady Gaga</h3><p>Rainha de 2025, visita ocasional em 2026. O trono trocou de dona algumas vezes este ano.</p></article>'+
+  '<article class="card"><div class="tag">Mês do descontrole</div><h3>Setembro</h3><p>'+fmt(1093)+' plays, o maior volume do ano, com Jorja Smith, Totô de Babalong e Ariana dividindo o repeat.</p></article>'+
+  '</div>');
+
+ out+=slide("footer-slide","13 / FIM DA TRANSMISSÃO · 2026",
+  '<h2>Até a próxima<br><em>faixa.</em></h2>'+
+  '<p class="sub">Se 2026 tivesse crédito de encerramento, Pabllo Vittar estaria na tela, Madonna entraria no refrão e Milo j fecharia com “Niño”. Obrigado por ouvir junto.</p>'+
+  '<div class="actions"><button class="btn primary" id="share">Compartilhar resumo</button>'+
+  '<a class="btn" href="https://www.last.fm/user/danielnbl" target="_blank" rel="noopener">Abrir meu Last.fm ↗</a>'+
+  '<a class="btn" href="./">Voltar ao arquivo</a>'+
+  '<button class="btn" id="restart">Rever Wrapped ↺</button></div>'+
+  '<p class="note">Método: rankings calculados dos scrobbles individuais da base disponível, agrupados em America/Fortaleza. Cobertura de 2026: 1º de janeiro a 21 de dezembro, às 17h22. Os dias 22 a 31 de dezembro e os anos de 2006 a 2023 não estão nesta base, então dezembro é parcial e nenhuma análise finge o contrário. Gêneros vêm de gêneros e tags do MusicBrainz por artista, agrupados em categorias amplas, com cobertura declarada na tela de gêneros. Capas locais do arquivo, com fontes registradas nos dados. Experiência original, sem textos ou identidade de terceiros.</p>');
+
  app.innerHTML=out;
  const slides=[...document.querySelectorAll(".slide")];let active=0;
- const go=n=>{active=Math.max(0,Math.min(slides.length-1,n));slides[active].scrollIntoView({behavior:"smooth"});document.getElementById("prev").disabled=active===0;document.getElementById("next").disabled=active===slides.length-1;document.getElementById("progress").style.width=((active+1)/slides.length*100)+"%"};
- document.getElementById("prev").onclick=()=>go(active-1);document.getElementById("next").onclick=()=>go(active+1);
+ const counter=document.getElementById("counter");
+ const paint=()=>{
+   document.getElementById("progress").style.width=((active+1)/slides.length*100)+"%";
+   document.getElementById("prev").disabled=active===0;
+   document.getElementById("next").disabled=active===slides.length-1;
+   counter.textContent=String(active+1).padStart(2,"0")+" / "+String(slides.length).padStart(2,"0");
+ };
+ const go=n=>{active=Math.max(0,Math.min(slides.length-1,n));slides[active].scrollIntoView({behavior:"smooth"});paint()};
+ document.getElementById("prev").onclick=()=>go(active-1);
+ document.getElementById("next").onclick=()=>go(active+1);
  document.getElementById("restart").onclick=()=>go(0);
- document.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key===" "){e.preventDefault();go(active+1)}if(e.key==="ArrowLeft"){e.preventDefault();go(active-1)}});
- const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){active=slides.indexOf(e.target);document.getElementById("progress").style.width=((active+1)/slides.length*100)+"%";document.getElementById("prev").disabled=active===0;document.getElementById("next").disabled=active===slides.length-1}}),{threshold:.6});
- slides.forEach(s=>observer.observe(s));go(0);
-}catch(e){app.innerHTML='<div class="loading">Não foi possível montar o Wrapped: '+String(e.message||e)+'<br><a href="./">Voltar ao arquivo pessoal</a></div>';console.error(e)}
+ document.addEventListener("keydown",e=>{
+   if(e.key==="ArrowRight"||e.key===" "){e.preventDefault();go(active+1)}
+   if(e.key==="ArrowLeft"){e.preventDefault();go(active-1)}
+ });
+ let touchX=null;
+ document.addEventListener("touchstart",e=>{touchX=e.changedTouches[0].clientX},{passive:true});
+ document.addEventListener("touchend",e=>{
+   if(touchX===null)return;
+   const dx=e.changedTouches[0].clientX-touchX;
+   if(Math.abs(dx)>70)go(active+(dx<0?1:-1));
+   touchX=null;
+ },{passive:true});
+ if("IntersectionObserver" in window){
+   const observer=new IntersectionObserver(entries=>entries.forEach(e=>{
+     if(e.isIntersecting){active=slides.indexOf(e.target);e.target.classList.add("inview");paint()}
+   }),{threshold:.45});
+   slides.forEach(s=>observer.observe(s));
+ }else{
+   slides.forEach(s=>s.classList.add("inview"));
+ }
+ paint();
+
+ const shareText="Meu 2026 em música: "+fmt(total)+" scrobbles até 21/12. Top artistas: Madonna ("+fmt(d.top_artists[0].plays)+"), Ariana Grande ("+fmt(d.top_artists[1].plays)+") e Totô de Babalong ("+fmt(d.top_artists[2].plays)+"). Álbum do ano: LOST IN LUST, da Pabllo Vittar. https://danielneves.com/media/wrapped-2026.html";
+ document.getElementById("share").onclick=async()=>{
+   if(navigator.share){try{await navigator.share({title:"Meu 2026 em música",text:shareText,url:"https://danielneves.com/media/wrapped-2026.html"});return}catch(e){if(e.name==="AbortError")return}}
+   try{await navigator.clipboard.writeText(shareText);
+     const toast=document.getElementById("toast");toast.classList.add("show");
+     setTimeout(()=>toast.classList.remove("show"),2400);
+   }catch(e){window.prompt("Copie seu resumo:",shareText)}
+ };
+}catch(e){
+ app.innerHTML='<div class="loading">Não foi possível montar o Wrapped agora. <a href="./">Voltar ao arquivo pessoal</a></div>';
+ console.error(e);
+}
 })();
 </script>
 </body></html>

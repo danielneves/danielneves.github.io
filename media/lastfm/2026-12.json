@@ -3,14 +3,14 @@
   "year": 2026,
   "month": 12,
   "timezone": "America/Fortaleza",
-  "generated_at": "2026-12-20T00:49:00-03:00",
+  "generated_at": "2027-01-01T01:46:40-03:00",
   "period": {
     "from": "2026-12-01",
     "to": "2026-12-31"
   },
   "source": "Last.fm listening-history backup",
-  "source_note": "Ranking calculado a partir do backup de scrobbles; dezembro contém dados até 19/12/2026. Álbuns agrupados por artista + álbum.",
-  "tracked_plays": 528,
+  "source_note": "Ranking calculado a partir do backup de scrobbles e do arquivo incremental do repositório; dezembro contém dados até 21/12/2026 às 17h22. Álbuns agrupados por artista + álbum.",
+  "tracked_plays": 563,
   "albums": [
     {
       "artist": "Pabllo Vittar",
@@ -23,7 +23,7 @@
     {
       "artist": "Ariana Grande",
       "name": "petal",
-      "play_count": 42,
+      "play_count": 43,
       "image": "./assets/covers/lastfm/album-771c2a616577fdd0bd60.jpg",
       "url": "",
       "rank": 2,
