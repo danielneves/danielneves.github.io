@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111111">
+<meta name="description" content="Meu 2026 no Letterboxd: filmes, notas, hábitos e maratonas.">
+<meta property="og:title" content="Meu 2026 no Letterboxd">
+<meta property="og:description" content="Um ano de filmes, revisitas e descobertas.">
+<title>Meu 2026 no Letterboxd · Daniel Neves</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#111;--fg:#f7f5f5;--muted:#b9b1b1;--red:#ff8000;--pink:#ffb000;--purple:#a64d00;--line:#ffffff24}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font-family:"DM Sans",sans-serif;overflow-x:hidden}
+a{color:inherit}.top{position:fixed;z-index:20;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:18px 5vw;mix-blend-mode:difference}.top a{text-decoration:none;font:11px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+.progress{height:3px;position:fixed;z-index:30;top:0;left:0;width:0;background:var(--red)}
+.slide{min-height:100svh;padding:110px max(7vw,24px) 100px;display:flex;flex-direction:column;justify-content:center;position:relative;isolation:isolate;overflow:hidden}
+.slide:after{content:"";position:absolute;inset:0;z-index:-1;opacity:.12;pointer-events:none;background-image:radial-gradient(#fff .55px,transparent .55px);background-size:5px 5px}
+.hero{background:radial-gradient(ellipse at 75% 30%,#783600 0,transparent 40%),linear-gradient(140deg,#141414,#351900 60%,#9b4800)}
+.tint{background:radial-gradient(ellipse at 90% 85%,#4b2600 0,transparent 50%)}
+.kicker{font:11px "DM Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(65px,13vw,180px);line-height:.78;letter-spacing:-.095em;max-width:1100px;margin:42px 0 30px}
+h1 em,h2 em{font-family:"Instrument Serif",serif;font-weight:400;color:var(--red)}
+h2{font-size:clamp(42px,7vw,86px);letter-spacing:-.075em;line-height:.92;margin:24px 0 12px;max-width:1000px}
+.sub{font-size:clamp(16px,2vw,22px);max-width:620px;color:#e6dfea;line-height:1.5}
+.year{position:absolute;right:7vw;bottom:8vh;font:clamp(80px,16vw,210px) "DM Mono",monospace;letter-spacing:-.12em;color:#ffffff20}
+.big{font-size:clamp(90px,20vw,240px);font-weight:800;letter-spacing:-.1em;line-height:.9;color:var(--red);margin:25px 0}
+.aside{color:var(--muted);font-size:14px;line-height:1.65;max-width:760px;margin-top:20px}
+.note{font:10px "DM Mono",monospace;letter-spacing:.07em;color:#aaa;margin-top:25px;line-height:1.7;text-transform:uppercase}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:35px;max-width:1000px}
+.stat,.card{padding:21px;border:1px solid var(--line);background:#ffffff0a;border-radius:16px}
+.stat strong{display:block;font-size:clamp(28px,4vw,48px);letter-spacing:-.06em}.stat span{display:block;font:10px "DM Mono",monospace;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-top:8px;line-height:1.45}
+.months{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:38px;max-width:1100px}
+.month{padding:15px;border:1px solid var(--line);border-radius:13px;background:#ffffff08}.month.peak{border-color:var(--red);background:#ff800018}
+.month label{display:flex;justify-content:space-between;font:10px "DM Mono",monospace;color:var(--muted);text-transform:uppercase}
+.month b{font-size:26px;display:block;margin-top:12px}.bar{height:5px;background:#ffffff18;border-radius:9px;margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--red));width:var(--w)}
+.ranking{display:grid;gap:8px;max-width:950px;margin-top:30px}
+.film{display:grid;grid-template-columns:32px 58px 1fr auto;align-items:center;gap:14px;padding:9px 0;border-bottom:1px solid var(--line)}
+.film .n{font:14px "DM Mono",monospace;color:var(--red)}.film img,.poster-ph{width:58px;height:82px;object-fit:cover;border-radius:6px;background:linear-gradient(135deg,#533e77,#d14f8a)}
+.poster-ph{display:grid;place-items:center;color:#fff8;font-weight:800}
+.film strong{font-size:clamp(15px,2vw,21px);display:block;line-height:1.15}.film small{color:var(--muted);font-size:12px;display:block;margin-top:5px}
+.score{font:14px "DM Mono",monospace;color:var(--red);white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:35px;max-width:1100px}
+.card .tag{font:10px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.card h3{font-size:clamp(22px,3vw,34px);letter-spacing:-.05em;margin:14px 0 8px}.card p{font-size:14px;color:var(--muted);line-height:1.6;margin:0}
+.callout{padding:clamp(25px,5vw,55px);border-radius:24px;background:linear-gradient(135deg,#321800,#7c3900 65%,#d56b00);max-width:950px;margin-top:32px}
+.callout p{font:clamp(29px,4.5vw,54px)/1.05 "Instrument Serif",serif;margin:0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}.btn{border:1px solid #ffffff55;padding:13px 18px;border-radius:100px;text-decoration:none;font-size:12px;text-transform:uppercase;background:#ffffff0b;cursor:pointer;color:var(--fg);font-family:inherit}.btn.primary{background:var(--red);border-color:var(--red);color:#17100a;font-weight:800}
+.controls{position:fixed;right:22px;bottom:22px;z-index:25;display:flex;gap:8px}.controls button{border:1px solid #ffffff55;background:#171717cc;color:white;border-radius:50%;width:44px;height:44px;font-size:18px;cursor:pointer}.controls button:disabled{opacity:.3}
+.counter{position:fixed;left:22px;bottom:30px;z-index:25;font:11px "DM Mono",monospace;color:#ffffffaa;letter-spacing:.12em}
+.loading{padding:20vh 8vw;color:var(--muted)}.footer{background:radial-gradient(ellipse at 20% 30%,#713500 0,transparent 40%),#111}
+@media(max-width:850px){.stats{grid-template-columns:repeat(2,1fr)}.months{grid-template-columns:repeat(3,1fr)}.cards{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.slide{padding:95px 22px 105px}.months{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr}.film{grid-template-columns:22px 46px 1fr auto;gap:10px}.film img,.poster-ph{width:46px;height:66px}.controls{right:12px;bottom:12px}.counter{left:14px;bottom:24px}.stats{gap:8px}.stat{padding:16px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<nav class="top"><a href="./">← arquivo pessoal</a><a href="https://letterboxd.com/danielneves/" target="_blank" rel="noopener">LETTERBOXD ↗</a></nav>
+<div id="app"><div class="loading">Rebobinando seu 2026…</div></div>
+<div class="counter" id="counter"></div>
+<div class="controls"><button id="prev" aria-label="Tela anterior">←</button><button id="next" aria-label="Próxima tela">→</button></div>
+<script>
+(async()=>{
+const app=document.getElementById("app");
+const months=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+const short=["JAN","FEV","MAR","ABR","MAI","JUN","JUL","AGO","SET","OUT","NOV","DEZ"];
+const fmt=n=>new Intl.NumberFormat("pt-BR").format(n);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const day=s=>s.slice(8,10)+"/"+s.slice(5,7)+"/"+s.slice(0,4);
+const dateUTC=s=>Date.parse(s.replaceAll(".","-")+"T12:00:00Z");
+try{
+const [raw,posterData]=await Promise.all([fetch("./letterboxd-2026.json").then(r=>{if(!r.ok)throw Error("data");return r.json()}),fetch("./movie-posters.json").then(r=>r.ok?r.json():{posters:{}})]);
+const entries=raw.map(r=>({id:r[0],title:r[1],release:r[2],date:r[3],rating:r[4],comment:r[5],rewatch:r[6]===1,url:r[7]||"https://letterboxd.com/danielneves/"})).sort((a,b)=>a.date.localeCompare(b.date));
+const rated=entries.filter(x=>typeof x.rating==="number");
+const avg=rated.reduce((s,x)=>s+x.rating,0)/rated.length;
+const counts=Array(12).fill(0);entries.forEach(x=>counts[+x.date.slice(5,7)-1]++);
+const peak=Math.max(...counts),peakMonths=counts.map((n,i)=>n===peak?months[i]:null).filter(Boolean);
+const release2026=entries.filter(x=>x.release===2026).length;
+const release2025=entries.filter(x=>x.release===2025).length;
+const older=entries.length-release2026-release2025;
+const rewatches=entries.filter(x=>x.rewatch);
+const sortedDates=[...new Set(entries.map(x=>x.date))];
+const gaps=sortedDates.slice(1).map((d,i)=>({days:(dateUTC(d)-dateUTC(sortedDates[i]))/86400000,from:sortedDates[i],to:d})).sort((a,b)=>b.days-a.days);
+let burst={n:0,days:0,from:"",to:""};
+for(let i=0;i<sortedDates.length;i++)for(let j=i;j<sortedDates.length;j++){const days=(dateUTC(sortedDates[j])-dateUTC(sortedDates[i]))/86400000;if(days>7)break;const n=j-i+1;if(n>burst.n||(n===burst.n&&days<burst.days))burst={n,days,from:sortedDates[i],to:sortedDates[j]};}
+const topRated=[...rated].sort((a,b)=>b.rating-a.rating||a.date.localeCompare(b.date)).slice(0,10);
+const poster=(x)=>{const key=(x.title.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[–—]/g,"-").replace(/[^a-z0-9]+/g," ").trim()+"|"+x.release);const p=posterData.posters?.[key];return p?.file||""};
+const filmRows=topRated.map((x,i)=>'<div class="film"><span class="n">'+String(i+1).padStart(2,"0")+'</span>'+(poster(x)?'<img src="'+esc(poster(x))+'" alt="Pôster de '+esc(x.title)+'" loading="lazy">':'<div class="poster-ph">▶</div>')+'<div><strong>'+esc(x.title)+'</strong><small>'+x.release+' · assistido em '+day(x.date)+'</small></div><span class="score">'+x.rating.toFixed(1).replace(".",",")+' ★</span></div>').join("");
+const slide=(cls,k,body)=>'<section class="slide '+cls+'"><div class="kicker">'+k+'</div>'+body+'</section>';
+let out=slide("hero","SEU ANO EM FILMES · LETTERBOXD",
+'<h1>THE<br><em>2026</em><br>REWIND.</h1><p class="sub">Um ano de histórias, sessões, revisitas e algumas pausas entre um filme e outro.</p><div class="year">2026</div>');
+out+=slide("tint","01 / O ANO EM NÚMEROS",
+'<h2>Você deu play<br><em>'+entries.length+' vezes.</em></h2><div class="stats"><div class="stat"><strong>'+entries.length+'</strong><span>registros assistidos</span></div><div class="stat"><strong>'+avg.toFixed(2).replace(".",",")+'</strong><span>nota média · '+rated.length+' avaliados</span></div><div class="stat"><strong>'+rewatches.length+'</strong><span>reassistidas</span></div><div class="stat"><strong>'+release2026+'</strong><span>filmes lançados em 2026</span></div></div><p class="aside">Seu diário começou em '+day(entries[0].date)+' e terminou em '+day(entries.at(-1).date)+'. '+release2025+' títulos eram de 2025 e '+older+' de anos anteriores.</p>');
+out+=slide("","02 / CALENDÁRIO DE SESSÕES",
+'<h2>Novembro e dezembro<br><em>em dose dupla.</em></h2><p class="aside">Os meses mais movimentados do seu ano, com '+peak+' registros cada.</p><div class="months">'+counts.map((n,i)=>'<div class="month '+(n===peak?"peak":"")+'"><label>'+short[i]+' <span>'+n+'</span></label><b>'+n+'</b><div class="bar"><i style="--w:'+(n/peak*100)+'%"></i></div></div>').join("")+'</div>');
+out+=slide("tint","03 / FAVORITOS DO ANO",
+'<h2>Os filmes que<br><em>ficaram com você.</em></h2><p class="aside">Seus dez títulos mais bem avaliados. A ordem considera a nota e, em caso de empate, a data do registro.</p><div class="ranking">'+filmRows+'</div>');
+out+=slide("","04 / SEU JEITO DE ASSISTIR",
+'<h2>Maratonista<br><em>intermitente.</em></h2><div class="cards"><article class="card"><div class="tag">Maior intervalo</div><h3>'+gaps[0].days+' dias</h3><p>Entre '+esc(entries.find(x=>x.date===gaps[0].from).title)+' ('+day(gaps[0].from)+') e '+esc(entries.find(x=>x.date===gaps[0].to).title)+' ('+day(gaps[0].to)+').</p></article><article class="card"><div class="tag">Maior maratona</div><h3>'+burst.n+' filmes</h3><p>Em '+burst.days+' dias, de '+day(burst.from)+' a '+day(burst.to)+'.</p></article><article class="card"><div class="tag">Dias com cinema</div><h3>'+sortedDates.length+' dias</h3><p>Você registrou filmes em '+sortedDates.length+' dias diferentes ao longo do ano.</p></article></div><p class="note">O intervalo considera dias entre datas distintas de registro. A maratona considera a maior quantidade de registros em qualquer janela de até sete dias.</p>');
+out+=slide("tint","05 / O QUE ENTROU NA TELA",
+'<h2>Entre novidades<br><em>e reencontros.</em></h2><div class="stats"><div class="stat"><strong>'+release2026+'</strong><span>lançamentos de 2026</span></div><div class="stat"><strong>'+release2025+'</strong><span>lançamentos de 2025</span></div><div class="stat"><strong>'+older+'</strong><span>lançamentos anteriores</span></div><div class="stat"><strong>'+rewatches.length+'</strong><span>reassistidas registradas</span></div></div><p class="aside">Quatro reencontros com Panem: você voltou a Jogos Vorazes, Em Chamas e às duas partes de A Esperança.</p>');
+out+=slide("footer","FIM DA SESSÃO · 2026",
+'<h2>Até o próximo<br><em>filme.</em></h2><p class="sub">O projetor desliga, mas a lista continua. Que venha outro ano de histórias.</p><div class="actions"><button class="btn primary" id="share">Compartilhar resumo</button><a class="btn" href="https://letterboxd.com/danielneves/" target="_blank" rel="noopener">Abrir Letterboxd ↗</a><a class="btn" href="./">Voltar ao arquivo</a><button class="btn" id="restart">Rever Wrapped ↺</button></div><p class="note">Fonte: export pessoal de registros do Letterboxd em media/letterboxd-2026.json. Considera a data de visualização, não o ano de lançamento. Duas entradas não têm nota. Tags de companhia, local e plataforma, elenco, direção e gêneros não estão presentes nesta versão da base e ficam para uma etapa posterior, sem estimativas.</p>');
+app.innerHTML=out;
+const slides=[...document.querySelectorAll(".slide")];let active=0;const counter=document.getElementById("counter");
+const paint=()=>{document.getElementById("progress").style.width=((active+1)/slides.length*100)+"%";document.getElementById("prev").disabled=active===0;document.getElementById("next").disabled=active===slides.length-1;counter.textContent=String(active+1).padStart(2,"0")+" / "+String(slides.length).padStart(2,"0")};
+const go=n=>{active=Math.max(0,Math.min(slides.length-1,n));slides[active].scrollIntoView({behavior:"smooth"});paint()};
+document.getElementById("prev").onclick=()=>go(active-1);document.getElementById("next").onclick=()=>go(active+1);document.getElementById("restart").onclick=()=>go(0);
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key===" "){e.preventDefault();go(active+1)}if(e.key==="ArrowLeft"){e.preventDefault();go(active-1)}});
+let touchX=null;document.addEventListener("touchstart",e=>{touchX=e.changedTouches[0].clientX},{passive:true});document.addEventListener("touchend",e=>{if(touchX===null)return;const dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>70)go(active+(dx<0?1:-1));touchX=null},{passive:true});
+if("IntersectionObserver"in window){const observer=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){active=slides.indexOf(e.target);paint()}}),{threshold:.45});slides.forEach(s=>observer.observe(s))}paint();
+const shareText="Meu Letterboxd Wrapped 2026: "+entries.length+" filmes registrados, nota média "+avg.toFixed(2)+"/5. "+peakMonths.join(" e ")+" foram os meses mais movimentados. https://danielneves.com/media/wrapped-letterboxd-2026.html";
+document.getElementById("share").onclick=async()=>{if(navigator.share){try{await navigator.share({title:"Meu Letterboxd Wrapped 2026",text:shareText,url:"https://danielneves.com/media/wrapped-letterboxd-2026.html"});return}catch(e){if(e.name==="AbortError")return}}try{await navigator.clipboard.writeText(shareText);alert("Resumo copiado!")}catch(e){window.prompt("Copie seu resumo:",shareText)}};
+}catch(e){console.error(e);app.innerHTML='<div class="loading">Não foi possível carregar os dados do Letterboxd. <a href="./">Voltar ao arquivo pessoal</a></div>'}
+})();
+</script>
+</body></html>
