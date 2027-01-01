@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111111">
+<meta name="description" content="Meu 2026 em música: um ano de scrobbles, descobertas e obsessões. Wrapped pessoal baseado no Last.fm.">
+<title>Meu 2026 em música — Daniel Neves</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#101010;--fg:#f7f5ef;--muted:#b9b6ae;--lime:#c6ff00;--pink:#ff5ca8;--purple:#8b6cff;--orange:#ff9d45}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font-family:"DM Sans",sans-serif}a{color:inherit}.top{position:fixed;z-index:20;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;mix-blend-mode:difference}.top a{text-decoration:none;font-size:12px;letter-spacing:.12em;text-transform:uppercase}.top .back{opacity:.7}.progress{height:3px;position:fixed;z-index:30;top:0;left:0;width:0;background:var(--lime);transition:width .25s}
+main{overflow:hidden}.slide{min-height:100svh;padding:110px max(7vw,24px) 90px;display:flex;flex-direction:column;justify-content:center;position:relative;isolation:isolate}.slide:after{content:"";position:absolute;inset:0;z-index:-1;opacity:.16;pointer-events:none;background-image:radial-gradient(#fff 0.55px,transparent .55px);background-size:5px 5px;mask-image:linear-gradient(transparent,black 20%,black 80%,transparent)}
+.kicker,.eyebrow{font:11px "DM Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}h1,h2,p{margin-top:0}.hero{background:radial-gradient(ellipse at 75% 35%,#7145a6 0,transparent 37%),linear-gradient(140deg,#141414 5%,#30204d 55%,#a62d68 120%)}.hero h1{font-size:clamp(64px,13vw,190px);line-height:.78;letter-spacing:-.095em;max-width:1100px;margin:42px 0 32px}.hero h1 em{font-family:"Instrument Serif",serif;font-weight:400;letter-spacing:-.055em;color:var(--lime)}.hero .sub{font-size:clamp(16px,2vw,22px);max-width:470px;color:#e6dfea;line-height:1.5}.hero .year{position:absolute;right:7vw;bottom:8vh;font:clamp(70px,15vw,210px) "DM Mono",monospace;letter-spacing:-.12em;color:#ffffff20}
+.big-number{font-size:clamp(76px,17vw,230px);font-weight:800;letter-spacing:-.1em;line-height:.9;color:var(--lime);margin:28px 0}.big-label{font-size:clamp(20px,3vw,34px);max-width:720px;line-height:1.2}.aside{color:var(--muted);font-size:13px;line-height:1.6;max-width:650px;margin-top:22px}
+.stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:48px;max-width:900px}.stat{padding:22px;border:1px solid #ffffff24;background:#ffffff0a;border-radius:16px}.stat strong{display:block;font-size:clamp(26px,4vw,48px);letter-spacing:-.06em}.stat span{font:10px "DM Mono",monospace;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.months{display:grid;grid-template-columns:repeat(12,1fr);align-items:end;gap:clamp(4px,1vw,12px);height:280px;margin:48px 0 12px;max-width:1100px}.month{height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:10px}.bar{width:100%;max-width:56px;min-height:4px;background:linear-gradient(180deg,var(--lime),#70ad00);border-radius:7px 7px 2px 2px;position:relative}.bar.peak{background:linear-gradient(180deg,var(--pink),#9b3c83)}.month label{font:10px "DM Mono",monospace;color:var(--muted)}.month small{font:9px "DM Mono",monospace;color:#aaa;white-space:nowrap}
+.rank-list{display:grid;gap:12px;max-width:850px;margin-top:36px}.rank{display:grid;grid-template-columns:40px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #ffffff20}.rank .n{font:18px "DM Mono",monospace;color:var(--lime)}.rank strong{font-size:clamp(16px,2vw,23px);display:block}.rank small{color:var(--muted);font-size:12px}.rank .count{font:13px "DM Mono",monospace;color:var(--muted)}
+.albums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:38px;max-width:950px}.album{background:#ffffff0d;border:1px solid #ffffff1c;border-radius:14px;padding:12px;min-width:0}.album img,.cover{width:100%;aspect-ratio:1;object-fit:cover;background:linear-gradient(135deg,#533e77,#d14f8a);border-radius:8px}.album .cover{display:grid;place-items:center;font-size:48px;font-weight:800;color:#ffffff80}.album strong{display:block;font-size:15px;margin-top:12px;line-height:1.2}.album small{display:block;color:var(--muted);font-size:12px;margin-top:5px}.album .plays{font:11px "DM Mono",monospace;color:var(--lime);margin-top:12px}
+.track-cloud{display:flex;flex-wrap:wrap;gap:10px;margin-top:38px;max-width:1000px}.track{border:1px solid #ffffff30;border-radius:100px;padding:12px 17px;background:#ffffff0b}.track b{font-size:14px}.track small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.callout{padding:clamp(24px,5vw,55px);border-radius:24px;background:linear-gradient(135deg,#35234e,#632d64 60%,#b14c70);max-width:900px;margin-top:36px}.callout p{font-family:"Instrument Serif",serif;font-size:clamp(30px,5vw,62px);line-height:1.02;margin:0}.callout strong{color:var(--lime);font-weight:400}
+.footer-slide{background:radial-gradient(ellipse at 20% 30%,#3b5c19 0,transparent 40%),#111}.footer-slide h2{font-size:clamp(60px,12vw,160px);letter-spacing:-.09em;line-height:.82;margin:30px 0}.footer-slide h2 em{font-family:"Instrument Serif",serif;font-weight:400;color:var(--lime)}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}.btn{border:1px solid #ffffff55;padding:13px 18px;border-radius:100px;text-decoration:none;font-size:12px;letter-spacing:.06em;text-transform:uppercase;background:#ffffff0b;cursor:pointer}.btn.primary{background:var(--lime);color:#151515;border-color:var(--lime);font-weight:800}
+.controls{position:fixed;right:22px;bottom:22px;z-index:25;display:flex;gap:8px}.controls button{border:1px solid #ffffff55;background:#171717cc;color:white;border-radius:50%;width:42px;height:42px;font-size:18px;cursor:pointer}.controls button:disabled{opacity:.3}.note{font:10px "DM Mono",monospace;letter-spacing:.08em;color:#aaa;margin-top:30px;line-height:1.6}.loading{padding:20vh 8vw;font-size:18px;color:var(--muted)}
+@media(max-width:650px){.slide{padding:95px 22px 100px;min-height:100svh}.top{padding:15px 20px}.stat-grid{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}.months{height:220px;gap:3px}.month small{display:none}.month label{font-size:8px;transform:rotate(-45deg);transform-origin:center top;margin-top:8px}.albums{gap:8px}.album{padding:8px}.album strong{font-size:12px}.rank{grid-template-columns:28px 1fr auto;gap:8px}.rank .count{font-size:11px}.controls{right:12px;bottom:12px}.hero .year{bottom:10vh}.big-number{font-size:clamp(70px,22vw,130px)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<nav class="top"><a href="./" class="back">← arquivo pessoal</a><a href="https://www.last.fm/user/danielnbl" target="_blank" rel="noopener">LAST.FM ↗</a></nav>
+<div id="app"><div class="loading">Carregando seu ano em música…</div></div>
+<div class="controls"><button id="prev" aria-label="Tela anterior">←</button><button id="next" aria-label="Próxima tela">→</button></div>
+<script>
+(async()=>{
+const app=document.getElementById("app");
+const fmt=n=>new Intl.NumberFormat("pt-BR").format(n);
+const monthNames=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+const get=async p=>{const r=await fetch(p);if(!r.ok)throw Error("Não foi possível carregar "+p);return r.json()};
+try{
+ const index=await get("./lastfm/index.json");
+ const snaps=await Promise.all(index.months.map(m=>get("./lastfm/"+m.file)));
+ const archive=await get("./lastfm/plays.json");
+ const plays=archive.plays||[];
+ const total=snaps.reduce((s,m)=>s+(m.tracked_plays||0),0);
+ const peak=snaps.reduce((a,b)=>a.tracked_plays>b.tracked_plays?a:b);
+ const avg=Math.round(total/365);
+ const artists={},albums={},tracks={};
+ snaps.forEach(s=>(s.albums||[]).forEach(a=>{
+  const ak=a.artist+"|||"+a.name;
+  if(!albums[ak])albums[ak]={artist:a.artist,name:a.name,count:0,months:0,image:a.image||""};
+  albums[ak].count+=a.play_count;albums[ak].months++;
+  if(!artists[a.artist])artists[a.artist]={name:a.artist,count:0,albums:0};
+  artists[a.artist].count+=a.play_count;artists[a.artist].albums++;
+ }));
+ plays.forEach(p=>{
+  const k=p.artist+"|||"+p.track;
+  if(!tracks[k])tracks[k]={artist:p.artist,name:p.track,count:0};
+  tracks[k].count++;
+ });
+ const topArtists=Object.values(artists).sort((a,b)=>b.count-a.count).slice(0,8);
+ const topAlbums=Object.values(albums).sort((a,b)=>b.count-a.count).slice(0,3);
+ const topTracks=Object.values(tracks).sort((a,b)=>b.count-a.count).slice(0,8);
+ const dateRange=plays.length?[plays.map(p=>p.played_at).sort()[0],plays.map(p=>p.played_at).sort().at(-1)]:[];
+ const dateLabel=dateRange.length?dateRange.map(d=>new Intl.DateTimeFormat("pt-BR",{day:"2-digit",month:"short"}).format(new Date(d))).join("–"):"sem datas";
+ const peakName=new Date(2026,peak.month-1,1).toLocaleDateString("pt-BR",{month:"long"});
+ const slide=(cls,kicker,title,body)=>'<section class="slide '+cls+'"><div class="kicker">'+kicker+'</div>'+title+body+'</section>';
+ let out='';
+ out+=slide("hero","DANIEL NEVES · LAST.FM WRAPPED 2026",'<h1>Seu ano.<br><em>Seu som.</em></h1>','<p class="sub">Do repeat sem culpa às descobertas que entraram na rotação. Aqui está a trilha sonora do seu 2026.</p><div class="year">2026</div>');
+ out+=slide("","01 / O TAMANHO DO ANO",'<div class="big-number">'+fmt(total)+'</div>','<p class="big-label">reproduções registradas ao longo do ano.</p><div class="stat-grid"><div class="stat"><strong>'+fmt(avg)+'</strong><span>por dia · média anual</span></div><div class="stat"><strong>'+fmt(Math.round(total/12))+'</strong><span>por mês · média simples</span></div><div class="stat"><strong>'+fmt(plays.length)+'</strong><span>faixas no arquivo recente</span></div></div><p class="aside">O total anual vem dos snapshots mensais calculados a partir do backup completo. O arquivo incremental de faixas disponível nesta publicação cobre apenas '+dateLabel+'; ele não representa todas as músicas ouvidas no ano.</p>');
+ let bars='<div class="months">'+snaps.map(s=>'<div class="month"><small>'+fmt(s.tracked_plays)+'</small><div class="bar '+(s.month===peak.month?'peak':'')+'" style="height:'+Math.max(4,s.tracked_plays/Math.max(...snaps.map(x=>x.tracked_plays))*100)+'%"></div><label>'+monthNames[s.month-1]+'</label></div>').join("")+'</div>';
+ out+=slide("","02 / QUANDO O REPEAT PEGOU",'<h2 style="font-size:clamp(38px,7vw,86px);letter-spacing:-.07em;line-height:.95">Seu mês mais<br><em style="font-family:Instrument Serif;color:var(--pink);font-weight:400">barulhento.</em></h2>',bars+'<p class="big-label"><strong>'+peakName+'</strong> liderou com <strong>'+fmt(peak.tracked_plays)+'</strong> reproduções.</p><p class="aside">Dezembro está parcial (dados até 19/12). Por isso, não entra numa comparação direta de mês cheio.</p>');
+ out+=slide("","03 / ARTISTAS EM ROTAÇÃO",'<h2 style="font-size:clamp(42px,8vw,92px);letter-spacing:-.08em;line-height:.9">Os nomes que<br><em style="font-family:Instrument Serif;color:var(--lime);font-weight:400">voltaram sempre.</em></h2>','<div class="rank-list">'+topArtists.slice(0,6).map((a,i)=>'<div class="rank"><span class="n">0'+(i+1)+'</span><div><strong>'+a.name+'</strong><small>'+a.albums+' álbuns no Top 3 mensal</small></div><span class="count">'+fmt(a.count)+'</span></div>').join("")+'</div><p class="note">RANKING PARCIAL: soma das reproduções dos álbuns que apareceram no Top 3 de cada mês. Não é o total anual completo de cada artista.</p>');
+ out+=slide("","04 / ÁLBUNS QUE MARCARAM O ANO",'<h2 style="font-size:clamp(42px,8vw,92px);letter-spacing:-.08em;line-height:.9">No repeat.<br><em style="font-family:Instrument Serif;color:var(--pink);font-weight:400">No regrets.</em></h2>','<div class="albums">'+topAlbums.map((a,i)=>'<article class="album">'+(a.image?'<img src="'+a.image+'" alt="" loading="lazy">':'<div class="cover">'+(i+1)+'</div>')+'<strong>'+a.name+'</strong><small>'+a.artist+'</small><div class="plays">'+fmt(a.count)+' plays · '+a.months+' meses no Top 3</div></article>').join("")+'</div><p class="note">Contagem acumulada nos snapshots mensais do Top 3 de álbuns.</p>');
+ out+=slide("","05 / AS FAIXAS QUE APARECEM NO RECORTE",'<h2 style="font-size:clamp(40px,7vw,82px);letter-spacing:-.08em;line-height:.9">Pequena amostra.<br><em style="font-family:Instrument Serif;color:var(--orange);font-weight:400">Grande replay.</em></h2>','<div class="track-cloud">'+topTracks.slice(0,8).map(t=>'<div class="track"><b>'+t.name+'</b><small>'+t.artist+' · '+t.count+' plays</small></div>').join("")+'</div><p class="aside">Estas são as faixas mais repetidas no arquivo incremental disponível ('+fmt(plays.length)+' scrobbles entre '+dateLabel+'), não o Top músicas de 2026. O backup anual consolidado guardado no site contém rankings de álbuns por mês, mas não o detalhe de todas as faixas.</p>');
+ const first=topAlbums[0]||{name:"seus favoritos",artist:""};
+ out+=slide("","06 / LEITURA DO SEU ANO",'<h2 style="font-size:clamp(48px,9vw,110px);letter-spacing:-.09em;line-height:.88">A trilha<br><em style="font-family:Instrument Serif;color:var(--lime);font-weight:400">não mente.</em></h2>','<div class="callout"><p>Se 2026 tivesse um <strong>crédito de encerramento</strong>, '+first.artist+' estaria na tela — e “'+first.name+'” tocaria enquanto sobem os nomes.</p></div><p class="aside">O ano teve pico em '+peakName+', e os álbuns mais persistentes foram aqueles que conseguiram voltar ao Top 3 em mais de um mês. Isso é recorrência, não só um pico de lançamento.</p>');
+ out+=slide("footer-slide","FIM DA TRANSMISSÃO · 2026",'<h2>Até a próxima<br><em>faixa.</em></h2>','<p class="sub">Obrigado por ouvir junto. Seu histórico continua no Last.fm — e seu arquivo pessoal continua crescendo.</p><div class="actions"><a class="btn primary" href="https://www.last.fm/user/danielnbl" target="_blank" rel="noopener">Abrir meu Last.fm ↗</a><a class="btn" href="./">Voltar ao arquivo</a><button class="btn" id="restart">Rever Wrapped ↺</button></div><p class="note">DADOS: ARQUIVO LAST.FM · FUSO AMERICA/FORTALEZA · DEZEMBRO PARCIAL ATÉ 19/12/2026.</p>');
+ app.innerHTML=out;
+ const slides=[...document.querySelectorAll(".slide")];let active=0;
+ const go=n=>{active=Math.max(0,Math.min(slides.length-1,n));slides[active].scrollIntoView({behavior:"smooth"});document.getElementById("prev").disabled=active===0;document.getElementById("next").disabled=active===slides.length-1;document.getElementById("progress").style.width=((active+1)/slides.length*100)+"%"};
+ document.getElementById("prev").onclick=()=>go(active-1);document.getElementById("next").onclick=()=>go(active+1);
+ document.getElementById("restart").onclick=()=>go(0);
+ document.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key===" "){e.preventDefault();go(active+1)}if(e.key==="ArrowLeft"){e.preventDefault();go(active-1)}});
+ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){active=slides.indexOf(e.target);document.getElementById("progress").style.width=((active+1)/slides.length*100)+"%";document.getElementById("prev").disabled=active===0;document.getElementById("next").disabled=active===slides.length-1}}),{threshold:.6});
+ slides.forEach(s=>observer.observe(s));go(0);
+}catch(e){app.innerHTML='<div class="loading">Não foi possível montar o Wrapped: '+String(e.message||e)+'<br><a href="./">Voltar ao arquivo pessoal</a></div>';console.error(e)}
+})();
+</script>
+</body></html>
