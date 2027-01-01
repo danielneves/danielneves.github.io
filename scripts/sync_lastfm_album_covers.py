@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Find and store missing monthly Last.fm album artwork locally.
 
+Also downloads the Wrapped artwork listed in media/lastfm/covers-wrapped.json.
+
 Uses public iTunes Search and Deezer catalog endpoints as artwork sources.
 Only exact normalized artist + album matches are accepted.
 """
