@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#111111">
-<meta name="description" content="Meu 2026 no Letterboxd: filmes, notas, hábitos e maratonas.">
+<meta name="description" content="Meu 2026 no Letterboxd: filmes, notas, hábitos e maratonas — uma retrospectiva em linguagem visual Letterboxd.">
 <meta property="og:title" content="Meu 2026 no Letterboxd">
 <meta property="og:description" content="Um ano de filmes, revisitas e descobertas.">
 <title>Meu 2026 no Letterboxd · Daniel Neves</title>
@@ -12,45 +12,45 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#111;--fg:#f7f5f5;--muted:#b9b1b1;--red:#ff8000;--pink:#ffb000;--purple:#a64d00;--line:#ffffff24}
+:root{color-scheme:dark;--bg:#14181c;--fg:#eef4fa;--muted:#99aabb;--red:#00e054;--pink:#ff8000;--purple:#40bcf4;--line:#445566}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font-family:"DM Sans",sans-serif;overflow-x:hidden}
 a{color:inherit}.top{position:fixed;z-index:20;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:18px 5vw;mix-blend-mode:difference}.top a{text-decoration:none;font:11px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
 .progress{height:3px;position:fixed;z-index:30;top:0;left:0;width:0;background:var(--red)}
 .slide{min-height:100svh;padding:110px max(7vw,24px) 100px;display:flex;flex-direction:column;justify-content:center;position:relative;isolation:isolate;overflow:hidden}
 .slide:after{content:"";position:absolute;inset:0;z-index:-1;opacity:.12;pointer-events:none;background-image:radial-gradient(#fff .55px,transparent .55px);background-size:5px 5px}
-.hero{background:radial-gradient(ellipse at 75% 30%,#783600 0,transparent 40%),linear-gradient(140deg,#141414,#351900 60%,#9b4800)}
-.tint{background:radial-gradient(ellipse at 90% 85%,#4b2600 0,transparent 50%)}
+.hero{background:radial-gradient(ellipse at 75% 30%,#16452f 0,transparent 42%),linear-gradient(140deg,#14181c,#1d2b36 62%,#253c4c)}
+.tint{background:radial-gradient(ellipse at 90% 85%,#183c32 0,transparent 50%)}
 .kicker{font:11px "DM Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 h1{font-size:clamp(65px,13vw,180px);line-height:.78;letter-spacing:-.095em;max-width:1100px;margin:42px 0 30px}
 h1 em,h2 em{font-family:"Instrument Serif",serif;font-weight:400;color:var(--red)}
 h2{font-size:clamp(42px,7vw,86px);letter-spacing:-.075em;line-height:.92;margin:24px 0 12px;max-width:1000px}
-.sub{font-size:clamp(16px,2vw,22px);max-width:620px;color:#e6dfea;line-height:1.5}
+.sub{font-size:clamp(16px,2vw,22px);max-width:620px;color:#d7e4ef;line-height:1.5}
 .year{position:absolute;right:7vw;bottom:8vh;font:clamp(80px,16vw,210px) "DM Mono",monospace;letter-spacing:-.12em;color:#ffffff20}
 .big{font-size:clamp(90px,20vw,240px);font-weight:800;letter-spacing:-.1em;line-height:.9;color:var(--red);margin:25px 0}
 .aside{color:var(--muted);font-size:14px;line-height:1.65;max-width:760px;margin-top:20px}
-.note{font:10px "DM Mono",monospace;letter-spacing:.07em;color:#aaa;margin-top:25px;line-height:1.7;text-transform:uppercase}
+.note{font:10px "DM Mono",monospace;letter-spacing:.07em;color:#99aabb;margin-top:25px;line-height:1.7;text-transform:uppercase}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:35px;max-width:1000px}
-.stat,.card{padding:21px;border:1px solid var(--line);background:#ffffff0a;border-radius:16px}
+.stat,.card{padding:21px;border:1px solid var(--line);background:#2c3440aa;border-radius:8px}
 .stat strong{display:block;font-size:clamp(28px,4vw,48px);letter-spacing:-.06em}.stat span{display:block;font:10px "DM Mono",monospace;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-top:8px;line-height:1.45}
 .months{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:38px;max-width:1100px}
-.month{padding:15px;border:1px solid var(--line);border-radius:13px;background:#ffffff08}.month.peak{border-color:var(--red);background:#ff800018}
+.month{padding:15px;border:1px solid var(--line);border-radius:6px;background:#2c3440aa}.month.peak{border-color:var(--red);background:#00e05412}
 .month label{display:flex;justify-content:space-between;font:10px "DM Mono",monospace;color:var(--muted);text-transform:uppercase}
-.month b{font-size:26px;display:block;margin-top:12px}.bar{height:5px;background:#ffffff18;border-radius:9px;margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--red));width:var(--w)}
+.month b{font-size:26px;display:block;margin-top:12px}.bar{height:5px;background:#445566;border-radius:9px;margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--red));width:var(--w)}
 .ranking{display:grid;gap:8px;max-width:950px;margin-top:30px}
 .film{display:grid;grid-template-columns:32px 58px 1fr auto;align-items:center;gap:14px;padding:9px 0;border-bottom:1px solid var(--line)}
-.film .n{font:14px "DM Mono",monospace;color:var(--red)}.film img,.poster-ph{width:58px;height:82px;object-fit:cover;border-radius:6px;background:linear-gradient(135deg,#533e77,#d14f8a)}
+.film .n{font:14px "DM Mono",monospace;color:var(--red)}.film img,.poster-ph{width:58px;height:82px;object-fit:cover;border-radius:4px;background:linear-gradient(135deg,#2c3440,#445566)}
 .poster-ph{display:grid;place-items:center;color:#fff8;font-weight:800}
 .film strong{font-size:clamp(15px,2vw,21px);display:block;line-height:1.15}.film small{color:var(--muted);font-size:12px;display:block;margin-top:5px}
 .score{font:14px "DM Mono",monospace;color:var(--red);white-space:nowrap}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:35px;max-width:1100px}
 .card .tag{font:10px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
 .card h3{font-size:clamp(22px,3vw,34px);letter-spacing:-.05em;margin:14px 0 8px}.card p{font-size:14px;color:var(--muted);line-height:1.6;margin:0}
-.callout{padding:clamp(25px,5vw,55px);border-radius:24px;background:linear-gradient(135deg,#321800,#7c3900 65%,#d56b00);max-width:950px;margin-top:32px}
+.callout{padding:clamp(25px,5vw,55px);border-radius:24px;background:linear-gradient(135deg,#1d2b36,#24513b 65%,#007c39);max-width:950px;margin-top:32px}
 .callout p{font:clamp(29px,4.5vw,54px)/1.05 "Instrument Serif",serif;margin:0}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}.btn{border:1px solid #ffffff55;padding:13px 18px;border-radius:100px;text-decoration:none;font-size:12px;text-transform:uppercase;background:#ffffff0b;cursor:pointer;color:var(--fg);font-family:inherit}.btn.primary{background:var(--red);border-color:var(--red);color:#17100a;font-weight:800}
-.controls{position:fixed;right:22px;bottom:22px;z-index:25;display:flex;gap:8px}.controls button{border:1px solid #ffffff55;background:#171717cc;color:white;border-radius:50%;width:44px;height:44px;font-size:18px;cursor:pointer}.controls button:disabled{opacity:.3}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}.btn{border:1px solid #445566;padding:13px 18px;border-radius:100px;text-decoration:none;font-size:12px;text-transform:uppercase;background:#2c3440;cursor:pointer;color:var(--fg);font-family:inherit}.btn.primary{background:var(--red);border-color:var(--red);color:#101a15;font-weight:800}
+.controls{position:fixed;right:22px;bottom:22px;z-index:25;display:flex;gap:8px}.controls button{border:1px solid #ffffff55;background:#2c3440ee;color:white;border-radius:50%;width:44px;height:44px;font-size:18px;cursor:pointer}.controls button:disabled{opacity:.3}
 .counter{position:fixed;left:22px;bottom:30px;z-index:25;font:11px "DM Mono",monospace;color:#ffffffaa;letter-spacing:.12em}
-.loading{padding:20vh 8vw;color:var(--muted)}.footer{background:radial-gradient(ellipse at 20% 30%,#713500 0,transparent 40%),#111}
+.loading{padding:20vh 8vw;color:var(--muted)}.footer{background:radial-gradient(ellipse at 20% 30%,#17432f 0,transparent 40%),#14181c}
 @media(max-width:850px){.stats{grid-template-columns:repeat(2,1fr)}.months{grid-template-columns:repeat(3,1fr)}.cards{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.slide{padding:95px 22px 105px}.months{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr}.film{grid-template-columns:22px 46px 1fr auto;gap:10px}.film img,.poster-ph{width:46px;height:66px}.controls{right:12px;bottom:12px}.counter{left:14px;bottom:24px}.stats{gap:8px}.stat{padding:16px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
@@ -91,7 +91,7 @@ const poster=(x)=>{const key=(x.title.toLowerCase().normalize("NFD").replace(/[\
 const filmRows=topRated.map((x,i)=>'<div class="film"><span class="n">'+String(i+1).padStart(2,"0")+'</span>'+(poster(x)?'<img src="'+esc(poster(x))+'" alt="Pôster de '+esc(x.title)+'" loading="lazy">':'<div class="poster-ph">▶</div>')+'<div><strong>'+esc(x.title)+'</strong><small>'+x.release+' · assistido em '+day(x.date)+'</small></div><span class="score">'+x.rating.toFixed(1).replace(".",",")+' ★</span></div>').join("");
 const slide=(cls,k,body)=>'<section class="slide '+cls+'"><div class="kicker">'+k+'</div>'+body+'</section>';
 let out=slide("hero","SEU ANO EM FILMES · LETTERBOXD",
-'<h1>THE<br><em>2026</em><br>REWIND.</h1><p class="sub">Um ano de histórias, sessões, revisitas e algumas pausas entre um filme e outro.</p><div class="year">2026</div>');
+'<h1>YOUR<br><em>2026</em><br>IN FILMS.</h1><p class="sub">Um ano contado em filmes. 58 registros, novas obsessões e histórias que ficaram na memória.</p><div class="year">2026</div>');
 out+=slide("tint","01 / O ANO EM NÚMEROS",
 '<h2>Você deu play<br><em>'+entries.length+' vezes.</em></h2><div class="stats"><div class="stat"><strong>'+entries.length+'</strong><span>registros assistidos</span></div><div class="stat"><strong>'+avg.toFixed(2).replace(".",",")+'</strong><span>nota média · '+rated.length+' avaliados</span></div><div class="stat"><strong>'+rewatches.length+'</strong><span>reassistidas</span></div><div class="stat"><strong>'+release2026+'</strong><span>filmes lançados em 2026</span></div></div><p class="aside">Seu diário começou em '+day(entries[0].date)+' e terminou em '+day(entries.at(-1).date)+'. '+release2025+' títulos eram de 2025 e '+older+' de anos anteriores.</p>');
 out+=slide("","02 / CALENDÁRIO DE SESSÕES",
