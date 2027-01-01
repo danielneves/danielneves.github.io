@@ -16,9 +16,10 @@
       "artist": "Pabllo Vittar",
       "name": "LOST IN LUST",
       "play_count": 48,
-      "image": "",
+      "image": "./assets/covers/lastfm/album-126bc8ae9fbc855ef569.jpg",
       "url": "",
-      "rank": 1
+      "rank": 1,
+      "image_source": "Deezer"
     },
     {
       "artist": "Ariana Grande",
@@ -33,9 +34,10 @@
       "artist": "Katy da Voz e as abusadas",
       "name": "PARA SEMPRE ATORMENTADAS Y REMIXADAS",
       "play_count": 22,
-      "image": "",
+      "image": "./assets/covers/lastfm/album-caf96237c85f8453f028.jpg",
       "url": "",
-      "rank": 3
+      "rank": 3,
+      "image_source": "Deezer"
     }
   ]
 }

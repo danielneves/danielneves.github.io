@@ -16,17 +16,19 @@
       "artist": "PinkPantheress",
       "name": "Fancy Some More?",
       "play_count": 44,
-      "image": "",
+      "image": "./assets/covers/lastfm/album-3ce013da878e00f574f4.jpg",
       "url": "",
-      "rank": 1
+      "rank": 1,
+      "image_source": "Deezer"
     },
     {
       "artist": "Bad Bunny",
       "name": "DeBÍ TiRAR MáS FOToS",
       "play_count": 38,
-      "image": "",
+      "image": "./assets/covers/lastfm/album-67d585a1b483cf01b18f.jpg",
       "url": "",
-      "rank": 2
+      "rank": 2,
+      "image_source": "Deezer"
     },
     {
       "artist": "Charli xcx",

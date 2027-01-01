@@ -33,9 +33,10 @@
       "artist": "ROSALÍA",
       "name": "LUX (Complete Works)",
       "play_count": 38,
-      "image": "",
+      "image": "./assets/covers/lastfm/album-dde6467f5c9cb608d502.jpg",
       "url": "",
-      "rank": 3
+      "rank": 3,
+      "image_source": "Deezer"
     }
   ]
 }

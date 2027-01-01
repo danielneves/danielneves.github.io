@@ -16,9 +16,10 @@
       "artist": "Jorja Smith",
       "name": "What Are the Odds",
       "play_count": 145,
-      "image": "",
+      "image": "./assets/covers/lastfm/album-555bb43c498cf2fadbf2.jpg",
       "url": "",
-      "rank": 1
+      "rank": 1,
+      "image_source": "Deezer"
     },
     {
       "artist": "Totô de Babalong",

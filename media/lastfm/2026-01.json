@@ -24,9 +24,10 @@
       "artist": "Gaby Amarantos",
       "name": "Rock Doido",
       "play_count": 39,
-      "image": "",
+      "image": "./assets/covers/lastfm/album-54ca3bcd01dbf6183fab.jpg",
       "url": "",
-      "rank": 2
+      "rank": 2,
+      "image_source": "Deezer"
     },
     {
       "artist": "ROSALÍA",

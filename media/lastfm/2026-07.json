@@ -16,9 +16,10 @@
       "artist": "Madonna",
       "name": "CONFESSIONS II",
       "play_count": 199,
-      "image": "",
+      "image": "./assets/covers/lastfm/album-bd6815a3ba88b0b1a7d8.jpg",
       "url": "",
-      "rank": 1
+      "rank": 1,
+      "image_source": "Deezer"
     },
     {
       "artist": "Milo j",

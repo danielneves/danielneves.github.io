@@ -16,9 +16,10 @@
       "artist": "Pabllo Vittar",
       "name": "LOST IN LUST",
       "play_count": 55,
-      "image": "",
+      "image": "./assets/covers/lastfm/album-126bc8ae9fbc855ef569.jpg",
       "url": "",
-      "rank": 1
+      "rank": 1,
+      "image_source": "Deezer"
     },
     {
       "artist": "Tinashe",

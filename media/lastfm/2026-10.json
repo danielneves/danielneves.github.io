@@ -16,9 +16,10 @@
       "artist": "Pabllo Vittar",
       "name": "LOST IN LUST",
       "play_count": 192,
-      "image": "",
+      "image": "./assets/covers/lastfm/album-126bc8ae9fbc855ef569.jpg",
       "url": "",
-      "rank": 1
+      "rank": 1,
+      "image_source": "Deezer"
     },
     {
       "artist": "Tinashe",
@@ -32,9 +33,10 @@
       "artist": "Jorja Smith",
       "name": "What Are the Odds",
       "play_count": 53,
-      "image": "",
+      "image": "./assets/covers/lastfm/album-555bb43c498cf2fadbf2.jpg",
       "url": "",
-      "rank": 3
+      "rank": 3,
+      "image_source": "Deezer"
     }
   ]
 }
