@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#14181c">
 <meta name="description" content="Meu 2026 no Letterboxd: filmes, notas, hábitos e maratonas — uma retrospectiva em linguagem visual Letterboxd.">
 <meta property="og:title" content="Meu 2026 no Letterboxd">
 <meta property="og:description" content="Um ano de filmes, revisitas e descobertas.">
@@ -65,11 +65,43 @@ h2{font-size:clamp(42px,7vw,86px);letter-spacing:-.075em;line-height:.92;margin:
 .film{border-bottom:1px solid #2c3440}.film img,.poster-ph{border-radius:4px;box-shadow:0 2px 10px #0005}
 .stat,.card,.month{border-radius:6px;background:#2c3440a8;border-color:#445566}.month.peak{border-color:#00e054;background:#00e05412}.btn{border-radius:4px}
 @media(max-width:650px){.hero .poster-wall{right:-7vw;top:22vh;width:75vw;height:53vh;opacity:.45}.hero h1{max-width:90%}.hero .sub{max-width:82%}}
+
+/* Official Letterboxd palette and UI language */
+:root{color-scheme:dark;--bg:#14181c;--fg:#fff;--muted:#99aabb;--red:#00e054;--pink:#40bcf4;--purple:#ff8000;--line:#2c3440}
+body{background:#14181c;color:#fff}
+.top{mix-blend-mode:normal;background:linear-gradient(180deg,#14181cdd,transparent)}
+.top a{color:#99aabb}.top a:hover,a:hover{color:#40bcf4}
+.progress{background:#00e054}
+.slide:after{opacity:.08;background-image:radial-gradient(#99aabb .5px,transparent .5px)}
+.hero{background:radial-gradient(ellipse at 78% 28%,#1b382b 0,transparent 38%),linear-gradient(135deg,#14181c,#19232b 72%,#202830)}
+.tint{background:radial-gradient(ellipse at 88% 82%,#183329 0,transparent 48%)}
+.footer{background:radial-gradient(ellipse at 20% 30%,#183329 0,transparent 40%),#14181c}
+h1 em,h2 em,.big,.score,.film .n,.card .tag{color:#00e054}
+.month.peak{border-color:#00e054;background:#00e05412}
+.bar i{background:linear-gradient(90deg,#40bcf4,#00e054)}
+.stat,.card,.month{background:#2c3440;border:1px solid #445566;border-radius:8px}
+.stat span,.month label,.film small,.card p,.aside{color:#99aabb}
+.film{border-bottom:1px solid #2c3440}
+.film img,.poster-ph{border-radius:4px;outline:1px solid #445566}
+.callout{background:linear-gradient(135deg,#202830,#2c3440);border-left:4px solid #00e054;border-radius:8px}
+.callout p{color:#fff}
+.btn{border:1px solid #445566;border-radius:6px;background:#2c3440;color:#fff}
+.btn:hover{border-color:#40bcf4;color:#40bcf4}
+.btn.primary{background:#00ac1c;border-color:#00ac1c;color:#14181c}
+.controls button{background:#2c3440;border-color:#445566}
+.counter{color:#99aabb;mix-blend-mode:normal}
+.year{color:#ffffff12}
+.poster-wall img{outline:1px solid #445566}
+.brand-lockup{display:inline-flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.04em;color:#fff}
+.brand-dots{display:inline-flex;align-items:center}
+.brand-dots i{display:block;width:12px;height:12px;border-radius:50%;margin-left:-2px;border:1px solid #14181c}
+.brand-dots i:nth-child(1){background:#ff8000}.brand-dots i:nth-child(2){background:#00e054}.brand-dots i:nth-child(3){background:#40bcf4}
+@media(max-width:650px){.brand-dots i{width:10px;height:10px}}
 </style>
 </head>
 <body>
 <div class="progress" id="progress"></div>
-<nav class="top"><a href="./">← arquivo pessoal</a><a href="https://letterboxd.com/danielneves/" target="_blank" rel="noopener">LETTERBOXD ↗</a></nav>
+<nav class="top"><a href="./">← arquivo pessoal</a><a class="brand-lockup" href="https://letterboxd.com/danielneves/" target="_blank" rel="noopener"><span class="brand-dots"><i></i><i></i><i></i></span> Letterboxd ↗</a></nav>
 <div id="app"><div class="loading">Rebobinando seu 2026…</div></div>
 <div class="counter" id="counter"></div>
 <div class="controls"><button id="prev" aria-label="Tela anterior">←</button><button id="next" aria-label="Próxima tela">→</button></div>
@@ -103,7 +135,7 @@ const filmRows=topRated.map((x,i)=>'<div class="film"><span class="n">'+String(i
 const heroPosters=topRated.slice(0,8).map(x=>poster(x)?'<img src="'+esc(poster(x))+'" alt="" loading="eager">':'').filter(Boolean).join("");
 const slide=(cls,k,body)=>'<section class="slide '+cls+'"><div class="kicker">'+k+'</div>'+body+'</section>';
 let out=slide("hero","SEU ANO EM FILMES · LETTERBOXD",
-'<h1>YOUR<br><em>2026</em><br>IN FILMS.</h1><p class="sub">Um ano contado em filmes. 58 registros, novas obsessões e histórias que ficaram na memória.</p><div class="poster-wall" aria-hidden="true">'+heroPosters+' </div><div class="year">2026</div>');
+'<h1>MEU 2026<br><em>EM FILMES.</em></h1><p class="sub">Um ano de filmes, descobertas e histórias que ficaram na memória.</p><div class="poster-wall" aria-hidden="true">'+heroPosters+' </div><div class="year">2026</div>');
 out+=slide("tint","01 / O ANO EM NÚMEROS",
 '<h2>Você deu play<br><em>'+entries.length+' vezes.</em></h2><div class="stats"><div class="stat"><strong>'+entries.length+'</strong><span>registros assistidos</span></div><div class="stat"><strong>'+avg.toFixed(2).replace(".",",")+'</strong><span>nota média · '+rated.length+' avaliados</span></div><div class="stat"><strong>'+rewatches.length+'</strong><span>reassistidas</span></div><div class="stat"><strong>'+release2026+'</strong><span>filmes lançados em 2026</span></div></div><p class="aside">Seu diário começou em '+day(entries[0].date)+' e terminou em '+day(entries.at(-1).date)+'. '+release2025+' títulos eram de 2025 e '+older+' de anos anteriores.</p>');
 out+=slide("","02 / CALENDÁRIO DE SESSÕES",
