@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#101010;--fg:#f7f5ef;--muted:#b9b6ae;--lime:#c6ff00;--pink:#ff5ca8;--purple:#8b6cff;--orange:#ff9d45;--cyan:#4dd8ff}
+:root{color-scheme:dark;--bg:#101010;--fg:#f7f5f5;--muted:#b9b1b1;--lime:#d51027;--pink:#ff3348;--purple:#8f0d20;--orange:#ff6b72;--cyan:#4dd8ff}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font-family:"DM Sans",sans-serif;overflow-x:hidden}a{color:inherit}
 .top{position:fixed;z-index:20;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;mix-blend-mode:difference}
 .top a{text-decoration:none;font-size:12px;letter-spacing:.12em;text-transform:uppercase}.top .back{opacity:.75}
@@ -25,7 +25,7 @@ main{overflow:hidden}.slide{min-height:100svh;padding:110px max(7vw,24px) 100px;
 h1,h2,p{margin-top:0}h2{font-size:clamp(40px,7.5vw,88px);letter-spacing:-.075em;line-height:.92;margin:26px 0 8px;max-width:1000px}
 h2 em{font-family:"Instrument Serif",serif;font-weight:400;color:var(--lime)}
 h2 em.pink{color:var(--pink)}h2 em.orange{color:var(--orange)}h2 em.cyan{color:var(--cyan)}
-.hero{background:radial-gradient(ellipse at 75% 35%,#7145a6 0,transparent 37%),linear-gradient(140deg,#141414 5%,#30204d 55%,#a62d68 120%)}
+.hero{background:radial-gradient(ellipse at 75% 35%,#8f0d20 0,transparent 37%),linear-gradient(140deg,#141414 5%,#3a1018 55%,#9d1025 120%)}
 .hero h1{font-size:clamp(64px,13vw,190px);line-height:.78;letter-spacing:-.095em;max-width:1100px;margin:42px 0 32px}
 .hero h1 em{font-family:"Instrument Serif",serif;font-weight:400;letter-spacing:-.055em;color:var(--lime)}
 .sub{font-size:clamp(16px,2vw,22px);max-width:560px;color:#e6dfea;line-height:1.5}
@@ -41,7 +41,7 @@ h2 em.pink{color:var(--pink)}h2 em.orange{color:var(--orange)}h2 em.cyan{color:v
 .stat span{display:block;font:10px "DM Mono",monospace;color:var(--muted);letter-spacing:.09em;text-transform:uppercase;margin-top:9px;line-height:1.5}
 .years{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:42px;max-width:1050px}
 .year-card{border:1px solid #ffffff24;background:#ffffff08;border-radius:18px;padding:24px}
-.year-card.now{border-color:var(--lime);background:linear-gradient(160deg,#c6ff0018,#ffffff06)}
+.year-card.now{border-color:var(--lime);background:linear-gradient(160deg,#d5102718,#ffffff06)}
 .year-card .y{font:13px "DM Mono",monospace;letter-spacing:.14em;color:var(--muted)}
 .year-card .total{font-size:clamp(38px,5vw,62px);font-weight:800;letter-spacing:-.07em;line-height:1;margin:14px 0 4px}
 .year-card.now .total{color:var(--lime)}
@@ -72,7 +72,7 @@ h2 em.pink{color:var(--pink)}h2 em.orange{color:var(--orange)}h2 em.cyan{color:v
 .album .plays{font:10px "DM Mono",monospace;color:var(--lime);margin-top:10px;line-height:1.6}
 .months-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:38px;max-width:1150px}
 .month-card{border:1px solid #ffffff20;background:#ffffff07;border-radius:16px;padding:18px;min-width:0}
-.month-card.peak{border-color:var(--pink);background:linear-gradient(160deg,#ff5ca81c,#ffffff05)}
+.month-card.peak{border-color:var(--pink);background:linear-gradient(160deg,#ff33481c,#ffffff05)}
 .month-card .m{font:11px "DM Mono",monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
 .month-card .m b{color:var(--fg)}
 .month-card h3{margin:14px 0 2px;font-size:19px;letter-spacing:-.03em;line-height:1.12}
@@ -101,7 +101,7 @@ h2 em.pink{color:var(--pink)}h2 em.orange{color:var(--orange)}h2 em.cyan{color:v
 .card h3{font-size:clamp(21px,2.6vw,30px);letter-spacing:-.04em;line-height:1.05;margin:14px 0 10px}
 .card p{color:var(--muted);font-size:14px;line-height:1.6;margin:0}
 .card p b{color:var(--fg)}
-.callout{padding:clamp(24px,5vw,55px);border-radius:24px;background:linear-gradient(135deg,#35234e,#632d64 60%,#b14c70);max-width:950px;margin-top:38px}
+.callout{padding:clamp(24px,5vw,55px);border-radius:24px;background:linear-gradient(135deg,#3a1018,#861326 60%,#d51027);max-width:950px;margin-top:38px}
 .callout p{font-family:"Instrument Serif",serif;font-size:clamp(28px,4.6vw,54px);line-height:1.05;margin:0}
 .callout strong{color:var(--lime);font-weight:400}
 .hours{display:flex;align-items:end;gap:3px;height:200px;max-width:1000px;margin-top:42px}
@@ -114,7 +114,7 @@ h2 em.pink{color:var(--pink)}h2 em.orange{color:var(--orange)}h2 em.cyan{color:v
 .evo-row.head{font:10px "DM Mono",monospace;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
 .evo-row .v{font:14px "DM Mono",monospace;text-align:right;color:var(--muted)}
 .evo-row .v.now{color:var(--lime);font-weight:700}
-.footer-slide{background:radial-gradient(ellipse at 20% 30%,#3b5c19 0,transparent 40%),#111}
+.footer-slide{background:radial-gradient(ellipse at 20% 30%,#65101c 0,transparent 40%),#111}
 .footer-slide h2{font-size:clamp(56px,11vw,150px)}
 .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
 .btn{border:1px solid #ffffff55;padding:13px 18px;border-radius:100px;text-decoration:none;font-size:12px;letter-spacing:.06em;text-transform:uppercase;background:#ffffff0b;cursor:pointer;color:var(--fg);font-family:inherit}
