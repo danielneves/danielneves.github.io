@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14181c">
+<meta name="description" content="Meu 2026 no Letterboxd: filmes, notas, hábitos e maratonas — uma retrospectiva em linguagem visual Letterboxd.">
+<meta property="og:title" content="Meu 2026 no Letterboxd">
+<meta property="og:description" content="Um ano de filmes, revisitas e descobertas.">
+<title>Meu 2026 no Letterboxd · Daniel Neves</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#14181c;--fg:#eef4fa;--muted:#99aabb;--red:#00e054;--pink:#ff8000;--purple:#40bcf4;--line:#445566}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font-family:"DM Sans",sans-serif;overflow-x:hidden}
+a{color:inherit}.top{position:fixed;z-index:20;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:18px 5vw;mix-blend-mode:difference}.top a{text-decoration:none;font:11px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+.progress{height:3px;position:fixed;z-index:30;top:0;left:0;width:0;background:var(--red)}
+.slide{min-height:100svh;padding:110px max(7vw,24px) 100px;display:flex;flex-direction:column;justify-content:center;position:relative;isolation:isolate;overflow:hidden}
+.slide:after{content:"";position:absolute;inset:0;z-index:-1;opacity:.12;pointer-events:none;background-image:radial-gradient(#fff .55px,transparent .55px);background-size:5px 5px}
+.hero{background:radial-gradient(ellipse at 75% 30%,#16452f 0,transparent 42%),linear-gradient(140deg,#14181c,#1d2b36 62%,#253c4c)}
+.tint{background:radial-gradient(ellipse at 90% 85%,#183c32 0,transparent 50%)}
+.kicker{font:11px "DM Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(65px,13vw,180px);line-height:.78;letter-spacing:-.095em;max-width:1100px;margin:42px 0 30px}
+h1 em,h2 em{font-family:"Instrument Serif",serif;font-weight:400;color:var(--red)}
+h2{font-size:clamp(42px,7vw,86px);letter-spacing:-.075em;line-height:.92;margin:24px 0 12px;max-width:1000px}
+.sub{font-size:clamp(16px,2vw,22px);max-width:620px;color:#d7e4ef;line-height:1.5}
+.year{position:absolute;right:7vw;bottom:8vh;font:clamp(80px,16vw,210px) "DM Mono",monospace;letter-spacing:-.12em;color:#ffffff20}
+.big{font-size:clamp(90px,20vw,240px);font-weight:800;letter-spacing:-.1em;line-height:.9;color:var(--red);margin:25px 0}
+.aside{color:var(--muted);font-size:14px;line-height:1.65;max-width:760px;margin-top:20px}
+.note{font:10px "DM Mono",monospace;letter-spacing:.07em;color:#99aabb;margin-top:25px;line-height:1.7;text-transform:uppercase}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:35px;max-width:1000px}
+.stat,.card{padding:21px;border:1px solid var(--line);background:#2c3440aa;border-radius:8px}
+.stat strong{display:block;font-size:clamp(28px,4vw,48px);letter-spacing:-.06em}.stat span{display:block;font:10px "DM Mono",monospace;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-top:8px;line-height:1.45}
+.months{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:38px;max-width:1100px}
+.month{padding:15px;border:1px solid var(--line);border-radius:6px;background:#2c3440aa}.month.peak{border-color:var(--red);background:#00e05412}
+.month label{display:flex;justify-content:space-between;font:10px "DM Mono",monospace;color:var(--muted);text-transform:uppercase}
+.month b{font-size:26px;display:block;margin-top:12px}.bar{height:5px;background:#445566;border-radius:9px;margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--red));width:var(--w)}
+.ranking{display:grid;gap:8px;max-width:950px;margin-top:30px}
+.film{display:grid;grid-template-columns:32px 58px 1fr auto;align-items:center;gap:14px;padding:9px 0;border-bottom:1px solid var(--line)}
+.film .n{font:14px "DM Mono",monospace;color:var(--red)}.film img,.poster-ph{width:58px;height:82px;object-fit:cover;border-radius:4px;background:linear-gradient(135deg,#2c3440,#445566)}
+.poster-ph{display:grid;place-items:center;color:#fff8;font-weight:800}
+.film strong{font-size:clamp(15px,2vw,21px);display:block;line-height:1.15}.film small{color:var(--muted);font-size:12px;display:block;margin-top:5px}
+.score{font:14px "DM Mono",monospace;color:var(--red);white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:35px;max-width:1100px}
+.card .tag{font:10px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.card h3{font-size:clamp(22px,3vw,34px);letter-spacing:-.05em;margin:14px 0 8px}.card p{font-size:14px;color:var(--muted);line-height:1.6;margin:0}
+.callout{padding:clamp(25px,5vw,55px);border-radius:24px;background:linear-gradient(135deg,#1d2b36,#24513b 65%,#007c39);max-width:950px;margin-top:32px}
+.callout p{font:clamp(29px,4.5vw,54px)/1.05 "Instrument Serif",serif;margin:0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}.btn{border:1px solid #445566;padding:13px 18px;border-radius:100px;text-decoration:none;font-size:12px;text-transform:uppercase;background:#2c3440;cursor:pointer;color:var(--fg);font-family:inherit}.btn.primary{background:var(--red);border-color:var(--red);color:#101a15;font-weight:800}
+.controls{position:fixed;right:22px;bottom:22px;z-index:25;display:flex;gap:8px}.controls button{border:1px solid #ffffff55;background:#2c3440ee;color:white;border-radius:50%;width:44px;height:44px;font-size:18px;cursor:pointer}.controls button:disabled{opacity:.3}
+.counter{position:fixed;left:22px;bottom:30px;z-index:25;font:11px "DM Mono",monospace;color:#ffffffaa;letter-spacing:.12em}
+.loading{padding:20vh 8vw;color:var(--muted)}.footer{background:radial-gradient(ellipse at 20% 30%,#17432f 0,transparent 40%),#14181c}
+@media(max-width:850px){.stats{grid-template-columns:repeat(2,1fr)}.months{grid-template-columns:repeat(3,1fr)}.cards{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.slide{padding:95px 22px 105px}.months{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr}.film{grid-template-columns:22px 46px 1fr auto;gap:10px}.film img,.poster-ph{width:46px;height:66px}.controls{right:12px;bottom:12px}.counter{left:14px;bottom:24px}.stats{gap:8px}.stat{padding:16px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Letterboxd-inspired editorial treatment: posters lead, interface recedes */
+.hero{padding-right:max(7vw,24px)}
+.hero .poster-wall{position:absolute;right:5vw;top:17vh;width:min(43vw,560px);height:66vh;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;transform:rotate(5deg);opacity:.82;mask-image:linear-gradient(90deg,transparent 0%,#000 22%,#000 82%,transparent 100%)}
+.hero .poster-wall img{width:100%;height:100%;object-fit:cover;border-radius:4px;box-shadow:0 12px 36px #0008}
+.hero .poster-wall img:nth-child(4n+1),.hero .poster-wall img:nth-child(4n+3){transform:translateY(-12px)}
+.hero h1,.hero .sub,.hero .kicker,.hero .year{position:relative;z-index:2}
+.hero .sub{max-width:480px;text-shadow:0 2px 20px #14181c}
+.film{border-bottom:1px solid #2c3440}.film img,.poster-ph{border-radius:4px;box-shadow:0 2px 10px #0005}
+.stat,.card,.month{border-radius:6px;background:#2c3440a8;border-color:#445566}.month.peak{border-color:#00e054;background:#00e05412}.btn{border-radius:4px}
+@media(max-width:650px){.hero .poster-wall{right:-7vw;top:22vh;width:75vw;height:53vh;opacity:.45}.hero h1{max-width:90%}.hero .sub{max-width:82%}}
+
+/* Official Letterboxd palette and UI language */
+:root{color-scheme:dark;--bg:#14181c;--fg:#fff;--muted:#99aabb;--red:#00e054;--pink:#40bcf4;--purple:#ff8000;--line:#2c3440}
+body{background:#14181c;color:#fff}
+.top{mix-blend-mode:normal;background:linear-gradient(180deg,#14181cdd,transparent)}
+.top a{color:#99aabb}.top a:hover,a:hover{color:#40bcf4}
+.progress{background:#00e054}
+.slide:after{opacity:.08;background-image:radial-gradient(#99aabb .5px,transparent .5px)}
+.hero{background:radial-gradient(ellipse at 78% 28%,#1b382b 0,transparent 38%),linear-gradient(135deg,#14181c,#19232b 72%,#202830)}
+.tint{background:radial-gradient(ellipse at 88% 82%,#183329 0,transparent 48%)}
+.footer{background:radial-gradient(ellipse at 20% 30%,#183329 0,transparent 40%),#14181c}
+h1 em,h2 em,.big,.score,.film .n,.card .tag{color:#00e054}
+.month.peak{border-color:#00e054;background:#00e05412}
+.bar i{background:linear-gradient(90deg,#40bcf4,#00e054)}
+.stat,.card,.month{background:#2c3440;border:1px solid #445566;border-radius:8px}
+.stat span,.month label,.film small,.card p,.aside{color:#99aabb}
+.film{border-bottom:1px solid #2c3440}
+.film img,.poster-ph{border-radius:4px;outline:1px solid #445566}
+.callout{background:linear-gradient(135deg,#202830,#2c3440);border-left:4px solid #00e054;border-radius:8px}
+.callout p{color:#fff}
+.btn{border:1px solid #445566;border-radius:6px;background:#2c3440;color:#fff}
+.btn:hover{border-color:#40bcf4;color:#40bcf4}
+.btn.primary{background:#00ac1c;border-color:#00ac1c;color:#14181c}
+.controls button{background:#2c3440;border-color:#445566}
+.counter{color:#99aabb;mix-blend-mode:normal}
+.year{color:#ffffff12}
+.poster-wall img{outline:1px solid #445566}
+.brand-lockup{display:inline-flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.04em;color:#fff}
+.brand-dots{display:inline-flex;align-items:center}
+.brand-dots i{display:block;width:12px;height:12px;border-radius:50%;margin-left:-2px;border:1px solid #14181c}
+.brand-dots i:nth-child(1){background:#ff8000}.brand-dots i:nth-child(2){background:#00e054}.brand-dots i:nth-child(3){background:#40bcf4}
+@media(max-width:650px){.brand-dots i{width:10px;height:10px}}
+\n.weekly-grid{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:8px;max-width:1100px;margin-top:24px}.week-cell{min-width:0;aspect-ratio:1.12;border:1px solid #445566;border-radius:5px;background:#202830;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}.week-cell span{font:9px "DM Mono",monospace;color:#99aabb}.week-cell b{font:clamp(17px,2.3vw,27px) "DM Sans",sans-serif;color:#fff}.week-cell.level-1{background:#17452c;border-color:#23683e}.week-cell.level-2{background:#087c3a;border-color:#00a94b}.week-cell.level-3{background:#00e054;border-color:#00e054}.week-cell.level-3 b,.week-cell.level-3 span{color:#14181c}@media(max-width:650px){.weekly-grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.week-cell{aspect-ratio:1.05}.week-cell span{font-size:8px}.week-cell b{font-size:17px}}.story-cards{grid-template-columns:repeat(4,minmax(0,1fr))}.story-cards .card{display:flex;flex-direction:column;align-items:flex-start;gap:12px}.story-cards .btn{margin-top:auto}.story-cards p{min-height:44px}\n
+/* Mobile polish: denser month overview and controls that never cover content */
+@media(max-width:600px){
+  .slide{padding:88px 20px calc(150px + env(safe-area-inset-bottom))}
+  .months{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:26px}
+  .month{padding:12px 11px;min-height:104px;display:flex;flex-direction:column;justify-content:space-between}
+  .month label{font-size:9px;letter-spacing:.04em}
+  .month b{font-size:25px;line-height:1;margin-top:8px}
+  .month .bar{margin-top:10px;height:4px}
+  .controls{right:14px;bottom:calc(env(safe-area-inset-bottom) + 12px);gap:7px;padding:6px;border:1px solid #445566;border-radius:999px;background:#14181cdd;backdrop-filter:blur(14px);box-shadow:0 8px 28px #0008}
+  .controls button{width:42px;height:42px;font-size:17px;background:#2c3440;border-color:#445566}
+  .counter{left:20px;bottom:calc(env(safe-area-inset-bottom) + 27px);padding:8px 10px;border-radius:6px;background:#14181cbb;backdrop-filter:blur(10px)}
+}
+@media(min-width:390px) and (max-width:600px){
+  .months{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<nav class="top"><a href="./">← arquivo pessoal</a><a class="brand-lockup" href="https://letterboxd.com/danielneves/" target="_blank" rel="noopener"><span class="brand-dots"><i></i><i></i><i></i></span> Letterboxd ↗</a></nav>
+<div id="app"><div class="loading">Rebobinando seu 2026…</div></div>
+<div class="counter" id="counter"></div>
+<div class="controls"><button id="prev" aria-label="Tela anterior">←</button><button id="next" aria-label="Próxima tela">→</button></div>
+<script>
+(async()=>{
+const app=document.getElementById("app");
+const months=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+const short=["JAN","FEV","MAR","ABR","MAI","JUN","JUL","AGO","SET","OUT","NOV","DEZ"];
+const fmt=n=>new Intl.NumberFormat("pt-BR").format(n);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const day=s=>s.slice(8,10)+"/"+s.slice(5,7)+"/"+s.slice(0,4);
+const dateUTC=s=>Date.parse(s.replaceAll(".","-")+"T12:00:00Z");
+try{
+const [raw,posterData]=await Promise.all([fetch("./letterboxd-2026.json").then(r=>{if(!r.ok)throw Error("data");return r.json()}),fetch("./movie-posters.json").then(r=>r.ok?r.json():{posters:{}})]);
+const entries=raw.map(r=>({id:r[0],title:r[1],release:r[2],date:r[3],rating:r[4],comment:r[5],rewatch:r[6]===1,url:r[7]||"https://letterboxd.com/danielneves/"})).sort((a,b)=>a.date.localeCompare(b.date));
+const rated=entries.filter(x=>typeof x.rating==="number");
+const avg=rated.reduce((s,x)=>s+x.rating,0)/rated.length;
+const counts=Array(12).fill(0);entries.forEach(x=>counts[+x.date.slice(5,7)-1]++);
+const weekStarts=Array.from({length:53},(_,i)=>new Date(Date.UTC(2025,11,29+i*7)).toISOString().slice(0,10));
+const weekCounts=Array(53).fill(0);
+entries.forEach(x=>{const d=new Date(x.date.replaceAll(".","-")+"T12:00:00Z");const monday=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()-((d.getUTCDay()+6)%7)));const idx=Math.round((monday-Date.parse("2025-12-29T00:00:00Z"))/604800000);if(idx>=0&&idx<53)weekCounts[idx]++;});
+const activeWeeks=weekCounts.filter(n=>n>0).length;
+const peakWeekCount=Math.max(...weekCounts);
+const peakWeek=weekCounts.indexOf(peakWeekCount)+1;
+const weeklyGrid=weekCounts.map((n,i)=>'<div class="week-cell level-'+(n===0?0:n===1?1:n<=3?2:3)+'" title="Semana '+(i+1)+': '+n+' registros"><span>S'+String(i+1).padStart(2,"0")+'</span><b>'+n+'</b></div>').join("");
+const peak=Math.max(...counts),peakMonths=counts.map((n,i)=>n===peak?months[i]:null).filter(Boolean);
+const release2026=entries.filter(x=>x.release===2026).length;
+const release2025=entries.filter(x=>x.release===2025).length;
+const older=entries.length-release2026-release2025;
+const rewatches=entries.filter(x=>x.rewatch);
+const sortedDates=[...new Set(entries.map(x=>x.date))];
+const gaps=sortedDates.slice(1).map((d,i)=>({days:(dateUTC(d)-dateUTC(sortedDates[i]))/86400000,from:sortedDates[i],to:d})).sort((a,b)=>b.days-a.days);
+let burst={n:0,days:0,from:"",to:""};
+for(let i=0;i<sortedDates.length;i++)for(let j=i;j<sortedDates.length;j++){const days=(dateUTC(sortedDates[j])-dateUTC(sortedDates[i]))/86400000;if(days>7)break;const n=j-i+1;if(n>burst.n||(n===burst.n&&days<burst.days))burst={n,days,from:sortedDates[i],to:sortedDates[j]};}
+const topRated=[...rated].sort((a,b)=>b.rating-a.rating||a.date.localeCompare(b.date)).slice(0,10);
+const oldestRelease=[...entries].sort((a,b)=>a.release-b.release||a.date.localeCompare(b.date))[0];
+const newestRelease=[...entries].sort((a,b)=>b.release-a.release||b.date.localeCompare(a.date))[0];
+const oldestGap=Number(oldestRelease.date.slice(0,4))-oldestRelease.release;
+const newestGap=Number(newestRelease.date.slice(0,4))-newestRelease.release;
+const annualStats=[{"year":2022,"entries":58,"films":58,"rated":57,"avg":3.56,"rewatches":1,"days":43,"months":12,"peak":"SET · 21","release":[23,18,17],"gap":41,"binge":"5 em 4 dias"},{"year":2023,"entries":55,"films":55,"rated":52,"avg":3.51,"rewatches":6,"days":46,"months":12,"peak":"MAR/DEZ · 8","release":[26,17,12],"gap":35,"binge":"4 em 6 dias"},{"year":2024,"entries":82,"films":81,"rated":79,"avg":3.51,"rewatches":5,"days":67,"months":12,"peak":"SET · 14","release":[34,20,28],"gap":26,"binge":"5 em 4 dias"},{"year":2025,"entries":42,"films":42,"rated":40,"avg":3.59,"rewatches":1,"days":37,"months":11,"peak":"SET · 8","release":[22,6,14],"gap":56,"binge":"4 em 6 dias"},{"year":2026,"entries":58,"films":58,"rated":56,"avg":3.63,"rewatches":4,"days":55,"months":12,"peak":"NOV/DEZ · 8","release":[32,16,10],"gap":35,"binge":"4 em 6 dias"}];
+const fiveYearTotals={entries:295,films:294,rewatches:17,ratings:284,average:3.56};
+
+
+const poster=(x)=>{const key=(x.title.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[–—]/g,"-").replace(/[^a-z0-9]+/g," ").trim()+"|"+x.release);const p=posterData.posters?.[key];return p?.file||""};
+const filmRows=topRated.map((x,i)=>'<div class="film"><span class="n">'+String(i+1).padStart(2,"0")+'</span>'+(poster(x)?'<img src="'+esc(poster(x))+'" alt="Pôster de '+esc(x.title)+'" loading="lazy">':'<div class="poster-ph">▶</div>')+'<div><strong>'+esc(x.title)+'</strong><small>'+x.release+' · assistido em '+day(x.date)+'</small></div><span class="score">'+x.rating.toFixed(1).replace(".",",")+' ★</span></div>').join("");
+const heroPosters=topRated.slice(0,8).map(x=>poster(x)?'<img src="'+esc(poster(x))+'" alt="" loading="eager">':'').filter(Boolean).join("");
+const slide=(cls,k,body)=>'<section class="slide '+cls+'"><div class="kicker">'+k+'</div>'+body+'</section>';
+let out=slide("hero","SEU ANO EM FILMES · LETTERBOXD",
+'<h1>DANIEL NEVES<br><em>2026 EM FILMES.</em></h1><p class="sub">Um ano de filmes, descobertas e histórias que ficaram na memória.</p><div class="poster-wall" aria-hidden="true">'+heroPosters+' </div><div class="year">2026</div>');
+out+=slide("tint","01 / O ANO EM NÚMEROS",
+'<h2>Você deu play<br><em>'+entries.length+' vezes.</em></h2><div class="stats"><div class="stat"><strong>'+entries.length+'</strong><span>registros assistidos</span></div><div class="stat"><strong>'+avg.toFixed(2).replace(".",",")+'</strong><span>nota média · '+rated.length+' avaliados</span></div><div class="stat"><strong>'+rewatches.length+'</strong><span>reassistidas</span></div><div class="stat"><strong>'+release2026+'</strong><span>filmes lançados em 2026</span></div></div><p class="aside">Seu diário começou em '+day(entries[0].date)+' e terminou em '+day(entries.at(-1).date)+'. '+release2025+' títulos eram de 2025 e '+older+' de anos anteriores.</p>');
+out+=slide("","02 / CALENDÁRIO DE SESSÕES",
+'<h2>Novembro e dezembro<br><em>em dose dupla.</em></h2><p class="aside">Os meses mais movimentados do seu ano, com '+peak+' registros cada.</p><div class="months">'+counts.map((n,i)=>'<div class="month '+(n===peak?"peak":"")+'"><label>'+short[i]+' <span>'+n+'</span></label><b>'+n+'</b><div class="bar"><i style="--w:'+(n/peak*100)+'%"></i></div></div>').join("")+'</div>');
+out+=slide("tint","03 / RITMO SEMANAL",
+'<h2>Quantos filmes<br><em>por semana?</em></h2><div class="stats"><div class="stat"><strong>'+(entries.length/53).toFixed(1).replace(".",",")+'</strong><span>registros por semana · média</span></div><div class="stat"><strong>'+peakWeekCount+'</strong><span>maior semana · semana '+peakWeek+'</span></div><div class="stat"><strong>'+activeWeeks+'</strong><span>semanas com ao menos um filme</span></div><div class="stat"><strong>'+(53-activeWeeks)+'</strong><span>semanas sem registros</span></div></div><p class="aside">A média considera as 53 semanas ISO de 2026, de segunda a domingo. A semana mais movimentada foi a '+peakWeek+' (30/11 a 06/12), com '+peakWeekCount+' registros.</p><div class="weekly-grid">'+weeklyGrid+'</div><p class="note">Cada célula representa uma semana do calendário. A contagem considera cada entrada do diário, inclusive reassistidas, seguindo a lógica de registros do Letterboxd.</p>');
+out+=slide("tint","04 / FAVORITOS DO ANO",
+'<h2>Os filmes que<br><em>ficaram com você.</em></h2><p class="aside">Seus dez títulos mais bem avaliados. A ordem considera a nota e, em caso de empate, a data do registro.</p><div class="ranking">'+filmRows+'</div>');
+out+=slide("","05 / SEU JEITO DE ASSISTIR",
+'<h2>Maratonista<br><em>intermitente.</em></h2><div class="cards"><article class="card"><div class="tag">Maior intervalo</div><h3>'+gaps[0].days+' dias</h3><p>Entre '+esc(entries.find(x=>x.date===gaps[0].from).title)+' ('+day(gaps[0].from)+') e '+esc(entries.find(x=>x.date===gaps[0].to).title)+' ('+day(gaps[0].to)+').</p></article><article class="card"><div class="tag">Maior maratona</div><h3>'+burst.n+' filmes</h3><p>Em '+burst.days+' dias, de '+day(burst.from)+' a '+day(burst.to)+'.</p></article><article class="card"><div class="tag">Dias com cinema</div><h3>'+sortedDates.length+' dias</h3><p>Você registrou filmes em '+sortedDates.length+' dias diferentes ao longo do ano.</p></article></div><p class="note">O intervalo considera dias entre datas distintas de registro. A maratona considera a maior quantidade de registros em qualquer janela de até sete dias.</p>');
+out+=slide("tint","06 / O QUE ENTROU NA TELA",
+'<h2>Entre novidades<br><em>e reencontros.</em></h2><div class="stats"><div class="stat"><strong>'+release2026+'</strong><span>lançamentos de 2026</span></div><div class="stat"><strong>'+release2025+'</strong><span>lançamentos de 2025</span></div><div class="stat"><strong>'+older+'</strong><span>lançamentos anteriores</span></div><div class="stat"><strong>'+rewatches.length+'</strong><span>reassistidas registradas</span></div></div><p class="aside">Quatro reencontros com Panem: você voltou a Jogos Vorazes, Em Chamas e às duas partes de A Esperança.</p>');
+out+=slide("tint","07 / VIAGEM NO TEMPO",
+'<h2>Do passado<br><em>ao presente.</em></h2><p class="aside">Comparando o ano de lançamento com o ano em que você registrou cada sessão.</p><div class="cards"><article class="card"><div class="tag">Filme mais antigo</div><h3>'+esc(oldestRelease.title)+'</h3><p><b>'+oldestRelease.release+'</b> · visto em '+day(oldestRelease.date)+'. Você assistiu '+oldestGap+' anos depois do lançamento.</p></article><article class="card"><div class="tag">Lançamento mais recente</div><h3>'+esc(newestRelease.title)+'</h3><p><b>'+newestRelease.release+'</b> · visto em '+day(newestRelease.date)+'. '+(newestGap===0?'Assistido no mesmo ano do lançamento.':'Assistido '+newestGap+' ano(s) após o lançamento.')+'</p></article></div><p class="note">A base contém apenas o ano de lançamento, não a data exata de estreia. Por isso, a diferença é calculada em anos-calendário, sem estimar dias ou meses.</p>');
+out+=slide("tint","08 / CINCO ANOS EM PERSPECTIVA",
+'<h2>2022 — 2026<br><em>cinco anos de cinema.</em></h2><p class="aside">Uma comparação do seu diário ano a ano. Registros contam cada sessão; filmes distintos descontam títulos repetidos dentro do mesmo ano.</p><div class="year-compare">'+annualStats.map(y=>'<div class="year-row"><div class="year-label">'+y.year+'</div><div class="year-main"><div class="year-metrics"><b>'+y.entries+'</b><span>registros</span><b>'+y.avg.toFixed(2).replace(".",",")+' ★</b><span>média</span><b>'+y.rewatches+'</b><span>reassistidas</span></div><div class="year-bar"><i style="--w:'+(y.entries/82*100)+'%"></i></div><div class="year-meta">'+y.films+' filmes distintos · '+y.days+' dias com cinema · pico: '+y.peak+'</div></div></div>').join('')+'</div><div class="cards"><article class="card"><div class="tag">Maior volume</div><h3>2024 · 82</h3><p>Seu ano mais movimentado, com 67 dias diferentes de cinema.</p></article><article class="card"><div class="tag">Maior nota média</div><h3>2026 · 3,63 ★</h3><p>Seu melhor ano em avaliação média, considerando 56 filmes avaliados.</p></article><article class="card"><div class="tag">Mais reassistidas</div><h3>2023 · 6</h3><p>O ano em que mais voltou a filmes já conhecidos.</p></article></div><div class="cards"><article class="card"><div class="tag">Retomada em 2026</div><h3>+38%</h3><p>Você registrou 58 sessões em 2026, contra 42 em 2025.</p></article><article class="card"><div class="tag">Maior pausa</div><h3>56 dias</h3><p>Seu maior intervalo entre registros aconteceu em 2025.</p></article><article class="card"><div class="tag">Cinco anos</div><h3>295 registros</h3><p>294 filmes distintos e 17 sessões marcadas como reassistidas.</p></article></div><p class="aside">Em 2026, 32 filmes eram lançamentos do próprio ano, 16 de 2025 e 10 de anos anteriores. A média considera apenas registros com nota. Os dados de 2022–2025 vêm do Mapa Cinematográfico; 2026 usa o diário atualizado até 31/12.</p><p class="note">Reassistida = registro marcado como rewatch no Letterboxd; pode ser a primeira sessão daquele filme dentro do ano, mas não a primeira vez que você o viu. Filmes distintos contam títulos/anos únicos dentro de cada ano.</p>');
+out+=slide("tint","09 / COMPARTILHE SEU ANO",
+'<h2>Seu 2026,<br><em>em formato de story.</em></h2><p class="aside">Três artes verticais em 1080 × 1920, prontas para salvar e publicar. Os dados e os pôsteres vêm do seu diário.</p><div class="cards story-cards"><article class="card"><div class="tag">Story 01</div><h3>O resumo</h3><p>Números principais, nota média e ritmo do ano.</p><button class="btn primary story-download" data-story="summary">Baixar imagem ↧</button></article><article class="card"><div class="tag">Story 02</div><h3>Favoritos</h3><p>Os cinco filmes mais bem avaliados.</p><button class="btn primary story-download" data-story="favorites">Baixar imagem ↧</button></article><article class="card"><div class="tag">Story 03</div><h3>Meu jeito de ver</h3><p>Maratonas, meses de pico e viagens no tempo.</p><button class="btn primary story-download" data-story="habits">Baixar imagem ↧</button></article><article class="card"><div class="tag">Story 04</div><h3>5 anos em perspectiva</h3><p>Compare volume, notas e reassistidas de 2022 a 2026.</p><button class="btn primary story-download" data-story="fiveyears">Baixar imagem ↧</button></article></div><p class="note">As imagens são geradas no próprio navegador. Se algum pôster não carregar, o restante da arte continua disponível.</p>');
+out+=slide("footer","FIM DA SESSÃO · 2026",
+'<h2>Até o próximo<br><em>filme.</em></h2><p class="sub">O projetor desliga, mas a lista continua. Que venha outro ano de histórias.</p><div class="actions"><button class="btn primary" id="share">Compartilhar resumo</button><a class="btn" href="https://letterboxd.com/danielneves/" target="_blank" rel="noopener">Abrir Letterboxd ↗</a><a class="btn" href="./">Voltar ao arquivo</a><button class="btn" id="restart">Rever Wrapped ↺</button></div><p class="note">Fonte: export pessoal de registros do Letterboxd em media/letterboxd-2026.json. Considera a data de visualização, não o ano de lançamento. Duas entradas não têm nota. Tags de companhia, local e plataforma, elenco, direção e gêneros não estão presentes nesta versão da base e ficam para uma etapa posterior, sem estimativas.</p>');
+app.innerHTML=out;
+const slides=[...document.querySelectorAll(".slide")];let active=0;const counter=document.getElementById("counter");
+const paint=()=>{document.getElementById("progress").style.width=((active+1)/slides.length*100)+"%";document.getElementById("prev").disabled=active===0;document.getElementById("next").disabled=active===slides.length-1;counter.textContent=String(active+1).padStart(2,"0")+" / "+String(slides.length).padStart(2,"0")};
+const go=n=>{active=Math.max(0,Math.min(slides.length-1,n));slides[active].scrollIntoView({behavior:"smooth"});paint()};
+document.getElementById("prev").onclick=()=>go(active-1);document.getElementById("next").onclick=()=>go(active+1);document.getElementById("restart").onclick=()=>go(0);
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key===" "){e.preventDefault();go(active+1)}if(e.key==="ArrowLeft"){e.preventDefault();go(active-1)}});
+let touchX=null;document.addEventListener("touchstart",e=>{touchX=e.changedTouches[0].clientX},{passive:true});document.addEventListener("touchend",e=>{if(touchX===null)return;const dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>70)go(active+(dx<0?1:-1));touchX=null},{passive:true});
+if("IntersectionObserver"in window){const observer=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){active=slides.indexOf(e.target);paint()}}),{threshold:.45});slides.forEach(s=>observer.observe(s))}paint();
+const shareText="Meu Letterboxd Wrapped 2026: "+entries.length+" filmes registrados, nota média "+avg.toFixed(2)+"/5. "+peakMonths.join(" e ")+" foram os meses mais movimentados. https://danielneves.com/media/wrapped-letterboxd-2026.html";
+
+const storyFont='"DM Sans",Arial,sans-serif';
+const drawStory=async kind=>{
+ const cv=document.createElement("canvas"),ctx=cv.getContext("2d");cv.width=1080;cv.height=1920;
+ const green="#00e054",blue="#40bcf4",orange="#ff8000",white="#fff",muted="#99aabb",panel="#2c3440";
+ const grad=ctx.createLinearGradient(0,0,1080,1920);grad.addColorStop(0,"#14181c");grad.addColorStop(1,"#202b34");ctx.fillStyle=grad;ctx.fillRect(0,0,1080,1920);
+ ctx.fillStyle="#1b382b";ctx.globalAlpha=.5;ctx.beginPath();ctx.arc(920,180,430,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
+ const txt=(s,x,y,size,color=white,weight=700,max=900)=>{ctx.fillStyle=color;ctx.font=weight+" "+size+"px "+storyFont;const words=String(s).split(" ");let line="",yy=y;for(const w of words){const test=line?line+" "+w:w;if(ctx.measureText(test).width>max&&line){ctx.fillText(line,x,yy);line=w;yy+=size*1.2}else line=test}if(line)ctx.fillText(line,x,yy);return yy};
+ const small=(s,y)=>txt(s.toUpperCase(),76,y,24,muted,500,920);
+ const footer=()=>{ctx.fillStyle=green;ctx.fillRect(76,1790,928,3);txt("DANIEL NEVES  ·  LETTERBOXD",76,1840,22,muted,500);txt("2026",880,1840,22,green,700)};
+ const rounded=(x,y,w,h)=>{ctx.fillStyle=panel;ctx.beginPath();ctx.roundRect(x,y,w,h,18);ctx.fill()};
+ if(kind==="summary"){
+  small("LETTERBOXD YEAR IN REVIEW",150);txt("2026",70,390,190,green,800);txt("EM FILMES.",76,500,82,white,800);
+  txt(entries.length+" registros",76,710,58);txt(avg.toFixed(2).replace(".",",")+" / 5",76,810,100,green,800);txt("NOTA MÉDIA",80,870,22,muted,500);
+  const stats=[[rewatches.length,"REASSISTIDAS"],[release2026,"LANÇADOS EM 2026"],[sortedDates.length,"DIAS COM CINEMA"]];
+  stats.forEach((a,i)=>{const y=1020+i*175;rounded(76,y,928,132);txt(a[0],110,y+88,58,white,800);txt(a[1],340,y+82,25,muted,500)});
+  txt("MESES MAIS MOVIMENTADOS",76,1625,24,muted,600);txt(peakMonths.join(" + ").toUpperCase(),76,1705,48,green,800);
+ }else if(kind==="favorites"){
+  small("OS FILMES QUE FICARAM",150);txt("TOP 5",76,330,150,green,800);txt("DO MEU 2026",76,420,55,white,800);
+  for(let i=0;i<Math.min(5,topRated.length);i++){const f=topRated[i],y=540+i*235;rounded(76,y,928,205);const src=poster(f);if(src){try{const im=new Image();im.src=src;await im.decode();ctx.save();ctx.beginPath();ctx.roundRect(98,y+18,116,169,8);ctx.clip();ctx.drawImage(im,98,y+18,116,169);ctx.restore()}catch(e){}}txt(String(i+1).padStart(2,"0"),245,y+65,24,green,600);txt(f.title,245,y+112,34,white,700,570);txt(f.release+"  ·  "+f.rating.toFixed(1).replace(".",",")+" ★",245,y+160,23,muted,500,570)}
+  txt("CINCO HISTÓRIAS, MUITAS ESTRELAS.",76,1770,25,green,600);
+ }else if(kind==="habits"){
+  small("MEU JEITO DE ASSISTIR",150);txt("CINEMA",76,350,115,white,800);txt("NO MEU RITMO.",76,470,72,green,800);
+  const items=[[String(sortedDates.length),"DIAS COM FILMES"],[String(burst.n),"FILMES NA MAIOR MARATONA"],[String(gaps[0].days),"DIAS — MAIOR INTERVALO"],[String(olderRelease),"LANÇAMENTOS DE OUTROS ANOS"]];
+  items.slice(0,3).forEach((a,i)=>{const y=650+i*220;rounded(76,y,928,175);txt(a[0],112,y+105,78,i===1?green:white,800);txt(a[1],390,y+100,24,muted,600,560)});
+  txt("DO MAIS ANTIGO",76,1395,23,muted,500);txt(oldestRelease.title,76,1470,46,white,700,900);txt(oldestRelease.release+"  ·  "+oldestGap+" anos até assistir",76,1525,23,green,500);
+  txt("AO LANÇAMENTO MAIS RECENTE",76,1625,23,muted,500);txt(newestRelease.title,76,1690,40,white,700,900);
+ }else{
+  small("2022 — 2026 · CINCO ANOS",150);txt("CINCO ANOS",76,330,94,white,800);txt("DE CINEMA.",76,430,90,green,800);
+  txt("295",76,625,150,green,800);txt("REGISTROS NO DIÁRIO",80,675,23,muted,600);
+  const rows=annualStats;rows.forEach((y,i)=>{const yy=790+i*178;rounded(76,yy,928,155);txt(String(y.year),104,yy+57,34,white,800);txt(String(y.entries)+" registros",330,yy+55,30,white,700);txt(y.avg.toFixed(2).replace(".",",")+" ★",330,yy+100,25,green,600);txt(y.rewatches+" rewatch",720,yy+55,25,muted,600);ctx.fillStyle="#445566";ctx.fillRect(720,yy+83,220,8);ctx.fillStyle=green;ctx.fillRect(720,yy+83,220*y.entries/82,8)});
+  txt("MELHOR MÉDIA: 2026 · 3,63 ★",76,1715,28,green,700);
+ }
+ footer();return cv;
+};
+document.querySelectorAll(".story-download").forEach(b=>b.onclick=async()=>{const cv=await drawStory(b.dataset.story);const a=document.createElement("a");a.download="letterboxd-wrapped-2026-"+b.dataset.story+".png";a.href=cv.toDataURL("image/png");a.click()});
+document.getElementById("share").onclick=async()=>{if(navigator.share){try{await navigator.share({title:"Meu Letterboxd Wrapped 2026",text:shareText,url:"https://danielneves.com/media/wrapped-letterboxd-2026.html"});return}catch(e){if(e.name==="AbortError")return}}try{await navigator.clipboard.writeText(shareText);alert("Resumo copiado!")}catch(e){window.prompt("Copie seu resumo:",shareText)}};
+}catch(e){console.error(e);app.innerHTML='<div class="loading">Não foi possível carregar os dados do Letterboxd. <a href="./">Voltar ao arquivo pessoal</a></div>'}
+})();
+</script>
+</body></html>
