@@ -40,18 +40,31 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./media.css">
+
+  <style>
+    .wrapped-links{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 0;font:11px "DM Mono",monospace;letter-spacing:.04em;color:#7f8983}
+    .wrapped-links>span:first-child{font-size:9px;letter-spacing:.12em;color:#69736d}
+    .wrapped-links a{color:#aeb8b1;text-decoration:none;border-bottom:1px solid #48534c;padding-bottom:2px;transition:color .2s,border-color .2s}
+    .wrapped-links a:hover,.wrapped-links a:focus-visible{color:#e8eee9;border-color:#aeb8b1}
+  </style>
 </head>
 <body>
   <div class="site-shell" id="site-content" aria-busy="true">
     <header class="topbar">
       <a class="wordmark" href="../" aria-label="Página inicial de Daniel Neves">Daniel Neves</a>
-      <a href="./wrapped-2026.html" style="font:11px DM Mono,monospace;letter-spacing:.12em;text-decoration:none;color:#c6ff00;border:1px solid #c6ff00;padding:8px 11px;border-radius:30px">WRAPPED 2026 ↗</a>
+      
     </header>
 
     <main>
       <section class="intro" aria-labelledby="page-title">
         <h1 id="page-title">design é<br><em>referência</em></h1>
         <p class="intro-copy">Um arquivo vivo de filmes, jogos, livros, músicas e outras coisas que fazem parte de quem eu sou.</p>
+        <p class="wrapped-links" aria-label="Retrospectivas de 2026">
+          <span>RETROSPECTIVAS 2026</span>
+          <a href="./wrapped-letterboxd-2026.html">Letterboxd</a>
+          <span aria-hidden="true">·</span>
+          <a href="./wrapped-2026.html">Last.fm</a>
+        </p>
         <div class="hero-now" aria-label="O que estou acompanhando agora">
           <p>Último filme muito bom que vi foi <strong><a id="hero-film" href="#" hidden></a><span id="hero-film-fallback">uma próxima descoberta</span></strong>,</p>
           <p>estou jogando <strong id="hero-games">GTA VI, Metaphor: ReFantazio e Hades II</strong>,</p>
