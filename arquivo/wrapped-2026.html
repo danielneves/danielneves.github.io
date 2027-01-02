@@ -189,7 +189,8 @@ try{
  const y26=d.comparison_equivalent_period.find(y=>y.year===2026);
  const total=d.coverage.year_total;
  const slide=(cls,kicker,inner)=>'<section class="slide '+cls+'"><div class="kicker">'+kicker+'</div>'+inner+'</section>';
- const assetUrl=src=>src&&!/^(https?:)?\\//i.test(src)?"/media/"+String(src).replace(/^\\.\\//,""):src;\n  const imgOr=(src,name)=>src?'<img src="'+esc(assetUrl(src))+'" alt="Capa de '+esc(name)+'" loading="lazy" onerror="this.outerHTML=\'<div class=&quot;ph&quot; aria-hidden=&quot;true&quot;>'+esc((name||"?").trim().charAt(0).toUpperCase())+'</div>\'">':'<div class="ph" aria-hidden="true">'+esc((name||"?").trim().charAt(0).toUpperCase())+'</div>';
+ const assetUrl=src=>src&&!src.startsWith("http")&&!src.startsWith("/")?"/media/"+(src.startsWith("./")?src.slice(2):src):src;
+ const imgOr=(src,name)=>src?'<img src="'+esc(assetUrl(src))+'" alt="Capa de '+esc(name)+'" loading="lazy" onerror="this.outerHTML=\\'<div class=&quot;ph&quot; aria-hidden=&quot;true&quot;>'+esc((name||"?").trim().charAt(0).toUpperCase())+'</div>\\'">':'<div class="ph" aria-hidden="true">'+esc((name||"?").trim().charAt(0).toUpperCase())+'</div>';
  const spark=monthly=>{
    const max=Math.max(...monthly,1),w=150,h=34;
    const pts=monthly.map((v,i)=>(i*(w/11)).toFixed(1)+","+(h-3-(v/max)*(h-8)).toFixed(1)).join(" ");
