@@ -477,7 +477,7 @@
                   ? `<div class="cover album-cover has-image" aria-hidden="true"><img src="${escapeHtml(assetUrl(entry.coverImage))}" alt="" loading="lazy"></div>`
                   : `<div class="cover album-cover album-cover-placeholder" aria-hidden="true"><span>${rank}</span></div>`)
                 : (entry.coverImage
-                  ? `<div class="cover has-image" aria-hidden="true"><img src="${escapeHtml(entry.coverImage)}" alt="" loading="lazy"></div>`
+                  ? `<div class="cover has-image" aria-hidden="true"><img src="${escapeHtml(assetUrl(entry.coverImage))}" alt="" loading="lazy"></div>`
                   : (entry.mark
                     ? `<div class="cover mark-cover" aria-hidden="true"><span>${escapeHtml(entry.mark)}</span></div>`
                     : ""));
