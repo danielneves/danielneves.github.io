@@ -195,6 +195,10 @@ h1 em,h2 em,.big,.score,.film .n,.card .tag{color:#00e054}
 .release-copy { padding: 22px 20px 22px 0; align-self: center; min-width: 0; }
 .release-copy h3 { overflow-wrap: anywhere; }
 @media(max-width:650px) { .release-cards { grid-template-columns: 1fr; } .release-card { grid-template-columns: 112px minmax(0,1fr); gap: 15px; min-height: 180px; } .release-poster { min-height: 180px; max-height: 220px; } .release-copy { padding: 18px 14px 18px 0; } .release-copy h3 { font-size: 22px; } }
+
+/* Ícone de visualização no lugar do texto "assistido em". */
+.view-date { display:inline-flex; align-items:center; gap:5px; white-space:nowrap; }
+.view-date svg { width:13px; height:13px; flex:0 0 13px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; vertical-align:-2px; }
 </style>
 </head>
 <body>
@@ -244,7 +248,7 @@ const fiveYearTotals={entries:295,films:294,rewatches:17,ratings:284,average:3.5
 
 
 const poster=(x)=>{const key=(x.title.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[–—]/g,"-").replace(/[^a-z0-9]+/g," ").trim()+"|"+x.release);const p=posterData.posters?.[key];return p?.file||""};
-const filmRows=topRated.map((x,i)=>'<div class="film"><span class="n">'+String(i+1).padStart(2,"0")+'</span>'+(poster(x)?'<img src="'+esc(poster(x))+'" alt="Pôster de '+esc(x.title)+'" loading="lazy">':'<div class="poster-ph">▶</div>')+'<div><strong>'+esc(x.title)+'</strong><small>'+x.release+' · assistido em '+day(x.date)+'</small></div><span class="score">'+x.rating.toFixed(1).replace(".",",")+' ★</span></div>').join("");
+const filmRows=topRated.map((x,i)=>'<div class="film"><span class="n">'+String(i+1).padStart(2,"0")+'</span>'+(poster(x)?'<img src="'+esc(poster(x))+'" alt="Pôster de '+esc(x.title)+'" loading="lazy">':'<div class="poster-ph">▶</div>')+'<div><strong>'+esc(x.title)+'</strong><small>'+x.release+' · <span class="view-date" title="Assistido em '+day(x.date)+'" aria-label="Assistido em '+day(x.date)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>'+day(x.date)+'</span>'+'</small></div><span class="score">'+x.rating.toFixed(1).replace(".",",")+' ★</span></div>').join("");
 const heroPosters=topRated.slice(0,8).map(x=>poster(x)?'<img src="'+esc(poster(x))+'" alt="" loading="eager">':'').filter(Boolean).join("");
 const slide=(cls,k,body)=>'<section class="slide '+cls+'"><div class="kicker">'+k+'</div>'+body+'</section>';
 let out=slide("hero","SEU ANO EM FILMES · LETTERBOXD",
