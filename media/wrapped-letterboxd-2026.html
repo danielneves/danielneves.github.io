@@ -135,7 +135,7 @@ const filmRows=topRated.map((x,i)=>'<div class="film"><span class="n">'+String(i
 const heroPosters=topRated.slice(0,8).map(x=>poster(x)?'<img src="'+esc(poster(x))+'" alt="" loading="eager">':'').filter(Boolean).join("");
 const slide=(cls,k,body)=>'<section class="slide '+cls+'"><div class="kicker">'+k+'</div>'+body+'</section>';
 let out=slide("hero","SEU ANO EM FILMES · LETTERBOXD",
-'<h1>MEU 2026<br><em>EM FILMES.</em></h1><p class="sub">Um ano de filmes, descobertas e histórias que ficaram na memória.</p><div class="poster-wall" aria-hidden="true">'+heroPosters+' </div><div class="year">2026</div>');
+'<h1>DANIEL NEVES<br><em>2026 EM FILMES.</em></h1><p class="sub">Um ano de filmes, descobertas e histórias que ficaram na memória.</p><div class="poster-wall" aria-hidden="true">'+heroPosters+' </div><div class="year">2026</div>');
 out+=slide("tint","01 / O ANO EM NÚMEROS",
 '<h2>Você deu play<br><em>'+entries.length+' vezes.</em></h2><div class="stats"><div class="stat"><strong>'+entries.length+'</strong><span>registros assistidos</span></div><div class="stat"><strong>'+avg.toFixed(2).replace(".",",")+'</strong><span>nota média · '+rated.length+' avaliados</span></div><div class="stat"><strong>'+rewatches.length+'</strong><span>reassistidas</span></div><div class="stat"><strong>'+release2026+'</strong><span>filmes lançados em 2026</span></div></div><p class="aside">Seu diário começou em '+day(entries[0].date)+' e terminou em '+day(entries.at(-1).date)+'. '+release2025+' títulos eram de 2025 e '+older+' de anos anteriores.</p>');
 out+=slide("","02 / CALENDÁRIO DE SESSÕES",
