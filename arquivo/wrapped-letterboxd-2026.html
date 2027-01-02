@@ -247,7 +247,7 @@ const annualStats=[{"year":2022,"entries":58,"films":58,"rated":57,"avg":3.56,"r
 const fiveYearTotals={entries:295,films:294,rewatches:17,ratings:284,average:3.56};
 
 
-const poster=(x)=>{const key=(x.title.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[–—]/g,"-").replace(/[^a-z0-9]+/g," ").trim()+"|"+x.release);const p=posterData.posters?.[key];return p?.file||""};
+const poster=(x)=>{const key=(x.title.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[–—]/g,"-").replace(/[^a-z0-9]+/g," ").trim()+"|"+x.release);const p=posterData.posters?.[key];return p?.file ? "/media/"+p.file.replace(/^\\.\\//,"") : ""};
 const filmRows=topRated.map((x,i)=>'<div class="film"><span class="n">'+String(i+1).padStart(2,"0")+'</span>'+(poster(x)?'<img src="'+esc(poster(x))+'" alt="Pôster de '+esc(x.title)+'" loading="lazy">':'<div class="poster-ph">▶</div>')+'<div><strong>'+esc(x.title)+'</strong><small>'+x.release+' · <span class="view-date" title="Assistido em '+day(x.date)+'" aria-label="Assistido em '+day(x.date)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>'+day(x.date)+'</span>'+'</small></div><span class="score">'+x.rating.toFixed(1).replace(".",",")+' ★</span></div>').join("");
 const heroPosters=topRated.slice(0,8).map(x=>poster(x)?'<img src="'+esc(poster(x))+'" alt="" loading="eager">':'').filter(Boolean).join("");
 const slide=(cls,k,body)=>'<section class="slide '+cls+'"><div class="kicker">'+k+'</div>'+body+'</section>';
