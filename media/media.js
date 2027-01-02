@@ -81,8 +81,10 @@
   // Asset files remain in /media/assets after the archive moved to /arquivo.
   function assetUrl(path) {
     if (!path) return "";
-    if (/^(https?:)?\\//i.test(path)) return path;
-    return "/media/" + String(path).replace(/^\\.\\//, "").replace(/^media\\//, "");
+    const value = String(path);
+    if (value.startsWith("http://") || value.startsWith("https://") || value.startsWith("/")) return value;
+    const relative = value.startsWith("./") ? value.slice(2) : value;
+    return "/media/" + (relative.startsWith("media/") ? relative.slice(6) : relative);
   }
   const categories = ["All", "Books", "Movies", "Games", "Series", "Music", "Other"];
   const categoryLabels = { All: "Tudo", Games: "Jogos", Movies: "Filmes", Series: "Séries", Books: "Livros", Music: "Música", Other: "Outros" };
