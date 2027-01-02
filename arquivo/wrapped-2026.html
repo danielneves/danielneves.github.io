@@ -169,7 +169,7 @@ h2 em.pink{color:var(--pink)}h2 em.orange{color:var(--orange)}h2 em.cyan{color:v
 </head>
 <body>
 <div class="progress" id="progress"></div>
-<nav class="top"><a href="/media/" class="back">← arquivo pessoal</a><a href="https://www.last.fm/user/danielnbl" target="_blank" rel="noopener">LAST.FM ↗</a></nav>
+<nav class="top"><a href="/arquivo/" class="back">← arquivo pessoal</a><a href="https://www.last.fm/user/danielnbl" target="_blank" rel="noopener">LAST.FM ↗</a></nav>
 <div id="app"><div class="loading">Carregando seu ano em música…</div></div>
 <div class="counter" id="counter"></div>
 <div class="controls"><button id="prev" aria-label="Tela anterior">←</button><button id="next" aria-label="Próxima tela">→</button></div>
@@ -359,9 +359,9 @@ try{
  out+=slide("footer-slide","13 / FIM DA TRANSMISSÃO · 2026",
   '<h2>Meu 2026<br><em>em música.</em></h2>'+
   '<p class="sub">Ver imagem de resumo do ano de 2026 de Daniel. 9.524 scrobbles, Madonna no topo e LOST IN LUST como álbum do ano.</p><p><a class="btn primary" href="/media/lastfm-wrapped-2026-daniel.svg" target="_blank" rel="noopener">Ver imagem de resumo de Daniel ↗</a></p>'+
-  '<div class="actions"><a class="btn primary" href="/media/como-criar-lastfm-wrapped.md" target="_blank" rel="noopener">Aprenda como criar o seu ↗</a><button class="btn" id="share">Compartilhar resumo</button>'+
+  '<div class="actions"><a class="btn primary" href="/arquivo/como-criar-lastfm-wrapped.md" target="_blank" rel="noopener">Aprenda como criar o seu ↗</a><button class="btn" id="share">Compartilhar resumo</button>'+
   '<a class="btn" href="https://www.last.fm/user/danielnbl" target="_blank" rel="noopener">Abrir meu Last.fm ↗</a>'+
-  '<a class="btn" href="/media/">Voltar ao arquivo</a>'+
+  '<a class="btn" href="/arquivo/">Voltar ao arquivo</a>'+
   '<button class="btn" id="restart">Rever Wrapped ↺</button></div>'+
   '<p class="note">Método: rankings calculados dos scrobbles individuais da base disponível, agrupados em America/Fortaleza. Cobertura de 2026: 1º de janeiro a 21 de dezembro, às 17h22. Os dias 22 a 31 de dezembro e os anos de 2006 a 2023 não estão nesta base, então dezembro é parcial e nenhuma análise finge o contrário. Gêneros vêm de gêneros e tags do MusicBrainz por artista, agrupados em categorias amplas, com cobertura declarada na tela de gêneros. Capas locais do arquivo, com fontes registradas nos dados. Experiência original, sem textos ou identidade de terceiros.</p>');
 
@@ -409,7 +409,7 @@ try{
    }catch(e){window.prompt("Copie seu resumo:",shareText)}
  };
 }catch(e){
- app.innerHTML='<div class="loading">Não foi possível montar o Wrapped agora. <a href="/media/">Voltar ao arquivo pessoal</a></div>';
+ app.innerHTML='<div class="loading">Não foi possível montar o Wrapped agora. <a href="/arquivo/">Voltar ao arquivo pessoal</a></div>';
  console.error(e);
 }
 })();
