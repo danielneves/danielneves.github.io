@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VJ8EPY4MF8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-VJ8EPY4MF8');
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="filmes, jogos, livros, músicas e outras coisas que fazem parte de quem eu sou.">
+  <title>Arquivo pessoal — Daniel Neves</title>
+  <meta name="theme-color" content="#101110">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://danielneves.com/arquivo/">
+  <link rel="icon" type="image/svg+xml" href="https://danielneves.com/arquivo/favicon.svg">
+  <link rel="alternate icon" type="image/png" sizes="32x32" href="https://danielneves.com/arquivo/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://danielneves.com/arquivo/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Daniel Neves">
+  <meta property="og:title" content="Daniel Neves — Arquivo pessoal">
+  <meta property="og:description" content="Um arquivo vivo de filmes, jogos, livros e músicas. Referências que fazem parte de quem eu sou.">
+  <meta property="og:url" content="https://danielneves.com/arquivo/">
+  <meta property="og:image" content="https://danielneves.com/arquivo/og-media.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Daniel Neves — design é referência. Arquivo pessoal de filmes, jogos, livros e música.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Daniel Neves — Arquivo pessoal">
+  <meta name="twitter:description" content="Um arquivo vivo de filmes, jogos, livros e músicas. Referências que fazem parte de quem eu sou.">
+  <meta name="twitter:image" content="https://danielneves.com/arquivo/og-media.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/media/media.css">
+
+  <style>
+    .wrapped-links{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 0;font:11px "DM Mono",monospace;letter-spacing:.04em;color:#7f8983}
+    .wrapped-links>span:first-child{font-size:9px;letter-spacing:.12em;color:#69736d}
+    .wrapped-links a{color:#aeb8b1;text-decoration:none;border-bottom:1px solid #48534c;padding-bottom:2px;transition:color .2s,border-color .2s}
+    .wrapped-links a:hover,.wrapped-links a:focus-visible{color:#e8eee9;border-color:#aeb8b1}
+  </style>
+</head>
+<body>
+  <div class="site-shell" id="site-content" aria-busy="true">
+    <header class="topbar">
+      <a class="wordmark" href="../" aria-label="Página inicial de Daniel Neves">Daniel Neves</a>
+      
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <h1 id="page-title">design é<br><em>referência</em></h1>
+        <p class="intro-copy">Um arquivo vivo de filmes, jogos, livros, músicas e outras coisas que fazem parte de quem eu sou.</p>
+        <p class="wrapped-links" aria-label="Retrospectivas de 2026">
+          <span>RETROSPECTIVAS 2026</span>
+          <a href="/media/wrapped-letterboxd-2026.html">Letterboxd</a>
+          <span aria-hidden="true">·</span>
+          <a href="/media/wrapped-2026.html">Last.fm</a>
+        </p>
+        <div class="hero-now" aria-label="O que estou acompanhando agora">
+          <p>Último filme muito bom que vi foi <strong><a id="hero-film" href="#" hidden></a><span id="hero-film-fallback">uma próxima descoberta</span></strong>,</p>
+          <p>estou jogando <strong id="hero-games">GTA VI, Metaphor: ReFantazio e Hades II</strong>,</p>
+          <p>lendo <strong id="hero-reading">atualmente</strong>,</p>
+          <p>e escutando muito <strong id="hero-artist">as últimas descobertas</strong>.</p>
+        </div>
+      </section>
+
+      <section class="archive" aria-label="Arquivo pessoal">
+        <div class="archive-nav">
+          <div class="year-track" id="year-track" aria-label="Navegar pelos anos"></div>
+          <button class="month-order-toggle" id="month-order-toggle" type="button" aria-label="Mostrar meses de janeiro a dezembro" title="Mostrar janeiro primeiro">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16m0 0-4-4m4 4 4-4M16 20V4m0 0-4 4m4-4 4 4"/></svg>
+          </button>
+        </div>
+        <div class="archive-list" id="archive-list" aria-live="polite"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <span class="empty-mark">—</span>
+          <p>Nada por aqui ainda.</p>
+          <span>Este pedaço do arquivo ainda está esperando para ser preenchido.</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <span>MENOS RASTREAR, MAIS LEMBRAR.</span>
+      <a href="../">DANIEL NEVES / DESIGNER</a>
+      <a class="media-credits" href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer" aria-label="Créditos das imagens: The Movie Database">
+        <img src="https://www.themoviedb.org/assets/2/v4/logos/v2/blue_short-8e7b30f73a4020692ccca9c88bafe5dcb6f8a62a4c6bc55cd9ba82bb2cd95f6c.svg" alt="TMDb">
+        <small>This product uses the TMDB API but is not endorsed or certified by TMDB.</small>
+      </a>
+    </footer>
+  </div>
+
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden>
+    <aside class="comment-drawer" id="comment-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <button class="drawer-close" id="drawer-close" type="button" aria-label="Fechar detalhes" title="Fechar detalhes"><span aria-hidden="true">×</span></button>
+      <div class="drawer-art" id="drawer-art" aria-hidden="true"></div>
+      <p class="drawer-kicker" id="drawer-source">NOTA PESSOAL</p>
+      <h2 id="drawer-title"></h2>
+      <div class="drawer-meta" id="drawer-meta"></div>
+      <div class="drawer-rule"></div>
+      <p class="drawer-comment" id="drawer-comment"></p>
+    </aside>
+  </div>
+
+  <script src="/media/media.js"></script>
+</body>
+</html>
