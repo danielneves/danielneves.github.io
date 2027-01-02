@@ -78,6 +78,12 @@
       url: "https://www.companhiadasletras.com.br/9788535946000-crime-no-copan/p"
     }
   ];
+  // Asset files remain in /media/assets after the archive moved to /arquivo.
+  function assetUrl(path) {
+    if (!path) return "";
+    if (/^(https?:)?\\//i.test(path)) return path;
+    return "/media/" + String(path).replace(/^\\.\\//, "").replace(/^media\\//, "");
+  }
   const categories = ["All", "Books", "Movies", "Games", "Series", "Music", "Other"];
   const categoryLabels = { All: "Tudo", Games: "Jogos", Movies: "Filmes", Series: "Séries", Books: "Livros", Music: "Música", Other: "Outros" };
   const monthFormatter = new Intl.DateTimeFormat("pt-BR", { month: "long" });
@@ -468,7 +474,7 @@
               globalColorIndex += 1;
               const coverMarkup = isAlbum
                 ? (entry.coverImage
-                  ? `<div class="cover album-cover has-image" aria-hidden="true"><img src="${escapeHtml(entry.coverImage)}" alt="" loading="lazy"></div>`
+                  ? `<div class="cover album-cover has-image" aria-hidden="true"><img src="${escapeHtml(assetUrl(entry.coverImage))}" alt="" loading="lazy"></div>`
                   : `<div class="cover album-cover album-cover-placeholder" aria-hidden="true"><span>${rank}</span></div>`)
                 : (entry.coverImage
                   ? `<div class="cover has-image" aria-hidden="true"><img src="${escapeHtml(entry.coverImage)}" alt="" loading="lazy"></div>`
