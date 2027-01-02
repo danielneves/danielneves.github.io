@@ -217,7 +217,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const day=s=>s.slice(8,10)+"/"+s.slice(5,7)+"/"+s.slice(0,4);
 const dateUTC=s=>Date.parse(s.replaceAll(".","-")+"T12:00:00Z");
 try{
-const [raw,posterData]=await Promise.all([fetch("./letterboxd-2026.json").then(r=>{if(!r.ok)throw Error("data");return r.json()}),fetch("./movie-posters.json").then(r=>r.ok?r.json():{posters:{}})]);
+const [raw,posterData]=await Promise.all([fetch("/media/letterboxd-2026.json").then(r=>{if(!r.ok)throw Error("data");return r.json()}),fetch("/media/movie-posters.json").then(r=>r.ok?r.json():{posters:{}})]);
 const entries=raw.map(r=>({id:r[0],title:r[1],release:r[2],date:r[3],rating:r[4],comment:r[5],rewatch:r[6]===1,url:r[7]||"https://letterboxd.com/danielneves/"})).sort((a,b)=>a.date.localeCompare(b.date));
 const rated=entries.filter(x=>typeof x.rating==="number");
 const avg=rated.reduce((s,x)=>s+x.rating,0)/rated.length;
