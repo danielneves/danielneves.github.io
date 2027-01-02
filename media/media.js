@@ -87,7 +87,7 @@
   let monthOrder = "desc";
 
   async function loadLetterboxdCurrentYear(year) {
-    const response = await fetch(`./letterboxd-${year}.json`);
+    const response = await fetch(`/media/letterboxd-${year}.json`);
     if (!response.ok) throw new Error(`Letterboxd ${year} JSON returned HTTP ${response.status}`);
     const rows = await response.json();
     if (!Array.isArray(rows)) throw new Error(`Letterboxd ${year} JSON has an unexpected format.`);
@@ -111,7 +111,7 @@
   }
 
   async function loadLetterboxd2025() {
-    const response = await fetch("./letterboxd-2025.json");
+    const response = await fetch("/media/letterboxd-2025.json");
     if (!response.ok) throw new Error("Could not load the 2025 Letterboxd archive.");
     const archive = await response.json();
     for (const item of archive.entries || []) {
@@ -136,7 +136,7 @@
 
 
   async function loadLetterboxdYear(year) {
-    const response = await fetch(`./letterboxd-${year}.json`);
+    const response = await fetch(`/media/letterboxd-${year}.json`);
     if (!response.ok) throw new Error(`Could not load the ${year} Letterboxd archive.`);
     const archive = await response.json();
 
@@ -184,7 +184,7 @@
   }
 
   async function loadLetterboxdYearsBefore2020() {
-    const response = await fetch("./letterboxd-2012-2019.json");
+    const response = await fetch("/media/letterboxd-2012-2019.json");
     if (!response.ok) throw new Error(`Letterboxd 2012–2019 JSON returned HTTP ${response.status}`);
     const archive = await response.json();
     if (!Array.isArray(archive.archives)) throw new Error("Pre-2020 Letterboxd archive has an unexpected format.");
@@ -222,7 +222,7 @@
   }
 
   async function loadMoviePosters() {
-    const response = await fetch("./movie-posters.json");
+    const response = await fetch("/media/movie-posters.json");
     if (!response.ok) return;
     const manifest = await response.json();
     let updated = 0;
@@ -282,7 +282,7 @@
   let lastfmIndex = null;
 
   async function loadLastFm() {
-    const indexResponse = await fetch("./lastfm/index.json");
+    const indexResponse = await fetch("/media/lastfm/index.json");
     if (!indexResponse.ok) return;
     const index = await indexResponse.json();
     lastfmIndex = index;
@@ -290,7 +290,7 @@
     // Fetch monthly snapshots concurrently instead of waiting for each month.
     const snapshots = await Promise.all((index.months || []).map(async month => {
       try {
-        const response = await fetch("./lastfm/" + month.file);
+        const response = await fetch("/media/lastfm/" + month.file);
         if (!response.ok) return null;
         return await response.json();
       } catch (error) {
