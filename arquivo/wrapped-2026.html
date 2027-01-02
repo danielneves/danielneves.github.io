@@ -183,7 +183,7 @@ const pctBR=n=>String(n).replace(".",",")+"%";
 const monthShort=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
 const genreColors=["#d51027","#ff3348","#8f0d20","#ff6b72","#b51e35","#e34b5e","#6e0b19","#f08b91","#a52a3d","#ff9a9f"];
 try{
- const r=await fetch("./lastfm/wrapped-2026.json");
+ const r=await fetch("/media/lastfm/wrapped-2026.json");
  if(!r.ok)throw Error("dados do Wrapped indisponíveis");
  const d=await r.json();
  const y26=d.comparison_equivalent_period.find(y=>y.year===2026);
@@ -358,7 +358,7 @@ try{
 
  out+=slide("footer-slide","13 / FIM DA TRANSMISSÃO · 2026",
   '<h2>Meu 2026<br><em>em música.</em></h2>'+
-  '<p class="sub">Ver imagem de resumo do ano de 2026 de Daniel. 9.524 scrobbles, Madonna no topo e LOST IN LUST como álbum do ano.</p><p><a class="btn primary" href="/media/lastfm-wrapped-2026-daniel.svg" target="_blank" rel="noopener">Ver imagem de resumo de Daniel ↗</a></p>'+
+  '<p class="sub">Ver imagem de resumo do ano de 2026 de Daniel. 9.524 scrobbles, Madonna no topo e LOST IN LUST como álbum do ano.</p><p><a class="btn primary" href="/arquivo/lastfm-wrapped-2026-daniel.svg" target="_blank" rel="noopener">Ver imagem de resumo de Daniel ↗</a></p>'+
   '<div class="actions"><a class="btn primary" href="/arquivo/como-criar-lastfm-wrapped.md" target="_blank" rel="noopener">Aprenda como criar o seu ↗</a><button class="btn" id="share">Compartilhar resumo</button>'+
   '<a class="btn" href="https://www.last.fm/user/danielnbl" target="_blank" rel="noopener">Abrir meu Last.fm ↗</a>'+
   '<a class="btn" href="/arquivo/">Voltar ao arquivo</a>'+
