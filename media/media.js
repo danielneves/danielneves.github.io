@@ -551,7 +551,7 @@
     if (!entry || !entry.comment) return;
     lastFocused = document.activeElement;
     $("drawer-art").hidden = !entry.coverImage;
-    if (entry.coverImage) $("drawer-art").innerHTML = `<img src="${escapeHtml(entry.coverImage)}" alt="">`;
+    if (entry.coverImage) $("drawer-art").innerHTML = `<img src="${escapeHtml(assetUrl(entry.coverImage))}" alt="">`;
     $("drawer-source").textContent = entry.source;
     $("drawer-title").innerHTML = entry.url
       ? `<a href="${escapeHtml(entry.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(entry.title)}</a>`
