@@ -140,6 +140,23 @@ h1 em,h2 em,.big,.score,.film .n,.card .tag{color:#00e054}
  .year-meta{font-size:9px;line-height:1.45}
 }
 
+
+/* Weekly rhythm: a compact, scrollable timeline instead of a cramped tile wall */
+.weekly-scroll{width:100%;max-width:1100px;overflow-x:auto;overscroll-behavior-x:contain;padding:8px 3px 14px;margin-top:20px;scrollbar-width:thin;scrollbar-color:#445566 #202830}
+.weekly-grid{display:grid;grid-template-columns:repeat(53,42px);gap:7px;width:max-content;max-width:none;margin:0}
+.week-cell{height:78px;width:42px;aspect-ratio:auto;border:1px solid #445566;border-radius:6px;background:#202830;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:9px 3px 8px;gap:5px;cursor:pointer}
+.week-cell span{font:9px "DM Mono",monospace;color:#99aabb}
+.week-cell b{font:700 22px "DM Sans",sans-serif;color:#fff}
+.week-cell.level-0{background:#202830;border-color:#34414c}
+.week-cell.level-1{background:#17452c;border-color:#23683e}
+.week-cell.level-2{background:#087c3a;border-color:#00a94b}
+.week-cell.level-3{background:#00e054;border-color:#00e054}
+.week-cell.level-3 b,.week-cell.level-3 span{color:#14181c}
+.week-cell:hover{transform:translateY(-2px);border-color:#40bcf4}
+.week-cell[aria-pressed="true"]{outline:2px solid #00e054;outline-offset:2px;border-color:#00e054}
+.weekly-hint{font:10px "DM Mono",monospace;color:#99aabb;letter-spacing:.04em;margin:0 0 12px}
+#week-detail{margin-top:10px}
+@media(max-width:650px){.weekly-scroll{margin-top:14px}.weekly-grid{grid-template-columns:repeat(53,38px);gap:6px}.week-cell{width:38px;height:70px;padding:8px 2px 7px}.week-cell span{font-size:8px}.week-cell b{font-size:20px}.weekly-hint{font-size:9px}}
 </style>
 </head>
 <body>
@@ -199,7 +216,7 @@ out+=slide("tint","01 / O ANO EM NÚMEROS",
 out+=slide("","02 / CALENDÁRIO DE SESSÕES",
 '<h2>Novembro e dezembro<br><em>em dose dupla.</em></h2><p class="aside">Os meses mais movimentados do seu ano, com '+peak+' registros cada.</p><div class="months">'+counts.map((n,i)=>'<div class="month '+(n===peak?"peak":"")+'" data-month="'+i+'" role="button" tabindex="0" aria-pressed="false"><label>'+short[i]+' <span>'+n+'</span></label><b>'+n+'</b><div class="bar"><i style="--w:'+(n/peak*100)+'%"></i></div></div>').join("")+'</div><div class="chart-detail" id="month-detail" aria-live="polite"><span class="detail-eyebrow">EXPLORAR O CALENDÁRIO</span><strong>Toque em um mês</strong><p>Veja os filmes registrados e as datas em que você assistiu.</p></div>');
 out+=slide("tint","03 / RITMO SEMANAL",
-'<h2>Quantos filmes<br><em>por semana?</em></h2><div class="stats"><div class="stat"><strong>'+(entries.length/53).toFixed(1).replace(".",",")+'</strong><span>registros por semana · média</span></div><div class="stat"><strong>'+peakWeekCount+'</strong><span>maior semana · semana '+peakWeek+'</span></div><div class="stat"><strong>'+activeWeeks+'</strong><span>semanas com ao menos um filme</span></div><div class="stat"><strong>'+(53-activeWeeks)+'</strong><span>semanas sem registros</span></div></div><p class="aside">A média considera as 53 semanas ISO de 2026, de segunda a domingo. A semana mais movimentada foi a '+peakWeek+' (30/11 a 06/12), com '+peakWeekCount+' registros.</p><div class="weekly-grid">'+weeklyGrid+'</div><div class="chart-detail" id="week-detail" aria-live="polite"><span class="detail-eyebrow">EXPLORAR AS SEMANAS</span><strong>Toque em uma semana</strong><p>Veja os títulos e as datas dos registros daquela semana.</p></div><p class="note">Cada célula representa uma semana do calendário. A contagem considera cada entrada do diário, inclusive reassistidas, seguindo a lógica de registros do Letterboxd.</p>');
+'<h2>Quantos filmes<br><em>por semana?</em></h2><div class="stats"><div class="stat"><strong>'+(entries.length/53).toFixed(1).replace(".",",")+'</strong><span>registros por semana · média</span></div><div class="stat"><strong>'+peakWeekCount+'</strong><span>maior semana · semana '+peakWeek+'</span></div><div class="stat"><strong>'+activeWeeks+'</strong><span>semanas com ao menos um filme</span></div><div class="stat"><strong>'+(53-activeWeeks)+'</strong><span>semanas sem registros</span></div></div><p class="aside">A média considera as 53 semanas ISO de 2026, de segunda a domingo. A semana mais movimentada foi a '+peakWeek+' (30/11 a 06/12), com '+peakWeekCount+' registros.</p><div class="weekly-scroll"><div class="weekly-grid">'+weeklyGrid+'</div></div><p class="weekly-hint">← Deslize para ver as 53 semanas do ano →</p><div class="chart-detail" id="week-detail" aria-live="polite"><span class="detail-eyebrow">EXPLORAR AS SEMANAS</span><strong>Toque em uma semana</strong><p>Veja os títulos e as datas dos registros daquela semana.</p></div><p class="note">Cada célula representa uma semana do calendário. A contagem considera cada entrada do diário, inclusive reassistidas, seguindo a lógica de registros do Letterboxd.</p>');
 out+=slide("tint","04 / FAVORITOS DO ANO",
 '<h2>Os filmes que<br><em>ficaram com você.</em></h2><p class="aside">Seus dez títulos mais bem avaliados. A ordem considera a nota e, em caso de empate, a data do registro.</p><div class="ranking">'+filmRows+'</div>');
 out+=slide("","05 / SEU JEITO DE ASSISTIR",
