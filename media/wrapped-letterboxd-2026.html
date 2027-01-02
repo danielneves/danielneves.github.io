@@ -97,7 +97,7 @@ h1 em,h2 em,.big,.score,.film .n,.card .tag{color:#00e054}
 .brand-dots i{display:block;width:12px;height:12px;border-radius:50%;margin-left:-2px;border:1px solid #14181c}
 .brand-dots i:nth-child(1){background:#ff8000}.brand-dots i:nth-child(2){background:#00e054}.brand-dots i:nth-child(3){background:#40bcf4}
 @media(max-width:650px){.brand-dots i{width:10px;height:10px}}
-</style>
+\n.story-cards .card{display:flex;flex-direction:column;align-items:flex-start;gap:12px}.story-cards .btn{margin-top:auto}.story-cards p{min-height:44px}\n</style>
 </head>
 <body>
 <div class="progress" id="progress"></div>
@@ -153,6 +153,8 @@ out+=slide("tint","05 / O QUE ENTROU NA TELA",
 '<h2>Entre novidades<br><em>e reencontros.</em></h2><div class="stats"><div class="stat"><strong>'+release2026+'</strong><span>lançamentos de 2026</span></div><div class="stat"><strong>'+release2025+'</strong><span>lançamentos de 2025</span></div><div class="stat"><strong>'+older+'</strong><span>lançamentos anteriores</span></div><div class="stat"><strong>'+rewatches.length+'</strong><span>reassistidas registradas</span></div></div><p class="aside">Quatro reencontros com Panem: você voltou a Jogos Vorazes, Em Chamas e às duas partes de A Esperança.</p>');
 out+=slide("tint","06 / VIAGEM NO TEMPO",
 '<h2>Do passado<br><em>ao presente.</em></h2><p class="aside">Comparando o ano de lançamento com o ano em que você registrou cada sessão.</p><div class="cards"><article class="card"><div class="tag">Filme mais antigo</div><h3>'+esc(oldestRelease.title)+'</h3><p><b>'+oldestRelease.release+'</b> · visto em '+day(oldestRelease.date)+'. Você assistiu '+oldestGap+' anos depois do lançamento.</p></article><article class="card"><div class="tag">Lançamento mais recente</div><h3>'+esc(newestRelease.title)+'</h3><p><b>'+newestRelease.release+'</b> · visto em '+day(newestRelease.date)+'. '+(newestGap===0?'Assistido no mesmo ano do lançamento.':'Assistido '+newestGap+' ano(s) após o lançamento.')+'</p></article></div><p class="note">A base contém apenas o ano de lançamento, não a data exata de estreia. Por isso, a diferença é calculada em anos-calendário, sem estimar dias ou meses.</p>');
+out+=slide("tint","07 / COMPARTILHE SEU ANO",
+'<h2>Seu 2026,<br><em>em formato de story.</em></h2><p class="aside">Três artes verticais em 1080 × 1920, prontas para salvar e publicar. Os dados e os pôsteres vêm do seu diário.</p><div class="cards story-cards"><article class="card"><div class="tag">Story 01</div><h3>O resumo</h3><p>Números principais, nota média e ritmo do ano.</p><button class="btn primary story-download" data-story="summary">Baixar imagem ↧</button></article><article class="card"><div class="tag">Story 02</div><h3>Favoritos</h3><p>Os cinco filmes mais bem avaliados.</p><button class="btn primary story-download" data-story="favorites">Baixar imagem ↧</button></article><article class="card"><div class="tag">Story 03</div><h3>Meu jeito de ver</h3><p>Maratonas, meses de pico e viagens no tempo.</p><button class="btn primary story-download" data-story="habits">Baixar imagem ↧</button></article></div><p class="note">As imagens são geradas no próprio navegador. Se algum pôster não carregar, o restante da arte continua disponível.</p>');
 out+=slide("footer","FIM DA SESSÃO · 2026",
 '<h2>Até o próximo<br><em>filme.</em></h2><p class="sub">O projetor desliga, mas a lista continua. Que venha outro ano de histórias.</p><div class="actions"><button class="btn primary" id="share">Compartilhar resumo</button><a class="btn" href="https://letterboxd.com/danielneves/" target="_blank" rel="noopener">Abrir Letterboxd ↗</a><a class="btn" href="./">Voltar ao arquivo</a><button class="btn" id="restart">Rever Wrapped ↺</button></div><p class="note">Fonte: export pessoal de registros do Letterboxd em media/letterboxd-2026.json. Considera a data de visualização, não o ano de lançamento. Duas entradas não têm nota. Tags de companhia, local e plataforma, elenco, direção e gêneros não estão presentes nesta versão da base e ficam para uma etapa posterior, sem estimativas.</p>');
 app.innerHTML=out;
@@ -164,6 +166,37 @@ document.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key===" "){e.
 let touchX=null;document.addEventListener("touchstart",e=>{touchX=e.changedTouches[0].clientX},{passive:true});document.addEventListener("touchend",e=>{if(touchX===null)return;const dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>70)go(active+(dx<0?1:-1));touchX=null},{passive:true});
 if("IntersectionObserver"in window){const observer=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){active=slides.indexOf(e.target);paint()}}),{threshold:.45});slides.forEach(s=>observer.observe(s))}paint();
 const shareText="Meu Letterboxd Wrapped 2026: "+entries.length+" filmes registrados, nota média "+avg.toFixed(2)+"/5. "+peakMonths.join(" e ")+" foram os meses mais movimentados. https://danielneves.com/media/wrapped-letterboxd-2026.html";
+
+const storyFont='"DM Sans",Arial,sans-serif';
+const drawStory=async kind=>{
+ const cv=document.createElement("canvas"),ctx=cv.getContext("2d");cv.width=1080;cv.height=1920;
+ const green="#00e054",blue="#40bcf4",orange="#ff8000",white="#fff",muted="#99aabb",panel="#2c3440";
+ const grad=ctx.createLinearGradient(0,0,1080,1920);grad.addColorStop(0,"#14181c");grad.addColorStop(1,"#202b34");ctx.fillStyle=grad;ctx.fillRect(0,0,1080,1920);
+ ctx.fillStyle="#1b382b";ctx.globalAlpha=.5;ctx.beginPath();ctx.arc(920,180,430,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
+ const txt=(s,x,y,size,color=white,weight=700,max=900)=>{ctx.fillStyle=color;ctx.font=weight+" "+size+"px "+storyFont;const words=String(s).split(" ");let line="",yy=y;for(const w of words){const test=line?line+" "+w:w;if(ctx.measureText(test).width>max&&line){ctx.fillText(line,x,yy);line=w;yy+=size*1.2}else line=test}if(line)ctx.fillText(line,x,yy);return yy};
+ const small=(s,y)=>txt(s.toUpperCase(),76,y,24,muted,500,920);
+ const footer=()=>{ctx.fillStyle=green;ctx.fillRect(76,1790,928,3);txt("DANIEL NEVES  ·  LETTERBOXD",76,1840,22,muted,500);txt("2026",880,1840,22,green,700)};
+ const rounded=(x,y,w,h)=>{ctx.fillStyle=panel;ctx.beginPath();ctx.roundRect(x,y,w,h,18);ctx.fill()};
+ if(kind==="summary"){
+  small("LETTERBOXD YEAR IN REVIEW",150);txt("2026",70,390,190,green,800);txt("EM FILMES.",76,500,82,white,800);
+  txt(entries.length+" registros",76,710,58);txt(avg.toFixed(2).replace(".",",")+" / 5",76,810,100,green,800);txt("NOTA MÉDIA",80,870,22,muted,500);
+  const stats=[[rewatches.length,"REASSISTIDAS"],[release2026,"LANÇADOS EM 2026"],[sortedDates.length,"DIAS COM CINEMA"]];
+  stats.forEach((a,i)=>{const y=1020+i*175;rounded(76,y,928,132);txt(a[0],110,y+88,58,white,800);txt(a[1],340,y+82,25,muted,500)});
+  txt("MESES MAIS MOVIMENTADOS",76,1625,24,muted,600);txt(peakMonths.join(" + ").toUpperCase(),76,1705,48,green,800);
+ }else if(kind==="favorites"){
+  small("OS FILMES QUE FICARAM",150);txt("TOP 5",76,330,150,green,800);txt("DO MEU 2026",76,420,55,white,800);
+  for(let i=0;i<Math.min(5,topRated.length);i++){const f=topRated[i],y=540+i*235;rounded(76,y,928,205);const src=poster(f);if(src){try{const im=new Image();im.src=src;await im.decode();ctx.save();ctx.beginPath();ctx.roundRect(98,y+18,116,169,8);ctx.clip();ctx.drawImage(im,98,y+18,116,169);ctx.restore()}catch(e){}}txt(String(i+1).padStart(2,"0"),245,y+65,24,green,600);txt(f.title,245,y+112,34,white,700,570);txt(f.release+"  ·  "+f.rating.toFixed(1).replace(".",",")+" ★",245,y+160,23,muted,500,570)}
+  txt("CINCO HISTÓRIAS, MUITAS ESTRELAS.",76,1770,25,green,600);
+ }else{
+  small("MEU JEITO DE ASSISTIR",150);txt("CINEMA",76,350,115,white,800);txt("NO MEU RITMO.",76,470,72,green,800);
+  const items=[[String(sortedDates.length),"DIAS COM FILMES"],[String(burst.n),"FILMES NA MAIOR MARATONA"],[String(gaps[0].days),"DIAS — MAIOR INTERVALO"],[String(olderRelease),"LANÇAMENTOS DE OUTROS ANOS"]];
+  items.slice(0,3).forEach((a,i)=>{const y=650+i*220;rounded(76,y,928,175);txt(a[0],112,y+105,78,i===1?green:white,800);txt(a[1],390,y+100,24,muted,600,560)});
+  txt("DO MAIS ANTIGO",76,1395,23,muted,500);txt(oldestRelease.title,76,1470,46,white,700,900);txt(oldestRelease.release+"  ·  "+oldestGap+" anos até assistir",76,1525,23,green,500);
+  txt("AO LANÇAMENTO MAIS RECENTE",76,1625,23,muted,500);txt(newestRelease.title,76,1690,40,white,700,900);
+ }
+ footer();return cv;
+};
+document.querySelectorAll(".story-download").forEach(b=>b.onclick=async()=>{const cv=await drawStory(b.dataset.story);const a=document.createElement("a");a.download="letterboxd-wrapped-2026-"+b.dataset.story+".png";a.href=cv.toDataURL("image/png");a.click()});
 document.getElementById("share").onclick=async()=>{if(navigator.share){try{await navigator.share({title:"Meu Letterboxd Wrapped 2026",text:shareText,url:"https://danielneves.com/media/wrapped-letterboxd-2026.html"});return}catch(e){if(e.name==="AbortError")return}}try{await navigator.clipboard.writeText(shareText);alert("Resumo copiado!")}catch(e){window.prompt("Copie seu resumo:",shareText)}};
 }catch(e){console.error(e);app.innerHTML='<div class="loading">Não foi possível carregar os dados do Letterboxd. <a href="./">Voltar ao arquivo pessoal</a></div>'}
 })();
