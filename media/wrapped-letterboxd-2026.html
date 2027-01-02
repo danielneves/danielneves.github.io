@@ -97,7 +97,24 @@ h1 em,h2 em,.big,.score,.film .n,.card .tag{color:#00e054}
 .brand-dots i{display:block;width:12px;height:12px;border-radius:50%;margin-left:-2px;border:1px solid #14181c}
 .brand-dots i:nth-child(1){background:#ff8000}.brand-dots i:nth-child(2){background:#00e054}.brand-dots i:nth-child(3){background:#40bcf4}
 @media(max-width:650px){.brand-dots i{width:10px;height:10px}}
-\n.weekly-grid{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:8px;max-width:1100px;margin-top:24px}.week-cell{min-width:0;aspect-ratio:1.12;border:1px solid #445566;border-radius:5px;background:#202830;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}.week-cell span{font:9px "DM Mono",monospace;color:#99aabb}.week-cell b{font:clamp(17px,2.3vw,27px) "DM Sans",sans-serif;color:#fff}.week-cell.level-1{background:#17452c;border-color:#23683e}.week-cell.level-2{background:#087c3a;border-color:#00a94b}.week-cell.level-3{background:#00e054;border-color:#00e054}.week-cell.level-3 b,.week-cell.level-3 span{color:#14181c}@media(max-width:650px){.weekly-grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.week-cell{aspect-ratio:1.05}.week-cell span{font-size:8px}.week-cell b{font-size:17px}}.story-cards{grid-template-columns:repeat(4,minmax(0,1fr))}.story-cards .card{display:flex;flex-direction:column;align-items:flex-start;gap:12px}.story-cards .btn{margin-top:auto}.story-cards p{min-height:44px}\n</style>
+\n.weekly-grid{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:8px;max-width:1100px;margin-top:24px}.week-cell{min-width:0;aspect-ratio:1.12;border:1px solid #445566;border-radius:5px;background:#202830;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}.week-cell span{font:9px "DM Mono",monospace;color:#99aabb}.week-cell b{font:clamp(17px,2.3vw,27px) "DM Sans",sans-serif;color:#fff}.week-cell.level-1{background:#17452c;border-color:#23683e}.week-cell.level-2{background:#087c3a;border-color:#00a94b}.week-cell.level-3{background:#00e054;border-color:#00e054}.week-cell.level-3 b,.week-cell.level-3 span{color:#14181c}@media(max-width:650px){.weekly-grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.week-cell{aspect-ratio:1.05}.week-cell span{font-size:8px}.week-cell b{font-size:17px}}.story-cards{grid-template-columns:repeat(4,minmax(0,1fr))}.story-cards .card{display:flex;flex-direction:column;align-items:flex-start;gap:12px}.story-cards .btn{margin-top:auto}.story-cards p{min-height:44px}\n
+/* Mobile polish: denser month overview and controls that never cover content */
+@media(max-width:600px){
+  .slide{padding:88px 20px calc(150px + env(safe-area-inset-bottom))}
+  .months{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:26px}
+  .month{padding:12px 11px;min-height:104px;display:flex;flex-direction:column;justify-content:space-between}
+  .month label{font-size:9px;letter-spacing:.04em}
+  .month b{font-size:25px;line-height:1;margin-top:8px}
+  .month .bar{margin-top:10px;height:4px}
+  .controls{right:14px;bottom:calc(env(safe-area-inset-bottom) + 12px);gap:7px;padding:6px;border:1px solid #445566;border-radius:999px;background:#14181cdd;backdrop-filter:blur(14px);box-shadow:0 8px 28px #0008}
+  .controls button{width:42px;height:42px;font-size:17px;background:#2c3440;border-color:#445566}
+  .counter{left:20px;bottom:calc(env(safe-area-inset-bottom) + 27px);padding:8px 10px;border-radius:6px;background:#14181cbb;backdrop-filter:blur(10px)}
+}
+@media(min-width:390px) and (max-width:600px){
+  .months{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+</style>
 </head>
 <body>
 <div class="progress" id="progress"></div>
