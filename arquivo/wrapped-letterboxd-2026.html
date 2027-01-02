@@ -188,7 +188,7 @@ h1 em,h2 em,.big,.score,.film .n,.card .tag{color:#00e054}
 </head>
 <body>
 <div class="progress" id="progress"></div>
-<nav class="top"><a href="/media/">← arquivo pessoal</a><a class="brand-lockup" href="https://letterboxd.com/danielneves/" target="_blank" rel="noopener"><span class="brand-dots"><i></i><i></i><i></i></span> Letterboxd ↗</a></nav>
+<nav class="top"><a href="/arquivo/">← arquivo pessoal</a><a class="brand-lockup" href="https://letterboxd.com/danielneves/" target="_blank" rel="noopener"><span class="brand-dots"><i></i><i></i><i></i></span> Letterboxd ↗</a></nav>
 <div id="app"><div class="loading">Rebobinando seu 2026…</div></div>
 <div class="counter" id="counter"></div>
 <div class="controls"><button id="prev" aria-label="Tela anterior">←</button><button id="next" aria-label="Próxima tela">→</button></div>
@@ -257,7 +257,7 @@ out+=slide("tint","08 / CINCO ANOS EM PERSPECTIVA",
 out+=slide("tint","09 / O MEU RESUMO DE 2026",
 '<h2>Meu ano<br><em>em filmes.</em></h2><p class="aside">Ver imagem de resumo do ano de 2026 de Daniel.</p><div class="personal-summary"><img class="story-preview" data-preview="summary" alt="Imagem de resumo do Letterboxd Wrapped 2026 de Daniel"><div><span class="tag">DANIEL NEVES · LETTERBOXD</span><h3>2026 em filmes</h3><p>Uma imagem vertical com os principais números do meu ano no cinema.</p><button class="btn primary story-download" data-story="summary">Ver / baixar imagem ↧</button></div></div>');
 out+=slide("footer","FIM DA SESSÃO · 2026",
-'<h2>Aprenda como<br><em>criar o seu.</em></h2><p class="sub">Este Wrapped foi construído com dados do Letterboxd, código e apoio de IA. Documentei o processo para você adaptar à IA de sua preferência.</p><div class="actions"><a class="btn primary" href="/media/como-criar-letterboxd-wrapped.md" target="_blank" rel="noopener">Aprenda como criar o seu ↗</a><button class="btn" id="share">Compartilhar resumo</button><a class="btn" href="https://letterboxd.com/danielneves/" target="_blank" rel="noopener">Abrir meu Letterboxd ↗</a><button class="btn" id="restart">Rever Wrapped ↺</button></div><p class="note">Fonte: export pessoal de registros do Letterboxd em media/letterboxd-2026.json. Considera a data de visualização, não o ano de lançamento. Duas entradas não têm nota. Tags de companhia, local e plataforma, elenco, direção e gêneros não estão presentes nesta versão da base e ficam para uma etapa posterior, sem estimativas.</p>');
+'<h2>Aprenda como<br><em>criar o seu.</em></h2><p class="sub">Este Wrapped foi construído com dados do Letterboxd, código e apoio de IA. Documentei o processo para você adaptar à IA de sua preferência.</p><div class="actions"><a class="btn primary" href="/arquivo/como-criar-letterboxd-wrapped.md" target="_blank" rel="noopener">Aprenda como criar o seu ↗</a><button class="btn" id="share">Compartilhar resumo</button><a class="btn" href="https://letterboxd.com/danielneves/" target="_blank" rel="noopener">Abrir meu Letterboxd ↗</a><button class="btn" id="restart">Rever Wrapped ↺</button></div><p class="note">Fonte: export pessoal de registros do Letterboxd em media/letterboxd-2026.json. Considera a data de visualização, não o ano de lançamento. Duas entradas não têm nota. Tags de companhia, local e plataforma, elenco, direção e gêneros não estão presentes nesta versão da base e ficam para uma etapa posterior, sem estimativas.</p>');
 app.innerHTML=out;
 const showChartDetail=(kind,index)=>{
  const monthMode=kind==="month",panel=document.getElementById(monthMode?"month-detail":"week-detail");
@@ -318,7 +318,7 @@ const drawStory=async kind=>{
 document.querySelectorAll(".story-download").forEach(b=>b.onclick=async()=>{const cv=await drawStory(b.dataset.story);const a=document.createElement("a");a.download="letterboxd-wrapped-2026-"+b.dataset.story+".png";a.href=cv.toDataURL("image/png");a.click()});
 document.querySelectorAll(".story-preview").forEach(async img=>{try{const cv=await drawStory(img.dataset.preview);img.src=cv.toDataURL("image/jpeg",0.82)}catch(e){img.alt="Prévia indisponível; use o botão para gerar a imagem."}});
 document.getElementById("share").onclick=async()=>{if(navigator.share){try{await navigator.share({title:"Meu Letterboxd Wrapped 2026",text:shareText,url:"https://danielneves.com/arquivo/wrapped-letterboxd-2026.html"});return}catch(e){if(e.name==="AbortError")return}}try{await navigator.clipboard.writeText(shareText);alert("Resumo copiado!")}catch(e){window.prompt("Copie seu resumo:",shareText)}};
-}catch(e){console.error(e);app.innerHTML='<div class="loading">Não foi possível carregar os dados do Letterboxd. <a href="/media/">Voltar ao arquivo pessoal</a></div>'}
+}catch(e){console.error(e);app.innerHTML='<div class="loading">Não foi possível carregar os dados do Letterboxd. <a href="/arquivo/">Voltar ao arquivo pessoal</a></div>'}
 })();
 </script>
 </body></html>
